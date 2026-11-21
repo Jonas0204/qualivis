@@ -1,15 +1,17 @@
 import type { ProjectFiles } from '@qualivis/core';
-import { type DragEvent, useState } from 'react';
+import { type DragEvent, useRef, useState } from 'react';
 import { logReadError } from './logReadError';
 import { readDroppedFiles } from './readDroppedFiles';
 
-/** Drag-and-drop target like the legacy `appDropTarget` directive; spread `handlers` on the element. */
-export const useFileDrop = (onFiles: (project: ProjectFiles) => void) => {
+export const useFileDrop = (onProject: (project: ProjectFiles) => void) => {
     const [isDraggingOver, setIsDraggingOver] = useState(false);
+    // dragenter and dragleave also fire for every child element, so count how deep the drag is.
+    const dragDepthRef = useRef(0);
 
-    const handlers = {
+    const dropHandlers = {
         onDragEnter: (event: DragEvent<HTMLElement>) => {
             event.preventDefault();
+            dragDepthRef.current += 1;
             setIsDraggingOver(true);
         },
         onDragOver: (event: DragEvent<HTMLElement>) => {
@@ -17,20 +19,20 @@ export const useFileDrop = (onFiles: (project: ProjectFiles) => void) => {
         },
         onDragLeave: (event: DragEvent<HTMLElement>) => {
             event.preventDefault();
-            // dragleave also fires when the pointer enters a child element.
-            if (event.target === event.currentTarget) {
+            dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+            if (dragDepthRef.current === 0) {
                 setIsDraggingOver(false);
             }
         },
         onDrop: (event: DragEvent<HTMLElement>) => {
             event.preventDefault();
+            dragDepthRef.current = 0;
             setIsDraggingOver(false);
-            if (event.dataTransfer.items.length === 0) {
-                return;
+            if (event.dataTransfer.items.length > 0) {
+                void readDroppedFiles(event.dataTransfer).then(onProject, logReadError);
             }
-            void readDroppedFiles(event.dataTransfer).then(onFiles, logReadError);
         },
     };
 
-    return { isDraggingOver, handlers };
+    return { isDraggingOver, dropHandlers };
 };

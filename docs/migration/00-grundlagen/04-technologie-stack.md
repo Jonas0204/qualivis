@@ -28,6 +28,7 @@ wird auf **Windows und macOS**; alle Befehle sind auf beiden gleich.
 | `react`, `react-dom` | web | UI |
 | `jotai` | web | Zustandsverwaltung |
 | `@fontsource/material-icons` | web | Icons lokal statt vom Google-CDN (offline-fähig) |
+| `babel-plugin-react-compiler`, `@rolldown/plugin-babel`, `@babel/core` | web (dev) | React Compiler beim Bauen und in Tests (ADR-020) |
 
 Die Entwicklungs-Abhängigkeiten (TypeScript, Biome, Vite, Vitest, jsdom, Testing Library, Typen,
 Playwright) stehen ebenfalls im Catalog.

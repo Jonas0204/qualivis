@@ -1,96 +1,159 @@
 import { findAppCandidates, type ProjectFiles, type WorkspacePackage } from '@qualivis/core';
-import { type ChangeEvent, useState } from 'react';
+import { useAtomValue, useStore } from 'jotai';
+import { type ChangeEvent, type CSSProperties, type FocusEvent, useState } from 'react';
 import { Icon } from '../../../../../common-components';
+import { useMediaQuery } from '../../lib/useMediaQuery';
+import { analysisErrorAtom } from '../../state/analysisAtoms';
+import { runAnalysis } from '../analysis/runAnalysis';
 import { logReadError } from './logReadError';
 import { ProjectChoice } from './ProjectChoice';
 import { readInputFiles } from './readInputFiles';
-import styles from './UploadView.module.css';
 import { useFileDrop } from './useFileDrop';
 
-type UploadViewProps = {
-    /** The upload, with the chosen app folder of a monorepo; without one, all files (old way). */
-    onFiles: (project: ProjectFiles, appDir?: string) => void;
-    /** Shown below the card until the snackbar exists (P07). */
-    error?: string | undefined;
-};
-
-type PendingChoice = { project: ProjectFiles; candidates: WorkspacePackage[] };
+type AppChoice = { project: ProjectFiles; candidates: readonly WorkspacePackage[] };
 
 // React does not type the non-standard folder-selection attribute.
 const folderSelection = { webkitdirectory: '' };
 
-export const UploadView = ({ onFiles, error }: UploadViewProps) => {
-    const [pending, setPending] = useState<PendingChoice>();
+const narrowScreen = '(max-width: 599px)';
 
-    // With at least two app candidates the user chooses first; else as before.
-    const receive = (project: ProjectFiles) => {
-        const candidates = findAppCandidates(project);
-        if (candidates.length >= 2) {
-            setPending({ project, candidates });
-        } else {
-            onFiles(project);
-        }
-    };
+const styles = {
+    view: {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100%',
+        padding: 16,
+    },
+    card: {
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+        height: '100%',
+        maxWidth: 640,
+        maxHeight: 400,
+        // Longhands, because cardHighlighted overrides the color (React warns about mixing).
+        borderWidth: 2,
+        borderStyle: 'dashed',
+        borderColor: 'var(--colorBorderStrong)',
+        borderRadius: 'var(--radiusLarge)',
+        backgroundColor: 'var(--colorSurface)',
+        color: 'var(--colorTextMuted)',
+        cursor: 'pointer',
+        textAlign: 'center',
+        userSelect: 'none',
+        transition: 'transform 150ms ease-out',
+    },
+    cardHighlighted: {
+        borderColor: 'var(--colorPrimary)',
+        color: 'var(--colorText)',
+        transform: 'scale(1.05)',
+    },
+    cardNarrow: { maxWidth: 'none', maxHeight: 'none', transform: 'none' },
+    hint: { fontSize: 20, marginTop: 24 },
+    fileInput: {
+        position: 'absolute',
+        width: 1,
+        height: 1,
+        overflow: 'hidden',
+        clipPath: 'inset(50%)',
+        whiteSpace: 'nowrap',
+    },
+    error: { margin: '16px 0 0', color: 'var(--colorDanger)', textAlign: 'center' },
+} satisfies Record<string, CSSProperties>;
 
-    const { isDraggingOver, handlers } = useFileDrop(receive);
+type UploadCardProps = { onProject: (project: ProjectFiles) => void };
 
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const { files } = event.currentTarget;
+const UploadCard = ({ onProject }: UploadCardProps) => {
+    const [isHovered, setIsHovered] = useState(false);
+    const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
+    const { isDraggingOver, dropHandlers } = useFileDrop(onProject);
+    const isNarrow = useMediaQuery(narrowScreen);
+    const isHighlighted = isHovered || isKeyboardFocused || isDraggingOver;
+
+    const handleFolderSelected = ({ currentTarget: { files } }: ChangeEvent<HTMLInputElement>) => {
         if (files) {
-            void readInputFiles(files).then(receive, logReadError);
+            void readInputFiles(files).then(onProject, logReadError);
         }
     };
 
-    const handleAnalyze = (appDir: string | undefined) => {
-        if (!pending) {
-            return;
-        }
-        setPending(undefined);
-        if (appDir === undefined) {
-            onFiles(pending.project);
-        } else {
-            onFiles(pending.project, appDir);
-        }
+    const handleFocus = ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
+        setIsKeyboardFocused(currentTarget.matches(':focus-visible'));
     };
-
-    const cardClassName = isDraggingOver
-        ? `${styles.card} ${styles.dragging} is-dragging-over`
-        : styles.card;
 
     return (
-        <div className={styles.view}>
-            {pending ? (
+        <label
+            style={{
+                ...styles.card,
+                ...(isHighlighted && styles.cardHighlighted),
+                ...(isNarrow && styles.cardNarrow),
+            }}
+            onPointerEnter={() => setIsHovered(true)}
+            onPointerLeave={() => setIsHovered(false)}
+            {...dropHandlers}
+        >
+            <Icon name="note_add" size={104} />
+            <span style={styles.hint}>
+                Drag and drop <br />
+                or <br />
+                browse a folder
+            </span>
+            <input
+                type="file"
+                multiple
+                style={styles.fileInput}
+                onChange={handleFolderSelected}
+                onFocus={handleFocus}
+                onBlur={() => setIsKeyboardFocused(false)}
+                {...folderSelection}
+            />
+        </label>
+    );
+};
+
+/**
+ * Start page: takes the upload and starts the analysis. With at least two app candidates (a
+ * monorepo) the user first chooses the app folder (ADR-019).
+ */
+export const UploadView = () => {
+    const store = useStore();
+    const error = useAtomValue(analysisErrorAtom);
+    const [appChoice, setAppChoice] = useState<AppChoice>();
+
+    const startAnalysis = (project: ProjectFiles, appDir?: string) => {
+        setAppChoice(undefined);
+        void runAnalysis(project, appDir, store);
+    };
+
+    const handleProject = (project: ProjectFiles) => {
+        const candidates = findAppCandidates(project);
+        if (candidates.length >= 2) {
+            setAppChoice({ project, candidates });
+        } else {
+            startAnalysis(project);
+        }
+    };
+
+    return (
+        <div style={styles.view}>
+            {appChoice ? (
                 <ProjectChoice
-                    candidates={pending.candidates}
-                    onAnalyze={handleAnalyze}
-                    onCancel={() => setPending(undefined)}
+                    candidates={appChoice.candidates}
+                    onAnalyze={appDir => startAnalysis(appChoice.project, appDir)}
+                    onCancel={() => setAppChoice(undefined)}
                 />
             ) : (
-                <div className={cardClassName} {...handlers}>
-                    <label htmlFor="file-upload" className={styles.button}>
-                        <Icon name="note_add" size={104} />
-                        <span className={styles.text}>
-                            Drag and drop <br />
-                            or <br />
-                            browse a folder
-                        </span>
-                    </label>
-                </div>
+                <UploadCard onProject={handleProject} />
             )}
             {error && (
-                <p role="alert" className={styles.error}>
+                <p role="alert" style={styles.error}>
                     {error}
                 </p>
             )}
-            <input
-                type="file"
-                id="file-upload"
-                name="file-upload"
-                className={styles.input}
-                onChange={handleChange}
-                multiple
-                {...folderSelection}
-            />
         </div>
     );
 };

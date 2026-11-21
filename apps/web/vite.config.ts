@@ -1,11 +1,19 @@
 import { fileURLToPath } from 'node:url';
-import react from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
+import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { reactAlias } from './reactAlias.ts';
 
 export default defineConfig({
     base: './',
-    plugins: [react()],
+    // React Compiler memoizes components and hooks automatically (ADR-020). The core has none.
+    plugins: [
+        react(),
+        babel({
+            presets: [reactCompilerPreset()],
+            exclude: [/[\\/]node_modules[\\/]/, /[\\/]packages[\\/]core[\\/]/],
+        }),
+    ],
     resolve: {
         // Patched legacy deps still require('path'); give them the same POSIX module (ADR-005).
         alias: { path: fileURLToPath(import.meta.resolve('path-browserify')), ...reactAlias },

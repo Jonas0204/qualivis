@@ -1,18 +1,19 @@
+import type { CSSProperties } from 'react';
 import './Progress.css';
 
 type ProgressProps = {
-    /** Percent from 0 to 100; values outside are clamped. Without it the bar runs endlessly. */
     value?: number;
-    /** What is loading, for screen readers. */
     label: string;
+    style?: CSSProperties;
 };
 
 /** Progress bar. */
-export const Progress = ({ value, label }: ProgressProps) => {
+export const Progress = ({ value, label, style }: ProgressProps) => {
     const percent = value === undefined ? undefined : Math.min(100, Math.max(0, value));
     return (
         <div
             className="cc-progress"
+            style={style}
             role="progressbar"
             aria-label={label}
             aria-valuemin={0}

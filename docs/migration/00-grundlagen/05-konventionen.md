@@ -77,8 +77,12 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
 
 - Tokens aus `styles/tokens.css` verwenden (`var(--qv-primary)`), keine harten Farbwerte in
   Komponenten (Ausnahme: `graph.css`, das die exakten Altwerte über Tokens bezieht).
-- CSS Modules für alles außer dem Graph; `graph.css` global unter `.qv-graph`.
-- Erlaubt sind CSS Modules und normales CSS (Vite kann CSS-Nesting nativ verarbeiten). Keine weiteren
+- Komponenten in `apps/web` bevorzugt mit Inline-Styles: `style={{ … }}` direkt am Element oder
+  `CSSProperties`-Konstanten in derselben Datei, ohne Klassennamen und ohne eigene CSS-Datei.
+  Zustände wie Hover oder Bildschirmbreite steuert TypeScript (State, `matchMedia`) statt `:hover`
+  oder `@media`. Bestehende CSS Modules werden beim nächsten Anfassen der Komponente umgestellt.
+- Ausnahme Graph: `graph.css` global unter `.qv-graph`.
+- Erlaubt sind daneben CSS Modules und normales CSS (Vite kann CSS-Nesting nativ verarbeiten). Keine
   CSS-Bibliotheken: keine CSS-in-JS-Bibliothek, kein Tailwind, kein Präprozessor.
 - Ausnahme `common-components/`: Jede Komponente liegt in einem eigenen Ordner mit einer normalen CSS-Datei gleichen Namens
   (`Button.tsx` importiert `./Button.css`), mit globalen Klassen `cc-…`. Tokens stehen in

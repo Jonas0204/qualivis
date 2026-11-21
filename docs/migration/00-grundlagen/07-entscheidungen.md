@@ -94,3 +94,17 @@ Nutzers (Schritt 0 der Karten). Pages-Quelle und Environment-Freigabe stellt der
 ein. Wird das Repo privat (O14), sind die Actions-Minuten begrenzt und Pages braucht ein Bezahl-Abo;
 dann CI und Pages neu bewerten.
 
+### ADR-020 React Compiler für `apps/web` und `common-components/`
+**Kontext:** Komponenten und Hooks halten Funktionen und Werte bisher von Hand stabil
+(`useCallback`, `useMemo`, `React.memo`, `useStableHandlers`). Das ist fehleranfällig und bläht
+kleine Hooks auf (Beispiel `useMediaQuery`). Der React Compiler 1.0 ist stabil und übernimmt das
+beim Bauen. `@vitejs/plugin-react` 6 bietet ihn über Babel (stabil) oder Oxc (experimentell) an.
+**Entscheidung (Nutzer, 22.11.2026):** Babel-Weg: `babel-plugin-react-compiler` 1.0.0 über
+`@rolldown/plugin-babel` 0.2.4 und `@babel/core` 7.29.13 (Babel 7 wie ADR-004), eingebunden mit
+`reactCompilerPreset()` in `vite.config.ts` und `vitest.config.ts`. `packages/core` ist
+ausgenommen (keine Komponenten).
+**Folgen:** Neuer Code schreibt kein `useCallback`/`useMemo`/`React.memo` nur zur Stabilität.
+Bestehende Stellen werden beim nächsten Anfassen entfernt, sofern Tests und Verhalten gleich
+bleiben. Komponenten und Hooks müssen die Rules of React einhalten, sonst überspringt der Compiler
+sie still. Bauen und Tests laufen etwas langsamer (Babel-Durchlauf).
+

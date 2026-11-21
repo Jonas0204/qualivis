@@ -10,3 +10,18 @@ globalThis.ResizeObserver ??= class {
     unobserve() {}
     disconnect() {}
 };
+
+// jsdom has no matchMedia. Without a viewport no media query matches, and none ever changes.
+window.matchMedia ??= query => {
+    const list = {
+        media: query,
+        matches: false,
+        onchange: null,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+        dispatchEvent: () => false,
+    };
+    return list as MediaQueryList;
+};
