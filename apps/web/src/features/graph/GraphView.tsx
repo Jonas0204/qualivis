@@ -1,390 +1,96 @@
-import {
-    buildViewModel,
-    defaultSettings,
-    type Settings,
-    type VisualLink,
-    type VisualNode,
-    withoutNodes,
-} from '@qualivis/core';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { defaultSettings, type Settings } from '@qualivis/core';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { useState } from 'react';
 import { countEvent } from '../../lib/perfStats';
-import { useStableHandlers } from '../../lib/useStableHandlers';
-import { analysisAtom } from '../../state/analysisAtoms';
-import {
-    deselectAtom,
-    selectFileAtom,
-    selectionAtom,
-    selectNodeAtom,
-} from '../../state/selectionAtoms';
-import type { ViewGraph } from '../../state/selectViewGraph';
-import { componentIdAtom, fullScreenAtom, viewGraphAtom } from '../../state/viewAtoms';
-import { GraphCanvas, type GraphCanvasHandle, type GraphEvents } from './canvas/GraphCanvas';
-import type { NodeEvents } from './canvas/GraphNode';
-import { useFade } from './canvas/useFade';
+import type { NodeSelection } from '../../state/selection';
+import { deselectAtom, selectionAtom, selectNodeAtom } from '../../state/selectionAtoms';
+import { componentIdAtom, viewGraphAtom } from '../../state/viewAtoms';
+import { GraphCanvas } from './canvas/GraphCanvas';
 import { GraphActions } from './GraphActions';
 import { Legend } from './Legend';
-import { type LabelMeasure, useLabelCollision } from './labels/useLabelCollision';
 import { createLayout as createDefaultLayout, type LayoutFactory } from './layout/createLayout';
-import { runsInWorker } from './layout/largeGraph';
-import type { LayoutNode } from './layout/types';
-import {
-    isPlaced,
-    isRestoredAtRest,
-    layoutRestore,
-    placeLike,
-    restoredZoomStyle,
-    restoreView,
-    useRestoreZoom,
-    useSavedViews,
-    useSaveView,
-} from './savedViews';
-import { useElementSize } from './useElementSize';
-import { useLayout } from './useLayout';
-import { useNodeDrag } from './useNodeDrag';
-import { useSizeMetric } from './useSizeMetric';
-import { browserMeasure, type PanZoomMeasure, usePanZoom } from './zoom/usePanZoom';
-import {
-    drawnArea,
-    nextZoomStyle,
-    type ZoomStyle,
-    type ZoomTransform,
-    zoomLevel,
-} from './zoom/zoomMath';
+import { useGraphModel } from './model/useGraphModel';
+import type { CameraMeasure } from './scene/camera';
+import type { LabelMeasure } from './scene/labels';
+import { useFitOnFullScreen, useGraphScene } from './scene/useGraphScene';
+import { useSelectComponentFile } from './useSelectComponentFile';
 import './graph.css';
 
+/** The settings of the graph; full screen is an atom of its own until the settings come (P07). */
+export type GraphOptions = Omit<Required<Settings>, 'fullScreen'>;
+
+/** `createLayout`, `measure` and `measureLabel` are read once, when the graph view mounts. */
 export type GraphViewProps = {
     /** Builds the layout engine; tests pass a fake one. */
     createLayout?: LayoutFactory;
     /** The legacy defaults until the settings come in P07. */
-    settings?: Settings;
+    settings?: GraphOptions;
     /** Measurements for zoom to fit; tests pass fixed ones, since jsdom has no layout. */
-    measure?: PanZoomMeasure;
+    measure?: CameraMeasure;
     /** Measures a label for hiding overlapping labels; tests pass fixed values, as for `measure`. */
     measureLabel?: LabelMeasure;
 };
 
-const noNodeIds: readonly string[] = [];
-const noNodes: readonly VisualNode[] = [];
-const noLinks: readonly VisualLink[] = [];
-
-/** Nodes removed with Ctrl+click (G5), for the graph they were removed from. */
-type Removal = { viewGraph: ViewGraph; nodeIds: readonly string[] };
+const selectedIds = (selection: readonly NodeSelection[] | null): ReadonlySet<string> =>
+    new Set(selection?.map(node => node.id));
 
 /**
- * Graph of the current view, laid out by the engine of the settings, with pan, zoom, drag,
- * selection, fading, hiding of overlapping labels, the legend and the action bars.
+ * Graph of the current view with legend and action bars. The model decides which graph is shown;
+ * the scene lays it out and does pan, zoom, drag, fading and labels (ADR-021).
  */
 export const GraphView = ({
     createLayout = createDefaultLayout,
     settings = defaultSettings,
-    measure = browserMeasure,
+    measure,
     measureLabel,
 }: GraphViewProps) => {
     countEvent('render.GraphView');
-    const analysis = useAtomValue(analysisAtom);
     const viewGraph = useAtomValue(viewGraphAtom);
-    const [componentId, setComponentId] = useAtom(componentIdAtom);
-    const fullScreen = useAtomValue(fullScreenAtom);
     const selection = useAtomValue(selectionAtom);
     const selectNode = useSetAtom(selectNodeAtom);
     const deselect = useSetAtom(deselectAtom);
-    const selectFile = useSetAtom(selectFileAtom);
-    const areaRef = useRef<HTMLDivElement>(null);
-    const size = useElementSize(areaRef);
-    const nodeSizesBasedOnMetrics = settings.nodeSizesBasedOnMetrics ?? true;
-    const flowLayout = settings.colaLayout ?? true;
-    const autoZoom = settings.autoZoom ?? true;
-    const hideOverlappingLabels = settings.hideOverlappingLabels ?? true;
-
-    const [sizeMetric, setSizeMetric] = useSizeMetric(viewGraph?.view);
+    const openComponent = useSetAtom(componentIdAtom);
+    const graph = useGraphModel(viewGraph, settings.nodeSizesBasedOnMetrics);
+    const { shown, sizeMetric } = graph.state;
+    const scene = useGraphScene({
+        createLayout,
+        measure,
+        measureLabel,
+        views: graph.views,
+        actions: { selectNode, deselect, openComponent, removeNode: graph.removeNode },
+        options: settings,
+        shown,
+    });
+    useFitOnFullScreen(scene);
+    useSelectComponentFile(viewGraph);
     // G15: cluster colours; the legacy app kept them on when the view changed.
     const [showCluster, setShowCluster] = useState(false);
 
-    // G5: Ctrl+click removes a node from this graph only (legacy removeNode,
-    // graph.component.ts:1050-1056), not from the analysis. Restarts keep the removal as in the
-    // legacy app; another graph (other view, new analysis) shows all nodes again.
-    const [removal, setRemoval] = useState<Removal>();
-    const removedIds = removal && removal.viewGraph === viewGraph ? removal.nodeIds : noNodeIds;
-    // The legacy restart (after a removal or another size metric) kept the node objects, so the
-    // layout went on from where the nodes were.
-    const nodesBeforeRestartRef = useRef<ReadonlyMap<string, LayoutNode>>(undefined);
-    const canvasRef = useRef<GraphCanvasHandle>(null);
-
-    // Deviation ADR-011 A22: a view shown before in this analysis comes back as it was left, with
-    // its positions and zoom, instead of a new layout from scratch. The legacy app laid it out
-    // again, which takes seconds for a large app graph.
-    const savedViews = useSavedViews(analysis);
-
-    // A new copy for every graph: the layout writes positions into its nodes and links, so they
-    // must not be the value of an atom (architecture §5; the legacy app copied on every graph,
-    // graph.component.ts:166-171). Clusters and constraints leave out the removed nodes, as the
-    // legacy restart computed them again (createSimulation, 563-574).
-    const built = useMemo(() => {
-        if (!viewGraph) {
-            return undefined;
-        }
-        const model = buildViewModel(withoutNodes(viewGraph.graph, removedIds), {
-            view: viewGraph.view,
-            sizeMetric,
-            nodeSizesBasedOnMetrics,
-        });
-        // A restart (removal, size metric) goes on from the current positions instead.
-        const restored = restoreView(
-            nodesBeforeRestartRef.current ? undefined : savedViews.get(viewGraph.graph),
-            model.nodes,
-            { sizeMetric, nodeSizesBasedOnMetrics }
-        );
-        return { model, restored };
-    }, [viewGraph, removedIds, sizeMetric, nodeSizesBasedOnMetrics, savedViews]);
-    const model = built?.model;
-    const restored = built?.restored;
-
-    // Like the legacy app, the layout takes the area size when it starts and does not restart when
-    // the area is resized; hence `size !== undefined` instead of `size` in the deps. A new engine
-    // for the same model starts from the positions of the old one, as the legacy restartGraph did.
-    // While the engine ticks, the frames move the drawn graph without React (P08-S09).
-    const layout = useLayout(
-        () => {
-            if (!model || !size) {
-                return undefined;
-            }
-            if (nodesBeforeRestartRef.current) {
-                placeLike(model.nodes, nodesBeforeRestartRef.current);
-                nodesBeforeRestartRef.current = undefined;
-            }
-            return createLayout(flowLayout, {
-                nodes: model.nodes,
-                links: model.links,
-                constraints: model.constraints,
-                ...size,
-                restore: layoutRestore(restored),
-            });
-        },
-        [built, size !== undefined, flowLayout, createLayout],
-        ({ running }) =>
-            model !== undefined &&
-            (canvasRef.current?.move(
-                model.nodes,
-                // Only a running layout of a large graph leaves out what is out of sight.
-                running && size && runsInWorker(model.nodes)
-                    ? drawnArea(panZoom.getTransform(), size)
-                    : undefined
-            ) ??
-                false)
-    );
-
-    // G18: measure the labels again at every end of the layout (also after dragging) and when the
-    // zoom level changes (legacy lastZoomValue); panning moves all labels alike.
-    const labelCollision = useLabelCollision({
-        enabled: hideOverlappingLabels,
-        run: layout.run,
-        measure: measureLabel,
-    });
-    const { update: updateLabels } = labelCollision;
-    useEffect(() => {
-        if (layout.ends > 0) {
-            updateLabels();
-        }
-    }, [layout.ends, updateLabels]);
-
-    const [zoomStyle, setZoomStyle] = useState<ZoomStyle>({});
-    const lastZoomRef = useRef<number>(undefined);
-    const handleZoom = useCallback(
-        (transform: ZoomTransform) => {
-            setZoomStyle(current => nextZoomStyle(current, transform.k));
-            if (transform.k !== lastZoomRef.current) {
-                lastZoomRef.current = transform.k;
-                updateLabels();
-            }
-        },
-        [updateLabels]
-    );
-    const panZoom = usePanZoom({ measure, onZoom: handleZoom });
-
-    // A restart draws new labels and links, which the legacy app gave the default sizes again; a
-    // restored view gets the sizes it had.
-    const [styleRun, setStyleRun] = useState(layout.run);
-    if (styleRun !== layout.run) {
-        setStyleRun(layout.run);
-        setZoomStyle(restoredZoomStyle(restored));
-    }
-
-    // A restored view shows its zoom again and is saved when it is left (ADR-011 A22).
-    const { restore: restoreZoom, getTransform } = panZoom;
-    useRestoreZoom(restored, restoreZoom);
-
-    useSaveView({
-        views: savedViews,
-        graph: viewGraph?.graph,
-        nodes: model?.nodes,
-        ended: layout.ended,
-        zoomStyle,
-        getTransform,
-        sizeMetric,
-        nodeSizesBasedOnMetrics,
-    });
-
-    // G17: fit the graph in after the first end of every layout run (legacy firstSimulation); later
-    // ends, e.g. after dragging, leave the zoom alone. A view restored at rest keeps its zoom.
-    const { zoomToFit } = panZoom;
-    const fittedRun = useRef<number>(undefined);
-    const keepZoom = isRestoredAtRest(restored);
-    useEffect(() => {
-        if (layout.ended && fittedRun.current !== layout.run) {
-            fittedRun.current = layout.run;
-            if (autoZoom && !keepZoom) {
-                zoomToFit();
-            }
-        }
-    }, [layout.run, layout.ended, autoZoom, keepZoom, zoomToFit]);
-
-    // G13: switching full screen fits the graph in, also without "Auto zoom" (legacy settings
-    // subscription, graph.component.ts:90-93).
-    const fullScreenRef = useRef(fullScreen);
-    useEffect(() => {
-        if (fullScreenRef.current !== fullScreen) {
-            fullScreenRef.current = fullScreen;
-            zoomToFit();
-        }
-    }, [fullScreen, zoomToFit]);
-
-    const fade = useFade(model?.links ?? noLinks, layout.run, settings);
-    const drag = useNodeDrag({
-        getEngine: layout.getEngine,
-        getTransform: panZoom.getTransform,
-        onDraggingChange: fade.onDraggingChange,
-    });
-
-    // The component of the view; an unknown id shows the app view (selectViewGraph).
-    const viewComponentId = viewGraph?.view === 'component' ? componentId : undefined;
-
-    // N10 (legacy graph.component.ts:123-130): opening a component view selects its file, also
-    // when the view comes from the file tree or the URL.
-    useEffect(() => {
-        if (viewComponentId !== undefined) {
-            selectFile(viewComponentId.split('#')[0] ?? '');
-        }
-    }, [viewComponentId, selectFile]);
-
-    const selectedIds = useMemo(() => new Set(selection?.map(node => node.id)), [selection]);
-
-    const keepPositions = () => {
-        if (model) {
-            nodesBeforeRestartRef.current = new Map(model.nodes.map(each => [each.id, each]));
-        }
-    };
-
-    const removeNode = (node: VisualNode) => {
-        if (!viewGraph) {
-            return;
-        }
-        keepPositions();
-        setRemoval({ viewGraph, nodeIds: [...removedIds, node.id] });
-    };
-
-    // Legacy onMetricSelectionChange (graph.component.ts:1167-1170): restart the layout.
-    const changeSizeMetric = (metric: string) => {
-        keepPositions();
-        setSizeMetric(metric);
-    };
-
-    // The same object on every render, so that the memoized nodes keep their props.
-    const nodeEvents = useStableHandlers<NodeEvents>({
-        onPointerDown: drag.onPointerDown,
-        // G1 and G5 (legacy onNodeClick, graph.component.ts:1030-1048).
-        onCircleClick: (node, event) => {
-            if (event.ctrlKey) {
-                // The legacy fading of this click reached only the nodes drawn before the
-                // restart, so it does not fade here.
-                event.stopPropagation();
-                removeNode(node);
-                return;
-            }
-            selectNode(node);
-        },
-        // G4 (legacy createPreviewCircles, graph.component.ts:825-827): the function. The click
-        // goes on to the node, which fades to it.
-        // Raw graph nodes have no icons, so neither has the selection (Q5).
-        onPreviewClick: ({ id, label, type, report }) => selectNode({ id, label, type, report }),
-        onClick: node => fade.fadeTo(node.id),
-        // G3 (legacy createNodeGroup, graph.component.ts:693-701): a component of the app graph
-        // with inner functions opens its component view (useUrlState adds `?id=`). Components
-        // without a graph have no functions; there the legacy handler threw on
-        // `functions.length`, here nothing happens.
-        onDoubleClick: node => {
-            if (node.id.startsWith('/') && (node.functions?.length ?? 0) >= 1) {
-                setComponentId(node.id);
-            }
-        },
-        // G6: fade while the pointer is over a node with Ctrl held.
-        onPointerEnter: (node, event) => {
-            if (event.ctrlKey) {
-                fade.fadeTo(node.id);
-            }
-        },
-        onPointerLeave: (_node, event) => {
-            if (event.ctrlKey) {
-                fade.fadeIn();
-            }
-        },
-    });
-
-    const events: GraphEvents = {
-        onPointerDown: panZoom.onPointerDown,
-        // G7 (legacy deselectNodes, graph.component.ts:1172-1177): a click on the background itself.
-        onClick: event => {
-            if (event.target === event.currentTarget) {
-                fade.fadeIn();
-                deselect();
-            }
-        },
-        node: nodeEvents,
-    };
-
-    // Nodes get their first position when the engine starts; draw them only from then on.
-    const placed = model?.nodes.every(isPlaced);
-
     return (
-        <div ref={areaRef} className="qv-graph-area">
-            {viewGraph && model && (
-                <GraphCanvas
-                    nodes={placed ? model.nodes : noNodes}
-                    links={placed ? model.links : noLinks}
-                    view={viewGraph.view}
-                    settings={settings}
-                    zoom={{
-                        ...zoomStyle,
-                        transform: panZoom.transform,
-                        transition: panZoom.transition,
-                    }}
-                    canvasRef={canvasRef}
-                    svgRef={panZoom.svgRef}
-                    zoomGroupRef={panZoom.zoomGroupRef}
-                    events={events}
-                    highlight={{ selected: selectedIds, fade: fade.faded }}
-                    labels={{ hidden: labelCollision.hidden, ref: labelCollision.labelRef }}
-                    showCluster={showCluster}
-                >
-                    <Legend view={viewGraph.view} />
-                </GraphCanvas>
-            )}
-            {viewGraph && (
-                <GraphActions
-                    view={viewGraph.view}
-                    layout={{ running: layout.running, onStop: layout.halt }}
-                    cluster={{
-                        available: model?.hasCluster ?? false,
-                        visible: showCluster,
-                        onVisibleChange: setShowCluster,
-                    }}
-                    sizeMetric={{ value: sizeMetric, onChange: changeSizeMetric }}
-                    zoom={{
-                        percent: zoomLevel(panZoom.transform.k),
-                        onActualSize: panZoom.zoomTo100,
-                        onFit: panZoom.zoomToFit,
-                    }}
-                />
+        <div className="qv-graph-area">
+            {shown && (
+                <>
+                    <GraphCanvas
+                        scene={scene}
+                        nodes={shown.model.nodes}
+                        view={shown.viewGraph.view}
+                        options={settings}
+                        showCluster={showCluster}
+                        selected={selectedIds(selection)}
+                    >
+                        <Legend view={shown.viewGraph.view} />
+                    </GraphCanvas>
+                    <GraphActions
+                        scene={scene}
+                        view={shown.viewGraph.view}
+                        cluster={{
+                            available: shown.model.hasCluster,
+                            visible: showCluster,
+                            onVisibleChange: setShowCluster,
+                        }}
+                        sizeMetric={{ value: sizeMetric, onChange: graph.sizeBy }}
+                    />
+                </>
             )}
         </div>
     );

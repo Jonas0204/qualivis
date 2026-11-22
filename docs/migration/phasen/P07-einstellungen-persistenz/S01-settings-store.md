@@ -30,9 +30,9 @@ Vollbild-Atom `fullScreenAtom` (`state/viewAtoms.ts`) direkt nutzen.
    - Schreib-Atom `updateSettingsAtom` (Teilwerte zusammenführen, wie `settings.service.ts:34-38`).
 3. Alle Verwender (`GraphView`, `GraphActions`, Vollbild) auf `settingsAtom` umstellen; das vorläufige
    `fullScreenAtom` entfällt (`settings.fullScreen`). Weil `validateSettings` immer ein vollständiges
-   Objekt liefert, werden die Felder von `Settings` Pflicht (keine `?`), und die Ersatzwerte
-   `settings.… ?? true` in `GraphView.tsx` und `canvas/useFade.ts` entfallen; die Standardwerte stehen
-   dann nur noch in `defaultSettings`.
+   Objekt liefert, werden die Felder von `Settings` Pflicht (keine `?`). `defaultSettings` ist
+   schon `Required<Settings>`, und Ersatzwerte `settings.… ?? true` gibt es seit dem Umbau der
+   Graph-Ansicht (ADR-021) nicht mehr; `GraphView` nimmt `GraphOptions`.
 4. `apps/web/src/test/setup.ts`: im vorhandenen `afterEach` zusätzlich `localStorage.clear()`
    (`atomWithStorage` schreibt auch beim Hydrieren durch den `TestProvider`, Teststrategie §2,
    Regel 5).

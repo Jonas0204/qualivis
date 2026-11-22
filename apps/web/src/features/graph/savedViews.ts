@@ -1,7 +1,6 @@
 import type { Graph } from '@qualivis/core';
-import { useLayoutEffect, useRef } from 'react';
 import type { LayoutNode, LayoutRestore } from './layout/types';
-import type { ZoomStyle, ZoomTransform } from './zoom/zoomMath';
+import type { ZoomStyle, ZoomTransform } from './scene/zoomMath';
 
 /**
  * How a view looked when it was left (ADR-011 A22): node positions, whether the layout was still
@@ -39,7 +38,7 @@ export const placeLike = (
 };
 
 /** The node has a position: the layout engine has started, or a saved view placed it. */
-export const isPlaced = (node: Pick<LayoutNode, 'x' | 'y'>) =>
+const isPlaced = (node: Pick<LayoutNode, 'x' | 'y'>) =>
     node.x !== undefined && node.y !== undefined;
 
 /**
@@ -76,74 +75,14 @@ export const isRestoredAtRest = (restored: SavedView | undefined): boolean =>
 export const restoredZoomStyle = (restored: SavedView | undefined): ZoomStyle =>
     restored?.zoomStyle ?? {};
 
-/**
- * Shows the zoom of a restored view before the paint, so that it never shows with the zoom of the
- * view before.
- */
-export const useRestoreZoom = (
-    restored: SavedView | undefined,
-    restore: (transform: ZoomTransform) => void
+/** The view as it is left: positions, whether the layout still ran, zoom and node sizing. */
+export const saveView = (
+    views: SavedViews,
+    graph: Graph,
+    nodes: readonly LayoutNode[],
+    view: Omit<SavedView, 'positions'>
 ): void => {
-    useLayoutEffect(() => {
-        if (restored) {
-            restore(restored.transform);
-        }
-    }, [restored, restore]);
-};
-
-/** The saved views of the current analysis. */
-export const useSavedViews = (analysis: unknown): SavedViews => {
-    const ref = useRef({ analysis, views: new WeakMap() as SavedViews });
-    if (ref.current.analysis !== analysis) {
-        ref.current = { analysis, views: new WeakMap() };
+    if (nodes.every(isPlaced)) {
+        views.set(graph, { ...view, positions: new Map(nodes.map(node => [node.id, node])) });
     }
-    return ref.current.views;
-};
-
-type SaveViewOptions = NodeSizing & {
-    views: SavedViews;
-    graph: Graph | undefined;
-    /** The nodes of the shown view model; a new array means another view or a restart. */
-    nodes: readonly LayoutNode[] | undefined;
-    /** True once the layout has come to rest (useLayout). */
-    ended: boolean;
-    zoomStyle: ZoomStyle;
-    getTransform: () => ZoomTransform;
-};
-
-/**
- * Saves the view when it is left or restarts, with the layout state and zoom of that moment.
- * A layout effect, so that it saves before the next view restores its zoom.
- */
-export const useSaveView = ({
-    views,
-    graph,
-    nodes,
-    ended,
-    zoomStyle,
-    getTransform,
-    sizeMetric,
-    nodeSizesBasedOnMetrics,
-}: SaveViewOptions): void => {
-    const latestRef = useRef({ ended, zoomStyle });
-    latestRef.current = { ended, zoomStyle };
-
-    useLayoutEffect(() => {
-        if (!graph || !nodes) {
-            return;
-        }
-        return () => {
-            if (!nodes.every(isPlaced)) {
-                return;
-            }
-            views.set(graph, {
-                positions: new Map(nodes.map(node => [node.id, node])),
-                running: !latestRef.current.ended,
-                transform: getTransform(),
-                zoomStyle: latestRef.current.zoomStyle,
-                sizeMetric,
-                nodeSizesBasedOnMetrics,
-            });
-        };
-    }, [views, graph, nodes, getTransform, sizeMetric, nodeSizesBasedOnMetrics]);
 };

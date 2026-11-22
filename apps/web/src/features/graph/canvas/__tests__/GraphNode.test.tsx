@@ -1,7 +1,6 @@
 import type { Node, VisualNode } from '@qualivis/core';
-import { fireEvent } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { renderWithState } from '../../../../test/renderWithState';
 import { GraphNode } from '../GraphNode';
 
@@ -28,11 +27,17 @@ const fn = (id: string, extra: Partial<Node> = {}): Node => ({
 
 type Props = Partial<ComponentProps<typeof GraphNode>>;
 
-const settings = { text: true, currentSizeMetricErrorHighlighting: false };
-
 const ui = (props: Props = {}) => (
     <svg role="img" aria-label="Test graph">
-        <GraphNode node={visual()} view="app" settings={settings} {...props} />
+        <GraphNode
+            node={visual()}
+            view="app"
+            text
+            currentSizeMetricErrorHighlighting={false}
+            selected={false}
+            labelHidden={false}
+            {...props}
+        />
     </svg>
 );
 
@@ -59,9 +64,10 @@ describe('GraphNode', () => {
           >
             <circle
               r="24"
-              style="fill: var(--qv-graph-component-fill);"
+              style="fill: var(--qv-node-fill, var(--qv-graph-component-fill));"
             />
             <circle
+              data-part="overlay"
               fill="transparent"
               r="24"
               stroke-width="1"
@@ -76,6 +82,7 @@ describe('GraphNode', () => {
             <circle
               cx="1.7145055188062944e-15"
               cy="-28"
+              data-function="0"
               opacity="0.5"
               r="3"
               stroke-width="1"
@@ -88,6 +95,7 @@ describe('GraphNode', () => {
             <circle
               cx="6.927310859126644"
               cy="-27.129547807898053"
+              data-function="1"
               opacity="0.5"
               r="3"
               stroke-width="1"
@@ -120,8 +128,10 @@ describe('GraphNode', () => {
 
     it('colours by type, selection, warning and cluster', () => {
         const stroke = (props: Props) => draw(props).overlay?.style.stroke;
-        const fill = (props: Props) => draw(props).main?.style.fill;
-        const highlight = { ...settings, currentSizeMetricErrorHighlighting: true };
+        // The fill the main circle has unless the fading sets one (--qv-node-fill).
+        const fill = (props: Props) =>
+            draw(props).main?.style.fill.replace(/^var\(--qv-node-fill, (.*)\)$/, '$1');
+        const highlight = { currentSizeMetricErrorHighlighting: true };
 
         expect(fill({ selected: true })).toBe('var(--qv-graph-component-selected)');
         expect(fill({ node: visual({ type: 'innerFunction', special: true }) })).toBe(
@@ -129,15 +139,9 @@ describe('GraphNode', () => {
         );
         expect(fill({ node: visual({ special: true }) })).toBe('var(--qv-graph-component-fill)');
         expect(stroke({ node: visual({ warn: true }) })).toBe('var(--qv-graph-component)');
-        expect(stroke({ node: visual({ warn: true }), settings: highlight })).toBe(
-            'var(--qv-warn)'
-        );
-        expect(stroke({ node: visual({ error: true }), settings: highlight })).toBe(
-            'var(--qv-error)'
-        );
-        expect(stroke({ node: visual({ error: true }), settings: highlight, stroke: 'red' })).toBe(
-            'red'
-        );
+        expect(stroke({ node: visual({ warn: true }), ...highlight })).toBe('var(--qv-warn)');
+        expect(stroke({ node: visual({ error: true }), ...highlight })).toBe('var(--qv-error)');
+        expect(stroke({ node: visual({ error: true }), ...highlight, stroke: 'red' })).toBe('red');
         expect(fill({ selected: true, fill: 'blue' })).toBe('blue');
     });
 
@@ -171,36 +175,13 @@ describe('GraphNode', () => {
     });
 
     it('shows a hidden label as tooltip, but only with the text setting on', () => {
-        const ref = vi.fn();
-        const { container } = draw({ labelHidden: true, labelRef: ref });
+        const { container } = draw({ labelHidden: true });
         const label = container.querySelector<SVGTSpanElement>('text > tspan');
 
         expect(label?.style.display).toBe('none');
-        expect(ref).toHaveBeenCalledWith(label);
         expect(container.querySelector('g.node > title')?.textContent).toBe('App');
 
-        const textOff = draw({
-            labelHidden: true,
-            settings: { ...settings, text: false },
-        });
+        const textOff = draw({ labelHidden: true, text: false });
         expect(textOff.container.querySelector('text, title')).toBeNull();
-    });
-
-    it('reports clicks with the node, preview clicks with function and node', () => {
-        const node = visual({ functions: [fn('render')] });
-        const events = { onCircleClick: vi.fn(), onClick: vi.fn(), onPreviewClick: vi.fn() };
-        const { container, overlay } = draw({ node, events });
-        const preview = container.querySelector('g.node > circle:last-of-type');
-
-        fireEvent.click(overlay as Element);
-        fireEvent.click(preview as Element);
-
-        expect(events.onCircleClick).toHaveBeenCalledWith(node, expect.anything());
-        expect(events.onPreviewClick).toHaveBeenCalledWith(
-            node.functions?.[0],
-            node,
-            expect.anything()
-        );
-        expect(events.onClick).toHaveBeenCalledTimes(2);
     });
 });

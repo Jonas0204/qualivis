@@ -42,7 +42,7 @@
 | Art | Schema | Beispiel |
 |---|---|---|
 | React-Komponente | `PascalCase.tsx`, eine Komponente pro Datei | `Legend.tsx` |
-| Hook | `useXxx.ts` | `usePanZoom.ts` |
+| Hook | `useXxx.ts` | `useUrlState.ts` |
 | Modul/Funktion | `camelCase.ts` | `nodeVisuals.ts` |
 | CSS Module | `Komponente.module.css` | `Toolbar.module.css` |
 | Test | im Ordner `__tests__` neben der Datei, `*.test.ts(x)` | `rules/__tests__/nodeVisuals.test.ts` |
@@ -54,8 +54,9 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
 
 ## 5. React-Regeln
 
-- Nur Funktionskomponenten und Hooks. Keine Klassen (Ausnahme: Error-Boundary, die React nur als
-  Klasse anbietet – eine einzige, in `app/ErrorBoundary.tsx`).
+- Nur Funktionskomponenten und Hooks. Keine Klassen. Ausnahmen: die Error-Boundary, die React nur
+  als Klasse anbietet (eine einzige, in `app/ErrorBoundary.tsx`), und imperativer Code ohne React
+  mit eigenem Lebenszyklus in `features/graph/scene/` (ADR-021).
 - Props typisiert als `type XxxProps = { … }`. Wenige Props bleiben flach. Erst wenn es so viele
   werden, dass die Komponente unübersichtlich wird (Richtwert: um die zehn), oder wenn sie immer
   gemeinsam weitergereicht werden, zu einem Objekt bündeln. Keine harte Grenze. Unter `memo` bricht

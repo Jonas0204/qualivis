@@ -1,11 +1,13 @@
 import type { View } from '@qualivis/core';
-import { fireEvent, within } from '@testing-library/react';
+import { act, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { perfSnapshot, resetPerfStats } from '../../../lib/perfStats';
 import { componentIdAtom, fullScreenAtom } from '../../../state/viewAtoms';
 import { chooseOption, chosenLabel } from '../../../test/nativeSelect';
 import { renderWithState } from '../../../test/renderWithState';
 import { initial } from '../../../test/TestProvider';
 import { GraphActions } from '../GraphActions';
+import { createStore } from '../scene/store';
 
 type Overrides = Partial<{
     clusterAvailable: boolean;
@@ -16,31 +18,24 @@ type Overrides = Partial<{
 }>;
 
 const draw = (view: View, overrides: Overrides = {}) => {
-    const callbacks = {
-        onClusterVisibleChange: vi.fn(),
-        onSizeMetricChange: vi.fn(),
-        onActualSize: vi.fn(),
-        onFit: vi.fn(),
-        onStopLayout: vi.fn(),
+    const scene = {
+        running: createStore(overrides.layoutRunning ?? false),
+        percent: createStore(overrides.zoomPercent ?? 50),
+        zoomTo100: vi.fn(),
+        zoomToFit: vi.fn(),
+        halt: vi.fn(),
     };
+    const callbacks = { onClusterVisibleChange: vi.fn(), onSizeMetricChange: vi.fn() };
     const rendered = renderWithState(
         <GraphActions
+            scene={scene}
             view={view}
-            layout={{
-                running: overrides.layoutRunning ?? false,
-                onStop: callbacks.onStopLayout,
-            }}
             cluster={{
                 available: overrides.clusterAvailable ?? true,
                 visible: overrides.clusterVisible ?? false,
                 onVisibleChange: callbacks.onClusterVisibleChange,
             }}
             sizeMetric={{ value: 'sloc.physical', onChange: callbacks.onSizeMetricChange }}
-            zoom={{
-                percent: overrides.zoomPercent ?? 50,
-                onActualSize: callbacks.onActualSize,
-                onFit: callbacks.onFit,
-            }}
         />,
         {
             initialValues: [
@@ -50,7 +45,7 @@ const draw = (view: View, overrides: Overrides = {}) => {
         }
     );
     // Queries in this render only: a test may draw several times.
-    return { ...within(rendered.container), store: rendered.store, ...callbacks };
+    return { ...within(rendered.container), store: rendered.store, scene, ...callbacks };
 };
 
 // The controls are found by their tooltips (aria-describedby of the Tooltip).
@@ -61,6 +56,20 @@ describe('GraphActions', () => {
         const { getByRole, getAllByRole, onSizeMetricChange } = draw('component');
         const select = getByRole('combobox', withTooltip('Node size metric'));
 
+        // Without the component-only metrics in the component view.
+        expect(
+            draw('app')
+                .getAllByRole('option')
+                .map(option => option.textContent)
+        ).toEqual([
+            'Lines of Code',
+            'Lines of JSX Code',
+            'Maximum JSX nesting',
+            'Cyclomatic Complexity',
+            'Halstead Difficulty',
+            'Halstead Bugs',
+            'Parameter Count',
+        ]);
         expect(chosenLabel(select)).toBe('Lines of Code');
         expect(getAllByRole('option')).toHaveLength(5);
         chooseOption(select, 'Cyclomatic Complexity');
@@ -77,12 +86,13 @@ describe('GraphActions', () => {
     });
 
     it('shows the stop button only while the layout runs', () => {
-        const { getByRole, onStopLayout } = draw('app', { layoutRunning: true });
+        const { getByRole, queryByRole, scene } = draw('app', { layoutRunning: true });
 
         fireEvent.click(getByRole('button', withTooltip('Stop layout')));
-        expect(onStopLayout).toHaveBeenCalledTimes(1);
+        expect(scene.halt).toHaveBeenCalledTimes(1);
 
-        expect(draw('app').queryByRole('button', withTooltip('Stop layout'))).toBeNull();
+        act(() => scene.running.set(false));
+        expect(queryByRole('button', withTooltip('Stop layout'))).toBeNull();
     });
 
     it('shows the cluster button only when the graph has clusters', () => {
@@ -101,15 +111,25 @@ describe('GraphActions', () => {
     });
 
     it('zooms to 100 % and to fit with labels and tooltips of the legacy app', () => {
-        const { getByRole, onActualSize, onFit } = draw('app');
+        const { getByRole, scene } = draw('app');
 
         const actualSize = getByRole('button', withTooltip('Zoom to 100%'));
         expect(actualSize.textContent).toBe('50%');
         fireEvent.click(actualSize);
-        expect(onActualSize).toHaveBeenCalledTimes(1);
+        expect(scene.zoomTo100).toHaveBeenCalledTimes(1);
 
         fireEvent.click(getByRole('button', withTooltip('Zoom to fit')));
-        expect(onFit).toHaveBeenCalledTimes(1);
+        expect(scene.zoomToFit).toHaveBeenCalledTimes(1);
+    });
+
+    it('renders only the zoom button when the zoom level changes (§4)', () => {
+        const { getByRole, scene } = draw('app');
+        resetPerfStats();
+
+        act(() => scene.percent.set(75));
+
+        expect(getByRole('button', withTooltip('Zoom to 100%')).textContent).toBe('75%');
+        expect(perfSnapshot().counts).toEqual({ 'render.ZoomPercentButton': 1 });
     });
 
     it('shows 100 % for a zoom of 0 %, as the legacy app did', () => {

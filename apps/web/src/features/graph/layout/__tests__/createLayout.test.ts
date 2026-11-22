@@ -29,7 +29,7 @@ describe('createLayout', () => {
     });
 
     it('adds the flow rules with the constraints when "Vertical flow layout" is on', () => {
-        createLayout(true, options);
+        createLayout('flow', options);
         expect(createForceLayout).toHaveBeenLastCalledWith({
             ...forceOptions,
             flow: { constraints },
@@ -37,7 +37,7 @@ describe('createLayout', () => {
     });
 
     it('takes the plain force layout without constraints when it is off', () => {
-        createLayout(false, options);
+        createLayout('force', options);
         expect(createForceLayout).toHaveBeenLastCalledWith(forceOptions);
     });
 
@@ -46,13 +46,13 @@ describe('createLayout', () => {
         const large = { ...options, nodes: manyNodes(largeGraph.workerNodes) };
         const { constraints: _, ...largeOptions } = large;
 
-        expect(createLayout(true, large)).toEqual({ name: 'worker' });
+        expect(createLayout('flow', large)).toEqual({ name: 'worker' });
         expect(createWorkerLayout).toHaveBeenLastCalledWith({
             ...largeOptions,
             flow: { constraints },
         });
 
-        createLayout(true, { ...options, nodes: manyNodes(largeGraph.workerNodes - 1) });
+        createLayout('flow', { ...options, nodes: manyNodes(largeGraph.workerNodes - 1) });
         expect(createWorkerLayout).toHaveBeenCalledTimes(1);
         expect(createForceLayout).toHaveBeenCalledTimes(1);
     });
@@ -60,7 +60,7 @@ describe('createLayout', () => {
     it('lays out a large graph on the main thread where there are no web workers', () => {
         vi.stubGlobal('Worker', undefined);
 
-        createLayout(false, { ...options, nodes: manyNodes(largeGraph.workerNodes) });
+        createLayout('force', { ...options, nodes: manyNodes(largeGraph.workerNodes) });
 
         expect(createWorkerLayout).not.toHaveBeenCalled();
         expect(createForceLayout).toHaveBeenCalledTimes(1);

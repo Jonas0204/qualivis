@@ -68,7 +68,7 @@ auf Strings). Der Legacy-Capture füttert dieselbe Reihenfolge.
 | A21 | Eine Auswahl klappte im Dateibaum Ordner nach Name und Ebene auf, bei zwei gleichnamigen Ordnern auf einer Ebene (z. B. `packages/a/src`, `packages/b/src`) also womöglich den falschen | Aufgeklappt werden die Ordner auf dem Pfad der Datei | Fehler des Altsystems, in Monorepos (P05.5) häufig |
 | A22 | Jeder Wechsel der Ansicht (Doppelklick in eine KV, „Back to app graph“, Zurück im Browser) legt den Graphen neu aus, mit Zoom to fit. Bei einem großen App-Graphen blockiert schon der Start von WebCola (`start(40, 20, 20)`) die Seite für Sekunden, danach läuft die Animation von vorn | Eine Ansicht, die in derselben Analyse schon zu sehen war, kommt so zurück, wie sie verlassen wurde: gleiche Positionen und gleicher Zoom, ohne die ersten Iterationen. War das Layout zur Ruhe gekommen (oder angehalten), bleibt es stehen, bis ein Knoten gezogen wird; sonst läuft es von den Positionen aus weiter und passt am Ende ein. Neu ausgelegt wird wie bisher bei neuer Analyse, anderer Größenmetrik, anderer Einstellung „Node sizes based on metrics“ und wenn Knoten entfernt wurden (G5) | Bedienbarkeit bei großen Graphen (Nutzerentscheidung 10.11.2026) |
 | A23 | Das Code-Quality-Panel zeigt zu einer Metrik nur die kurze Beschreibung als Tooltip am Namen | Ein Klick auf den Namen (mit Info-Symbol) klappt unter dem Balken eine Erklärung auf: was die Metrik misst, die Formel, was zählt und was nicht (nach typhonjs-escomplex 0.1 und der JSX-Zählung der Analyse) und die Schwellen des Knotens. Tooltip, Werte und Balken bleiben wie im Altsystem | Verständlichkeit (Nutzerentscheidung 10.11.2026) |
-| A24 | Ein Layout läuft, bis es von selbst zur Ruhe kommt; bei großen Graphen kann das lange dauern. Transform, Schriftgröße und Linienbreite gleiten beim Zoomen per CSS-Übergang (0,1 s, ease-out); bei großen Graphen flackerte in Chrome dabei alles, auch die Kopfleiste | Ein Knopf „Stop layout“ links über dem Graphen ist sichtbar, solange das Layout läuft (auch nach dem Ziehen eines Knotens), und beendet es wie ein normales Ende (Zoom to fit beim ersten Ende eines Laufs, Beschriftungen neu gemessen). Den Übergang animiert `useZoomTransition` per `requestAnimationFrame`; die Linienbreite gleitet nur noch beim Zoomen mit dem Mausrad, nicht bei Zoom to fit und Zwei-Finger-Zoom | Bedienbarkeit bei großen Graphen (Nutzerentscheidung 10.11.2026) |
+| A24 | Ein Layout läuft, bis es von selbst zur Ruhe kommt; bei großen Graphen kann das lange dauern. Transform, Schriftgröße und Linienbreite gleiten beim Zoomen per CSS-Übergang (0,1 s, ease-out); bei großen Graphen flackerte in Chrome dabei alles, auch die Kopfleiste | Ein Knopf „Stop layout“ links über dem Graphen ist sichtbar, solange das Layout läuft (auch nach dem Ziehen eines Knotens), und beendet es wie ein normales Ende (Zoom to fit beim ersten Ende eines Laufs, Beschriftungen neu gemessen). Den Übergang animiert die Kamera der Graph-Szene (`scene/camera.ts`) per `requestAnimationFrame`; die Linienbreite gleitet nur noch beim Zoomen mit dem Mausrad, nicht bei Zoom to fit und Zwei-Finger-Zoom | Bedienbarkeit bei großen Graphen (Nutzerentscheidung 10.11.2026) |
 | A25 | Bei einer KV mit mehr als 30 Knoten und Fluss-Layout kam einmal der Tipp „Try out disabling flow layout on large graphs“ (Aktion „Change now“), weil WebCola bei großen Graphen langsam war | Kein Tipp: Das Fluss-Layout ist seit P08 eigener Code auf d3-force und schnell (Schritt 1,1 ms statt 69,5 ms, P08-README) | Der Tipp würde etwas Falsches nahelegen (Nutzerentscheidung 16.11.2026) |
 
 Die Golden-Tests sind von A8, A9 und A11 nicht betroffen (sie nutzen Standardeinstellungen und Klicks
@@ -107,4 +107,27 @@ ausgenommen (keine Komponenten).
 Bestehende Stellen werden beim nächsten Anfassen entfernt, sofern Tests und Verhalten gleich
 bleiben. Komponenten und Hooks müssen die Rules of React einhalten, sonst überspringt der Compiler
 sie still. Bauen und Tests laufen etwas langsamer (Babel-Durchlauf).
+
+### ADR-021 Graph-Ansicht: imperative Szene, React nur für Struktur
+**Kontext:** GraphView vereinte Modell, Layout, Kamera, Interaktion und Zeichnen (391 Zeilen) und
+hielt den Layout-Lauf an fünf Stellen von Hand nach (`run`-Vergleiche, Refs). Pan, Fit-Animation
+und Fading renderten bis zu 1.500 Knoten; der React Compiler übersprang acht Dateien (ADR-020).
+**Entscheidung (Nutzer, 22.11.2026):**
+- `GraphScene` (TypeScript ohne React, `features/graph/scene/`) besitzt Kamera, Layout-Lauf,
+  Writer, Label-Messung, Ziehen und Ereignisse. React rendert Struktur (welche Knoten, wie sie
+  aussehen) und liest Szenenwerte nur per `useSyncExternalStore`, wo sie angezeigt werden.
+- Was sich pro Frame ändert (Positionen, Kamera, Fading), schreiben Writer direkt ins DOM; sie
+  schreiben nur Änderungen.
+- Ein Layout-Lauf ist `scene.startRun()` → `stop`; Lauf-Zustand lebt im Lauf-Objekt. Die Szene
+  hat keinen eigenen Auf- und Abbau: Konstruktor ohne Seiteneffekte, Ref-Callbacks für DOM und
+  Listener, Läufe für Engine und Timer.
+- Modellwechsel sind ein Reducer (`model/graphModel.ts`); Ereignisse per Delegation an der
+  Knoten-Ebene; ein Index-Vertrag (`children[i]` ↔ `nodes[i]`) nur in `scene/sceneIndex.ts`.
+- Jede Komponente und jeder Hook muss der Compiler übersetzen (`test/reactCompiler.test.ts`);
+  `memo` nur als Listengrenze (`GraphNode`, flache Props).
+- Klassen sind in `features/graph/scene/` erlaubt (Ausnahme zu 05-konventionen §5): imperativer
+  Code mit eigenem Lebenszyklus, ohne React.
+**Folgen:** Neue Layout-Verfahren und Startpositionen ändern nur `layout/` (Naht `LayoutEngine`
+und `LayoutKey`). Die Szene ist ohne React testbar. Imperativer Code ist auf `scene/` begrenzt;
+Komponenten bleiben rein.
 

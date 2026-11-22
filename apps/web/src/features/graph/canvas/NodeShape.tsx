@@ -1,5 +1,5 @@
 import { graphSettings, type Node } from '@qualivis/core';
-import { type CSSProperties, type MouseEventHandler, type SVGProps, useContext } from 'react';
+import { type CSSProperties, type SVGProps, useContext } from 'react';
 import { GraphDefsContext } from './graphDefsContext';
 
 type Shape = Pick<Node, 'type' | 'kind' | 'special' | 'returnsJSX'>;
@@ -19,7 +19,6 @@ type NodeShapeProps = {
     /** Cluster colours; they win over type, selection and ring. */
     fill?: string;
     stroke?: string;
-    onOverlayClick?: MouseEventHandler<SVGCircleElement>;
 };
 
 export const NodeShape = ({
@@ -29,7 +28,6 @@ export const NodeShape = ({
     ring,
     fill,
     stroke,
-    onOverlayClick,
 }: NodeShapeProps) => {
     const { hatch } = useContext(GraphDefsContext);
     const ringStyle = { stroke: stroke ?? (ring ? `var(--qv-${ring})` : color(node)) };
@@ -39,10 +37,13 @@ export const NodeShape = ({
         <>
             <circle
                 r={radius}
-                style={{ fill: fill ?? color(node, selected ? '-selected' : '-fill') }}
+                // The fading sets --qv-node-fill on indirect nodes (writeNodeFade).
+                style={{
+                    fill: `var(--qv-node-fill, ${fill ?? color(node, selected ? '-selected' : '-fill')})`,
+                }}
             />
-            {/* biome-ignore lint/a11y/noStaticElementInteractions: mouse only like the legacy graph; keyboard access to the nodes follows in P08-S07 */}
             <circle
+                data-part="overlay"
                 r={radius}
                 fill={hatched ? `url(#${hatch})` : 'transparent'}
                 strokeWidth={
@@ -51,7 +52,6 @@ export const NodeShape = ({
                         : graphSettings.circleStrokeWidth
                 }
                 style={ringStyle}
-                onClick={onOverlayClick}
             />
             {node.returnsJSX && (
                 <circle

@@ -14,8 +14,8 @@ Vollbild-Wechsel → nur „Zoom to fit“).
 | Einstellung | Wirkung | Prüfbar durch |
 |---|---|---|
 | `colaLayout` | Fluss-Layout: d3-force mit Fluss-Regeln (an) / reines Kraft-Layout (aus) | Komponententest mit Engine-Spion |
-| `hideOverlappingLabels` | Label-Kollision an/aus | Test `useLabelCollision` |
-| `fade` | Ausblenden bei Klick/Strg+Hover an/aus | `useFade.test.tsx` |
+| `hideOverlappingLabels` | Label-Kollision an/aus | `scene/__tests__/labels.test.ts`, GraphView-Test (G18) |
+| `fade` | Ausblenden bei Klick/Strg+Hover an/aus | `scene/__tests__/fade.test.ts`, GraphView-Test (G1, G6) |
 | `highlightIndirectNodes` | Indirekte Knoten bleiben sichtbar + `#fafafa`-Füllung | Test |
 | `currentSizeMetricErrorHighlighting` | Klassen `warn`/`error` an Overlay/innerem Kreis | Test |
 | `autoZoom` | Einpassen nach erstem Layout-Ende | Test (Fake-Engine) |
@@ -28,8 +28,11 @@ Vollbild-Wechsel → nur „Zoom to fit“).
    dem nächsten Frame; jede andere Änderung → Graph neu aufbauen und Layout neu starten
    (`firstSimulation` zurücksetzen → `autoZoom` greift erneut).
 2. `GraphView` bekommt die Einstellungen bisher als Prop `settings` (Standard `defaultSettings`)
-   und reicht sie an `GraphCanvas` und `useFade` weiter. Die Prop durch `settingsAtom` ersetzen und
-   fehlende Wirkungen nachziehen.
+   und reicht sie an `GraphCanvas` (Darstellung) und über `useGraphScene` an die Szene weiter
+   (`scene.configure`, Layout-Schlüssel `layoutKey`). Die Prop durch `settingsAtom` ersetzen und
+   fehlende Wirkungen nachziehen. Offen seit vor dem Umbau: Wechselt `colaLayout` bei einer ruhend
+   wiederhergestellten Ansicht, bekommt die neue Engine `restore: { running: false }`, endet sofort
+   und legt nicht neu aus; `restore` nur für ein neu gezeigtes Modell übergeben (`GraphScene.startRun`).
 3. Je Zeile der Tabelle ein Verhaltenstest (jsdom, Fake-Engine; Einstellung per
    `initial(settingsAtom, { ...defaultSettings, <schalter>: … })`, Änderung während des Tests per
    `act(() => store.set(settingsAtom, …))`).

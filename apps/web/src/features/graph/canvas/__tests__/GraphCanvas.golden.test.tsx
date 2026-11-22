@@ -1,8 +1,10 @@
 // The SVG markup of every node and link against the DOM of the legacy graph (testdata/golden,
 // format: snapshot() in tools/legacy/capture.browser.js). Positions come from the golden, because
-// only the markup is compared here; colours and layout need the visual comparison.
+// only the markup is compared here; colours and layout need the visual comparison. A layout run
+// with an engine that moves nothing writes them and the links (GraphScene).
 // Opt-in, not part of `pnpm check`: the graph no longer keeps the legacy classes. Run it with
-// `pnpm test:legacy-dom`; failures at the classes are expected.
+// `pnpm test:legacy-dom`; failures at the classes and at the attributes of the scene (data-part,
+// data-function, the fill variable of the fading) are expected.
 import {
     type AnalysisResult,
     analyzeProject,
@@ -11,10 +13,13 @@ import {
     graphSettings,
     type View,
 } from '@qualivis/core';
+import { act } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { selectViewGraph } from '../../../../state/selectViewGraph';
+import { fakeLayout } from '../../../../test/fakeLayout';
 import { goldenFiles, loadFixture, readGolden } from '../../../../test/fixtures';
 import { renderWithState } from '../../../../test/renderWithState';
+import { GraphScene } from '../../scene/GraphScene';
 import { GraphCanvas } from '../GraphCanvas';
 
 type DomNode = {
@@ -63,24 +68,40 @@ const drawLikeLegacy = (result: AnalysisResult, snapshot: DomSnapshot) => {
     if (!viewGraph) {
         throw new Error(`no graph for ${snapshot.url}`);
     }
-    const model = buildViewModel(viewGraph.graph, {
-        view: viewGraph.view,
+    const sizing = {
         sizeMetric: graphSettings.defaultSizeMetric,
-        nodeSizesBasedOnMetrics: defaultSettings.nodeSizesBasedOnMetrics ?? true,
-    });
+        nodeSizesBasedOnMetrics: defaultSettings.nodeSizesBasedOnMetrics,
+    };
+    const model = buildViewModel(viewGraph.graph, { view: viewGraph.view, ...sizing });
     model.nodes.forEach((node, i) => {
         node.x = snapshot.nodes[i]?.x;
         node.y = snapshot.nodes[i]?.y;
     });
 
+    const scene = new GraphScene({
+        createLayout: fakeLayout().createLayout,
+        views: new WeakMap(),
+        actions: {
+            selectNode: vi.fn(),
+            deselect: vi.fn(),
+            openComponent: vi.fn(),
+            removeNode: vi.fn(),
+        },
+    });
     const { container } = renderWithState(
         <GraphCanvas
+            scene={scene}
             nodes={model.nodes}
-            links={model.links}
             view={viewGraph.view}
-            settings={defaultSettings}
+            options={defaultSettings}
+            showCluster={false}
+            selected={new Set()}
         />
     );
+    const shown = { viewGraph, removedIds: [], sizing, model, restored: undefined };
+    act(() => {
+        scene.startRun({ shown, method: 'flow' });
+    });
     return { container, view: viewGraph.view };
 };
 

@@ -75,7 +75,7 @@ const componentIdOf = (snapshot: DomSnapshot): string => {
 const visualOptions = (view: View) => ({
     view,
     sizeMetric: graphSettings.defaultSizeMetric,
-    nodeSizesBasedOnMetrics: defaultSettings.nodeSizesBasedOnMetrics ?? true,
+    nodeSizesBasedOnMetrics: defaultSettings.nodeSizesBasedOnMetrics,
 });
 
 const expectNode = (node: VisualNode, legacy: DomNode, at: string): void => {

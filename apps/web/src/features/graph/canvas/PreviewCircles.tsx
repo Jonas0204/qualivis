@@ -1,20 +1,10 @@
-import {
-    graphSettings,
-    type Node,
-    previewCircles,
-    previewDots,
-    type VisualNode,
-} from '@qualivis/core';
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import { graphSettings, previewCircles, previewDots, type VisualNode } from '@qualivis/core';
 import { PreviewShape, previewDotsStyle } from './NodeShape';
 
-type PreviewCirclesProps = {
-    node: VisualNode;
-    onClick?: (fn: Node, node: VisualNode, event: ReactMouseEvent<SVGCircleElement>) => void;
-};
+type PreviewCirclesProps = { node: VisualNode };
 
 /** The functions of an app view node as small circles around it, and "..." where they no longer fit. */
-export const PreviewCircles = ({ node, onClick }: PreviewCirclesProps) => {
+export const PreviewCircles = ({ node }: PreviewCirclesProps) => {
     const functions = node.functions ?? [];
     const circles = previewCircles(node.width, functions);
     const dots = previewDots(node.width, functions);
@@ -28,8 +18,10 @@ export const PreviewCircles = ({ node, onClick }: PreviewCirclesProps) => {
                 return (
                     fn && (
                         <PreviewShape
-                            // Index as key: the circles keep the order of the functions.
+                            // Index as key: the circles keep the order of the functions. The
+                            // index also tells a click which function it selects (sceneIndex).
                             key={index}
+                            data-function={index}
                             fn={fn}
                             r={graphSettings.previewCircleRadius}
                             cx={circle.cx}
@@ -37,7 +29,6 @@ export const PreviewCircles = ({ node, onClick }: PreviewCirclesProps) => {
                             strokeWidth={graphSettings.circleStrokeWidth}
                             opacity={0.5}
                             style={circle.hidden ? { display: 'none' } : undefined}
-                            onClick={onClick && (event => onClick(fn, node, event))}
                         >
                             <title>{circle.id}</title>
                         </PreviewShape>

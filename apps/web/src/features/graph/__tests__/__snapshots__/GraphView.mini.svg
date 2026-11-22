@@ -1,0 +1,190 @@
+<svg aria-label="Component graph" class="qv-graph" role="img">
+  <defs>
+    <marker id="qv-arrowhead" markerHeight="8" markerWidth="8" orient="auto" refX="9" refY="0" viewBox="-0 -5 10 10">
+      <path d="M 0,-5 L 10 ,0 L 0,5" fill="#999" stroke="none" />
+    </marker>
+    <pattern height="5" id="qv-hatch" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="5">
+      <line opacity="0.6" stroke-width="2" style="stroke: var(--qv-graph-component)" x1="0" x2="0" y1="0" y2="5" />
+    </pattern>
+  </defs>
+  <g class="zoom-group" style="--qv-label-font-size: 7.018px; --qv-link-stroke-width: 0.561" transform="translate(57.5,7.5) scale(2.85)">
+    <g class="links" style="fill: none; stroke-opacity: 0.6; stroke-width: var(--qv-link-stroke-width, 0.8); stroke: rgb(153, 153, 153)">
+      <g style="transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+        <path d="M0,0L389.41,0M0,0L187.4,0M0,0L696.5,0M0,0L294.45,0M600,0L506.68,0M700,0L609.6,0" />
+        <path d="M100,0L389.41,0" stroke-dasharray="4 2" />
+        <path d="M385.37,2.25L389.86,0L385.37,-2.25ZM183.36,2.25L187.85,0L183.36,-2.25ZM692.46,2.25L696.95,0L692.46,-2.25ZM290.41,2.25L294.9,0L290.41,-2.25ZM510.72,-2.25L506.23,0L510.72,2.25ZM613.64,-2.25L609.15,0L613.64,2.25ZM385.37,2.25L389.86,0L385.37,-2.25Z" style="fill: rgb(153, 153, 153); stroke: none" />
+      </g>
+      <g style="transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+        <path d="" />
+        <path d="" stroke-dasharray="4 2" />
+        <path d="" style="fill: rgb(153, 153, 153); stroke: none" />
+      </g>
+    </g>
+    <g class="nodes">
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(0, 0)">
+        <circle r="20.342" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="url(#qv-hatch)" r="20.342" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <circle cx="0" cy="-24.342" data-function="0" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview); stroke: var(--qv-graph-special)">
+          <title>
+            constructor
+          </title>
+        </circle>
+        <circle cx="6.904" cy="-23.343" data-function="1" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview); stroke: var(--qv-graph-special)">
+          <title>
+            componentDidMount
+          </title>
+        </circle>
+        <circle cx="13.241" cy="-20.426" data-function="2" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview); stroke: var(--qv-graph-special)">
+          <title>
+            componentWillMount
+          </title>
+        </circle>
+        <circle cx="18.49" cy="-15.832" data-function="3" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview-jsx); stroke: var(--qv-graph-special)">
+          <title>
+            render
+          </title>
+        </circle>
+        <circle cx="22.221" cy="-9.937" data-function="4" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview-jsx); stroke: var(--qv-graph-function)">
+          <title>
+            renderTitle
+          </title>
+        </circle>
+        <circle cx="24.127" cy="-3.227" data-function="5" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            helper
+          </title>
+        </circle>
+        <circle cx="24.052" cy="3.748" data-function="6" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            handleIncrement
+          </title>
+        </circle>
+        <circle cx="22.001" cy="10.416" data-function="7" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            loadTodos
+          </title>
+        </circle>
+        <circle cx="18.143" cy="16.228" data-function="8" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            computeTotal
+          </title>
+        </circle>
+        <circle cx="12.796" cy="20.708" data-function="9" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            emptyMethod
+          </title>
+        </circle>
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            App
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(100, 0)">
+        <circle r="7.569" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="url(#qv-hatch)" r="7.569" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <circle cx="0" cy="-11.569" data-function="0" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview); stroke: var(--qv-graph-special)">
+          <title>
+            shouldComponentUpdate
+          </title>
+        </circle>
+        <circle cx="6.581" cy="-9.516" data-function="1" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview); stroke: var(--qv-graph-special)">
+          <title>
+            render
+          </title>
+        </circle>
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            BaseWidget
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(200, 0)">
+        <circle r="12.101" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="transparent" r="12.101" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <circle cx="0" cy="-16.101" data-function="0" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview-jsx); stroke: var(--qv-graph-function)">
+          <title>
+            renderBadge#23
+          </title>
+        </circle>
+        <circle cx="6.782" cy="-14.603" data-function="1" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            handleClick#11
+          </title>
+        </circle>
+        <circle cx="12.301" cy="-10.388" data-function="2" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-function-preview); stroke: var(--qv-graph-function)">
+          <title>
+            formatValue#16
+          </title>
+        </circle>
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            Counter
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(300, 0)">
+        <circle r="5.046" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="transparent" r="5.046" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            Footer
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(400, 0)">
+        <circle r="10.093" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="url(#qv-hatch)" r="10.093" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <circle cx="0" cy="-14.093" data-function="0" opacity="0.5" r="3" stroke-width="1" style="fill: var(--qv-graph-special-preview-jsx); stroke: var(--qv-graph-special)">
+          <title>
+            render
+          </title>
+        </circle>
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            Header
+          </tspan>
+          <tspan dy="1.2em" x="0">
+            <tspan style="dominant-baseline: central; fill: var(--qv-warn); font-family: var(--qv-font-icons), monospace; text-anchor: middle">
+              device_hub
+            </tspan>
+          </tspan>
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(500, 0)">
+        <circle r="6.18" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="transparent" r="6.18" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            TodoItem
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(600, 0)">
+        <circle r="9.097" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="transparent" r="9.097" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            TodoList
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+      <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)" transform="translate(700, 0)">
+        <circle r="3" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
+        <circle data-part="overlay" fill="transparent" r="3" stroke-width="1" style="stroke: var(--qv-graph-component)" />
+        <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+          <tspan>
+            ConnectedTodoList
+          </tspan>
+          <tspan dy="1.2em" x="0" />
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>

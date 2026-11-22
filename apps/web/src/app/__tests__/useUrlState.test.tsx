@@ -2,9 +2,9 @@ import { analyzeProject } from '@qualivis/core';
 import { act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GraphView } from '../../features/graph/GraphView';
-import type { LayoutFactory } from '../../features/graph/layout/createLayout';
 import { analysisAtom, initialAnalysisState } from '../../state/analysisAtoms';
 import { componentIdAtom } from '../../state/viewAtoms';
+import { fakeLayout } from '../../test/fakeLayout';
 import { loadFixture } from '../../test/fixtures';
 import { chooseOption, chosenLabel } from '../../test/nativeSelect';
 import { renderHookWithState, renderWithState } from '../../test/renderWithState';
@@ -116,30 +116,8 @@ describe('useUrlState', () => {
     });
 });
 
-/** Fake engine: puts the nodes in a row at once and reports the end. */
-const createLayout: LayoutFactory = (_flowLayout, { nodes }) => {
-    const ends = new Set<() => void>();
-    return {
-        start: () => {
-            nodes.forEach((node, index) => {
-                node.x = index * 100;
-                node.y = 0;
-            });
-            for (const end of ends) {
-                end();
-            }
-        },
-        stop: () => {},
-        halt: () => {},
-        onTick: () => () => undefined,
-        onEnd: listener => {
-            ends.add(listener);
-            return () => ends.delete(listener);
-        },
-        drag: () => {},
-        dragEnd: () => {},
-    };
-};
+/** Engines that put the nodes in a row and report the end at once. */
+const { createLayout } = fakeLayout({ endOnStart: true });
 
 const measure = {
     bounds: () => ({ x: 0, y: 0, width: 100, height: 100 }),

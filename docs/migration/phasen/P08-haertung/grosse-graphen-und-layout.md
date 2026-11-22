@@ -83,9 +83,9 @@ CSS-Transitions.
 | Fester `box-sizing`-Wert im Graph | `graph.css` (`.qv-graph :not(svg)`) | Style pro Bild 480 ms → 3 ms (700 Knoten) |
 | Layout im Web Worker ab 300 Knoten | `layout/layoutHost.ts`, `layoutWorker.ts`, `workerLayout.ts`, `createLayout.ts` | Schritte warten nicht mehr auf Bilder; Seite bleibt bedienbar |
 | Kollision mit Gitter statt Quadtree (nur im Worker) | `layout/gridCollide.ts` | Schritt bei 1.500 Knoten 15,2 → 10,9 ms |
-| Kanten als wenige SVG-Pfade (bis 22.11.2026 erst ab 500 Kanten, seitdem immer) | `GraphLinks.tsx`, `linkPaths.ts` | 6 Elemente statt tausender Linien mit Markern |
-| Unsichtbares beim Aufbau auslassen | `nodePositions.ts`, `linkPaths.ts`, `zoomMath.ts` (`drawnArea`) | weniger Schreiben, Layout und Paint pro Bild |
-| Endpositionen sofort zeichnen | `useLayout.ts` | „Zoom to fit“ und Label-Messung sehen den fertigen Graph |
+| Kanten als wenige SVG-Pfade (bis 22.11.2026 erst ab 500 Kanten, seitdem immer) | `GraphLinks.tsx`, `scene/linkWriter.ts`, `scene/linkPaths.ts` | 6 Elemente statt tausender Linien mit Markern |
+| Unsichtbares beim Aufbau auslassen | `scene/nodeWriters.ts`, `scene/linkPaths.ts`, `scene/zoomMath.ts` (`drawnArea`) | weniger Schreiben, Layout und Paint pro Bild |
+| Endpositionen sofort zeichnen | `scene/layoutSession.ts` | „Zoom to fit“ und Label-Messung sehen den fertigen Graph |
 
 Die Grenze steht in `layout/largeGraph.ts` (`workerNodes: 300`). Kleinere Graphen laufen wie
 bisher (eine Schleife im Haupt-Thread, d3-Kollision). Die Grenze `bundledLinks: 500` für die
@@ -123,10 +123,10 @@ Kanten ist seit 22.11.2026 weg: Alle Graphen zeichnen ihre Kanten als Pfade.
   und Spitzen deckungsgleich mit den Einzellinien.
 - Die Spitzen folgen der Linienbreite, die das Zoomen setzt (Zielwert; sie blenden nicht mit dem
   100-ms-Übergang des Mausrads).
-- React zeichnet die Pfade leer. `GraphLinks` schreibt die `d`-Attribute selbst, nach jedem
-  Rendern und pro Layout-Bild über `GraphCanvas` (`canvasRef.move`), das auch die Knoten-Ebene
-  (`GraphNodes`) bewegt. Bis 22.11.2026 suchte `writePositions` die Ebenen über Klassennamen und
-  eine WeakMap im DOM.
+- React zeichnet die Pfade leer. Die Graph-Szene (`scene/linkWriter.ts`, ADR-021) schreibt die
+  `d`-Attribute beim Start eines Laufs, pro Layout-Bild und beim Fading. Sie merkt sich die
+  Pfaddaten jeder Kante aus dem letzten Schreiben; ein Fade bewegt keinen Knoten und setzt die
+  Pfade daraus nur neu zusammen.
 - **Sichtbare Abweichung:** Linien eines gemeinsamen Pfads werden an Kreuzungen nicht dunkler
   (ein Pfad wird als eine Fläche mit einer Deckkraft gezeichnet). Dichte Bereiche wirken etwas
   heller. Noch kein ADR-011-Eintrag.
@@ -152,6 +152,25 @@ Zeit vom Start des Layouts bis zur Ruhe:
 | 1.000 Knoten, 3.017 Kanten | nicht gemessen | nicht gemessen | 1,7 s | 33 ms |
 | 1.500 Knoten, 4.517 Kanten | über 5 min (abgebrochen) | 35 s | 3,0 s | 33 ms |
 | 1.500 Knoten als Kette | nicht gemessen | nicht gemessen | 1,7 s | 17 ms |
+
+Umbau auf die Graph-Szene (ADR-021, 22.11.2026), 1.500 Knoten und 4.517 Kanten, gebauter
+Stand im Browser-Bereich der Desktop-App (Chromium 156), Fenster verdeckt. JS-Zeit bis zur nächsten
+Task (`MessageChannel`), Style und Layout über erzwungenes `getBBox`/`offsetHeight`, Median aus
+acht Wiederholungen:
+
+| Vorgang | vorher | jetzt |
+|---|---|---|
+| Klick auf Knoten (Auswahl und Fading), JS | 10–14 ms | 5,3 ms |
+| anderer Knoten im Fading, JS | 7–9 ms | 4,2 ms |
+| Fade-in (Klick auf Hintergrund), JS | 5–6 ms | 2,5 ms |
+| Fading per Strg-Hover, JS | – | 3,2 ms |
+| Teile eines Fades: `fadeGraph` / Knoten / Kanten | – | 1,0 / 1,1 / 0,9 ms |
+| Style und Layout: Auswahl / Fade-in / anderer Knoten | 17–19 ms | 17 / 13 / 6 ms |
+| Renders: Fading / Auswahl / Pan / Mausrad / Größenänderung | 1.500 Knoten / 2 / 1 / 1 / 1 | 0 / 2 Knoten / 0 / nur Prozent-Knopf / 0 |
+| Start bis Ende des Layouts | 1,43 s | 1,27–1,31 s |
+
+Die Zeit zum Schreiben eines Layout-Bilds (vorher 5,3 ms) war mit verdecktem Fenster nicht messbar,
+weil der Browser dort die Bilder drosselt; sie ist bei sichtbarem Fenster nachzumessen.
 
 ### A6. Erwogen und verworfen oder zurückgestellt
 

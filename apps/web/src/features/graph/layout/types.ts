@@ -1,5 +1,5 @@
-// Layout interface of the graph. Engines mutate x/y of the nodes they get and report ticks; React
-// only reads the positions.
+// Layout interface of the graph. Engines mutate x/y of the nodes they get and report ticks; the
+// graph scene writes the positions into the drawn graph.
 
 export type LayoutNode = {
     id: string;

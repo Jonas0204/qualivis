@@ -12,6 +12,10 @@ Funktion aufgerufen wurde, oder spiegeln den Code nur wider.
 | „Klick auf ‚Save‘ speichert `colaLayout: false` in `localStorage['qualivis.settings']`“ | „`setState` wurde mit X aufgerufen“ |
 | „Nach Doppelklick auf ‚App‘ zeigt der Graph 11 Knoten und die URL enthält `?id=`“ | Snapshot der ganzen Seite |
 
+Ein Test pro beobachtbarem Verhalten, nicht pro Codepfad. Offensichtlichen Programmfluss
+(Weiterreichen von Props, Aufruf-Reihenfolge) nicht eigens testen, wenn ein Verhaltenstest oder
+Snapshot ihn schon abdeckt.
+
 ## 2. Testebenen
 
 ```
@@ -74,6 +78,9 @@ Regeln:
 
 Ja: kleine, reine Anzeige-Bausteine mit festem Markup (Legende, Metrik-Balken, Icon-Beschreibung,
 SVG-Knoten für einen festen Eingabeknoten). Inline-Snapshots bevorzugen (im Review sichtbar).
+Größeres festes Markup (Legende, SVG eines kleinen Graphen) als Datei-Snapshot
+(`toMatchFileSnapshot`), wo er mehrere Einzelprüfungen ersetzt; SVG über `test/svgSnapshot.ts`
+mit sortierten Attributen, weil die Szene Attribute nach React schreibt.
 Nein: ganze Seiten, Komponenten mit Zufall/Zeit, große Graphen. Snapshot-Änderungen werden im
 Review begründet, nie blind aktualisiert (`-u` nur nach Prüfung).
 

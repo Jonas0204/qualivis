@@ -12,7 +12,7 @@ export type Settings = {
     hideOverlappingLabels?: boolean;
 };
 
-export const defaultSettings: Settings = {
+export const defaultSettings: Required<Settings> = {
     text: true,
     fade: true,
     highlightIndirectNodes: true,

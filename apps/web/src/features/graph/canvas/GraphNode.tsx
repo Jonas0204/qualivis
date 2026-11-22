@@ -1,53 +1,28 @@
-import { mainRadius, type Node, type Settings, type View, type VisualNode } from '@qualivis/core';
-import {
-    type CSSProperties,
-    memo,
-    type MouseEvent as ReactMouseEvent,
-    type PointerEvent as ReactPointerEvent,
-    type Ref,
-} from 'react';
+import { mainRadius, type View, type VisualNode } from '@qualivis/core';
+import { type CSSProperties, memo } from 'react';
 import { countEvent } from '../../../lib/perfStats';
+import { fadeTransition } from '../scene/fade';
 import { NodeShape } from './NodeShape';
 import { PreviewCircles } from './PreviewCircles';
-import { fadeTransition } from './useFade';
-
-export type GraphNodeSettings = Pick<Settings, 'text' | 'currentSizeMetricErrorHighlighting'>;
-
-type Handler<E> = (node: VisualNode, event: E) => void;
-
-/** What a node reports to the graph view; every handler gets the node. */
-export type NodeEvents = {
-    /** Starts dragging (useNodeDrag). */
-    onPointerDown?: Handler<ReactPointerEvent<SVGGElement>>;
-    /** Click on the overlay circle; the label lets clicks through (`pointer-events: none`). */
-    onCircleClick?: Handler<ReactMouseEvent<SVGCircleElement>>;
-    /** Click on a preview circle (G4); it goes on to `onClick` of the node. */
-    onPreviewClick?: (fn: Node, node: VisualNode, event: ReactMouseEvent<SVGCircleElement>) => void;
-    onClick?: Handler<ReactMouseEvent<SVGGElement>>;
-    onDoubleClick?: Handler<ReactMouseEvent<SVGGElement>>;
-    onPointerEnter?: Handler<ReactPointerEvent<SVGGElement>>;
-    onPointerLeave?: Handler<ReactPointerEvent<SVGGElement>>;
-};
 
 type GraphNodeProps = {
     node: VisualNode;
     view: View;
-    settings: GraphNodeSettings;
-    selected?: boolean;
-    /** Cluster colour, or the fill of an indirect node while faded. */
+    /** Setting "text": label and icons. */
+    text: boolean;
+    /** Setting: ring colour of metric warnings and errors. */
+    currentSizeMetricErrorHighlighting: boolean;
+    selected: boolean;
+    /** Cluster colours. */
     fill?: string;
     stroke?: string;
-    /** Set while the graph is faded. */
-    opacity?: number;
-    /** Overlapping label (useLabelCollision): hidden, the node shows it as tooltip instead. */
-    labelHidden?: boolean;
-    labelRef?: Ref<SVGTSpanElement>;
-    events?: NodeEvents;
+    /** Overlapping label (LabelScheduler): hidden, the node shows it as tooltip instead. */
+    labelHidden: boolean;
 };
 
 const styles = {
     node: { cursor: 'pointer', outline: 'none', transition: fadeTransition },
-    // GraphCanvas sets the font size on the zoom group.
+    // The camera sets the font size on the zoom group.
     label: {
         fontSize: 'var(--qv-label-font-size, 14px)',
         dominantBaseline: 'central',
@@ -55,6 +30,7 @@ const styles = {
         pointerEvents: 'none',
         fill: 'var(--colorText)',
     },
+    hidden: { display: 'none' },
     icon: {
         fontFamily: 'var(--qv-font-icons), monospace',
         textAnchor: 'middle',
@@ -62,7 +38,7 @@ const styles = {
     },
 } satisfies Record<string, CSSProperties>;
 
-const ringOf = (node: VisualNode, highlight?: boolean) => {
+const ringOf = (node: VisualNode, highlight: boolean) => {
     if (!highlight) {
         return undefined;
     }
@@ -74,54 +50,39 @@ const ringOf = (node: VisualNode, highlight?: boolean) => {
 
 /**
  * One node of the graph: circles, preview circles (app view) and label with icons, at 0, 0. Its
- * position is not React's: GraphNodes writes it (writeNodePositions).
+ * position and fading are not React's: the scene writes them (nodeWriters) and handles its events.
+ * `memo` with flat props: the compiler memoizes the list of GraphNodes as a whole, so without it
+ * every selection would render all nodes.
  */
 export const GraphNode = memo(
     ({
         node,
         view,
-        settings,
-        selected = false,
+        text,
+        currentSizeMetricErrorHighlighting,
+        selected,
         fill,
         stroke,
-        opacity,
-        labelHidden = false,
-        labelRef,
-        events = {},
+        labelHidden,
     }: GraphNodeProps) => {
         countEvent('render.GraphNode');
-        const on = <E,>(handler?: Handler<E>) => handler && ((event: E) => handler(node, event));
         const labelText = node.label || node.id;
-        const tooltip = settings.text && labelHidden;
+        const tooltip = text && labelHidden;
 
         return (
-            // biome-ignore lint/a11y/noStaticElementInteractions: mouse only like the legacy graph; keyboard access to the nodes follows in P08-S07
-            <g
-                className="node"
-                style={{ ...styles.node, opacity }}
-                onPointerDown={on(events.onPointerDown)}
-                onClick={on(events.onClick)}
-                onDoubleClick={on(events.onDoubleClick)}
-                onPointerEnter={on(events.onPointerEnter)}
-                onPointerLeave={on(events.onPointerLeave)}
-            >
+            <g className="node" style={styles.node}>
                 <NodeShape
                     node={node}
                     radius={mainRadius(node.width, view)}
                     selected={selected}
-                    ring={ringOf(node, settings.currentSizeMetricErrorHighlighting)}
+                    ring={ringOf(node, currentSizeMetricErrorHighlighting)}
                     fill={fill}
                     stroke={stroke}
-                    onOverlayClick={on(events.onCircleClick)}
                 />
-                {view === 'app' && node.functions && (
-                    <PreviewCircles node={node} onClick={events.onPreviewClick} />
-                )}
-                {settings.text && (
+                {view === 'app' && node.functions && <PreviewCircles node={node} />}
+                {text && (
                     <text style={styles.label}>
-                        <tspan ref={labelRef} style={tooltip ? { display: 'none' } : undefined}>
-                            {labelText}
-                        </tspan>
+                        <tspan style={tooltip ? styles.hidden : undefined}>{labelText}</tspan>
                         <tspan dy="1.2em" x={0}>
                             {node.icons?.map((icon, index) => (
                                 // Index as key: a node can have the same icon twice.

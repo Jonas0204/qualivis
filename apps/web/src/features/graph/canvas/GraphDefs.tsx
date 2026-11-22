@@ -1,7 +1,7 @@
 import { graphSettings } from '@qualivis/core';
 import { useContext } from 'react';
+import { arrowMarker } from '../scene/linkPaths';
 import { GraphDefsContext } from './graphDefsContext';
-import { arrowMarker } from './linkPaths';
 
 /** Line of the hatch pattern: twice the circle stroke (legacy createSVG, graph.component.ts:504-506). */
 const hatchStrokeWidth = Math.max(graphSettings.circleStrokeWidth * 2, 1);
