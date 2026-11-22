@@ -4,6 +4,9 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 /** The settings of the fading: "fade" and "highlight indirect nodes" (both on by default). */
 export type FadeSettings = Pick<Settings, 'fade' | 'highlightIndirectNodes'>;
 
+/** Fading of nodes and links; the easing is d3.easeCubicInOut, as in the legacy graph. */
+export const fadeTransition = 'opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)';
+
 /** What stays visible while the graph is faded to a node (§12); the rest fades to 10 %. */
 export type GraphFade<L extends LinkEnds = LinkEnds> = {
     /** The node itself and every node connected to it. */

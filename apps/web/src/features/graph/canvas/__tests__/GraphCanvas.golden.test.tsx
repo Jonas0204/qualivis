@@ -160,11 +160,15 @@ const expectMarkup = (result: AnalysisResult, fixture: string, file: string): vo
         }
     });
 
-    const lines = Array.from(container.querySelectorAll('g.links line'));
-    expect(
-        lines.map(line => line.getAttribute('stroke-dasharray')),
-        `${label} links`
-    ).toEqual(snapshot.links.map(link => link.dash));
+    // The links are paths now (GraphLinks): compare how many solid and dashed lines they hold.
+    const [solid, dashed] = Array.from(
+        container.querySelectorAll('g.links > g:first-child > path'),
+        path => path.getAttribute('d')?.match(/M/g)?.length ?? 0
+    );
+    expect({ solid, dashed }, `${label} links`).toEqual({
+        solid: snapshot.links.filter(link => !link.dash).length,
+        dashed: snapshot.links.filter(link => link.dash).length,
+    });
 };
 
 const legacyDom = import.meta.env.MODE === 'legacy-dom';

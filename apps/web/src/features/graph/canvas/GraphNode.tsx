@@ -9,6 +9,7 @@ import {
 import { countEvent } from '../../../lib/perfStats';
 import { NodeShape } from './NodeShape';
 import { PreviewCircles } from './PreviewCircles';
+import { fadeTransition } from './useFade';
 
 export type GraphNodeSettings = Pick<Settings, 'text' | 'currentSizeMetricErrorHighlighting'>;
 
@@ -45,12 +46,7 @@ type GraphNodeProps = {
 };
 
 const styles = {
-    // The easing is d3.easeCubicInOut, like the fade transition of the legacy graph.
-    node: {
-        cursor: 'pointer',
-        outline: 'none',
-        transition: 'opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)',
-    },
+    node: { cursor: 'pointer', outline: 'none', transition: fadeTransition },
     // GraphCanvas sets the font size on the zoom group.
     label: {
         fontSize: 'var(--qv-label-font-size, 14px)',
@@ -66,10 +62,6 @@ const styles = {
     },
 } satisfies Record<string, CSSProperties>;
 
-/** `transform` of a node group at the node position. */
-export const nodeTransform = (node: { x?: number; y?: number }): string =>
-    `translate(${node.x ?? 0}, ${node.y ?? 0})`;
-
 const ringOf = (node: VisualNode, highlight?: boolean) => {
     if (!highlight) {
         return undefined;
@@ -81,8 +73,8 @@ const ringOf = (node: VisualNode, highlight?: boolean) => {
 };
 
 /**
- * One node of the graph: circles, preview circles (app view) and label with icons. Renders again
- * only when a prop changes; while the layout runs, writePositions moves it without React.
+ * One node of the graph: circles, preview circles (app view) and label with icons, at 0, 0. Its
+ * position is not React's: GraphNodes writes it (writeNodePositions).
  */
 export const GraphNode = memo(
     ({
@@ -97,8 +89,6 @@ export const GraphNode = memo(
         labelRef,
         events = {},
     }: GraphNodeProps) => {
-        // The layout moves `node` in place; compiled, the transform would stay cached by node identity.
-        'use no memo';
         countEvent('render.GraphNode');
         const on = <E,>(handler?: Handler<E>) => handler && ((event: E) => handler(node, event));
         const labelText = node.label || node.id;
@@ -108,7 +98,6 @@ export const GraphNode = memo(
             // biome-ignore lint/a11y/noStaticElementInteractions: mouse only like the legacy graph; keyboard access to the nodes follows in P08-S07
             <g
                 className="node"
-                transform={nodeTransform(node)}
                 style={{ ...styles.node, opacity }}
                 onPointerDown={on(events.onPointerDown)}
                 onClick={on(events.onClick)}

@@ -72,7 +72,7 @@ vier Attribute und `style.display` je Kante, dazu Layout und Paint je Linie und 
 über den Bildschirm statt 100 px zum Nachbarn). Das treibt Paint und Rasterung: im Nachbau 32 ms
 Paint und 90 ms Rasterung pro Bild gegen 12 ms und 2 ms bei einer Kette gleicher Knotenzahl.
 
-Nicht ursächlich: React (während des Aufbaus rendert React nicht, `writePositions` schreibt direkt
+Nicht ursächlich: React (während des Aufbaus rendert React nicht, die Positionen gehen direkt
 ins DOM), die Berechnung (ein Schritt 4 bis 12 ms), Text, Schraffur, Vorschaukreise,
 CSS-Transitions.
 
@@ -83,13 +83,13 @@ CSS-Transitions.
 | Fester `box-sizing`-Wert im Graph | `graph.css` (`.qv-graph :not(svg)`) | Style pro Bild 480 ms → 3 ms (700 Knoten) |
 | Layout im Web Worker ab 300 Knoten | `layout/layoutHost.ts`, `layoutWorker.ts`, `workerLayout.ts`, `createLayout.ts` | Schritte warten nicht mehr auf Bilder; Seite bleibt bedienbar |
 | Kollision mit Gitter statt Quadtree (nur im Worker) | `layout/gridCollide.ts` | Schritt bei 1.500 Knoten 15,2 → 10,9 ms |
-| Kanten als wenige SVG-Pfade ab 500 Kanten | `GraphLinkBundles.tsx`, `linkPaths.ts` | 6 Elemente statt tausender Linien mit Markern |
-| Unsichtbares beim Aufbau auslassen | `writePositions.ts`, `zoomMath.ts` (`drawnArea`) | weniger Schreiben, Layout und Paint pro Bild |
+| Kanten als wenige SVG-Pfade (bis 22.11.2026 erst ab 500 Kanten, seitdem immer) | `GraphLinks.tsx`, `linkPaths.ts` | 6 Elemente statt tausender Linien mit Markern |
+| Unsichtbares beim Aufbau auslassen | `nodePositions.ts`, `linkPaths.ts`, `zoomMath.ts` (`drawnArea`) | weniger Schreiben, Layout und Paint pro Bild |
 | Endpositionen sofort zeichnen | `useLayout.ts` | „Zoom to fit“ und Label-Messung sehen den fertigen Graph |
 
-Die Grenzen stehen in `layout/largeGraph.ts` (`workerNodes: 300`, `bundledLinks: 500`). Kleinere
-Graphen laufen und sehen aus wie bisher (eine Schleife im Haupt-Thread, eine Linie pro Kante,
-d3-Kollision).
+Die Grenze steht in `layout/largeGraph.ts` (`workerNodes: 300`). Kleinere Graphen laufen wie
+bisher (eine Schleife im Haupt-Thread, d3-Kollision). Die Grenze `bundledLinks: 500` für die
+Kanten ist seit 22.11.2026 weg: Alle Graphen zeichnen ihre Kanten als Pfade.
 
 **Worker im Einzelnen.**
 
@@ -123,8 +123,10 @@ d3-Kollision).
   und Spitzen deckungsgleich mit den Einzellinien.
 - Die Spitzen folgen der Linienbreite, die das Zoomen setzt (Zielwert; sie blenden nicht mit dem
   100-ms-Übergang des Mausrads).
-- `writePositions` findet den Schreiber der gebündelten Ebene über `linkWriters` (WeakMap am
-  `g.links`-Element) und schreibt pro Bild nur die `d`-Attribute.
+- React zeichnet die Pfade leer. `GraphLinks` schreibt die `d`-Attribute selbst, nach jedem
+  Rendern und pro Layout-Bild über `GraphCanvas` (`canvasRef.move`), das auch die Knoten-Ebene
+  (`GraphNodes`) bewegt. Bis 22.11.2026 suchte `writePositions` die Ebenen über Klassennamen und
+  eine WeakMap im DOM.
 - **Sichtbare Abweichung:** Linien eines gemeinsamen Pfads werden an Kreuzungen nicht dunkler
   (ein Pfad wird als eine Fläche mit einer Deckkraft gezeichnet). Dichte Bereiche wirken etwas
   heller. Noch kein ADR-011-Eintrag.

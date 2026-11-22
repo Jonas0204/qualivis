@@ -91,10 +91,11 @@ Erkenntnisse aus `STATUS.md` (Abweichungen, offene Punkte) einarbeiten, mit dem 
 - Messen: Analysezeit, Zeit bis Layout-Ende, Frame-Zeit beim Rendern (Performance-Panel), Speicher.
 - Ziel: Frame ≤ 16 ms bei 300 Knoten.
 - **Schon erledigt** (in P06 vorgezogen, Nutzer 10.11.2026):
-  - `writePositions` schreibt die Positionen pro Frame direkt ins DOM; React rendert nur das erste
-    Bild und das Ende.
-  - `GraphNode` und `GraphLink` haben `React.memo`; Knoten und Kanten liegen in einer
-    memoisierten Ebene, Zoomen und Verschieben rendern nur die Zoom-Gruppe.
+  - Positionen gehören nicht React: `GraphNodes` und `GraphLinks` schreiben sie selbst ins DOM,
+    nach jedem Rendern und pro Layout-Bild über `GraphCanvas` (`canvasRef.move`). React rendert
+    nur, was gezeichnet wird (Stand 22.11.2026; vorher `writePositions` über das DOM gesucht).
+  - Knoten- und Kanten-Ebene sind memoisiert (`GraphNodes`, `GraphLinks`, `GraphNode`); Zoomen
+    und Verschieben rendern nur die Zoom-Gruppe.
   - Schriftgröße und Linienbreite beim Zoomen sind CSS-Variablen der Zoom-Gruppe.
   - Knopf „Stop layout“ und Zoom-Übergang per `requestAnimationFrame` (ADR-011 A24); gespeicherte
     Ansichten (A22).
@@ -124,14 +125,15 @@ Erkenntnisse aus `STATUS.md` (Abweichungen, offene Punkte) einarbeiten, mit dem 
         Die Schritte warten nicht mehr auf die Bilder der Seite, vorher lief bei langsamen Bildern
         ein Schritt pro Bild. Der Worker nutzt eine eigene Kollision mit Gitter statt Quadtree
         (`gridCollide.ts`, gleiche Regel wie d3, Schritt bei 1.500 Knoten 10,9 statt 15,2 ms).
-      - Ab 500 Kanten sind alle Kanten wenige SVG-Pfade statt je einer Linie mit Marker
-        (`GraphLinkBundles.tsx`). Pfeilspitzen und Linien liegen pixelgleich. **Abweichung:** Wo
-        sich Linien eines Pfads kreuzen, wird die Kreuzung nicht dunkler; in dichten Bereichen
-        wirkt das Geflecht etwas heller. Noch nicht als ADR-011-Eintrag festgehalten.
+      - Alle Kanten sind sechs SVG-Pfade statt je einer Linie mit Marker (`GraphLinks.tsx`;
+        bis 22.11.2026 erst ab 500 Kanten). Pfeilspitzen und Linien liegen pixelgleich.
+        **Abweichung:** Wo sich Linien eines Pfads kreuzen, wird die Kreuzung nicht dunkler; in
+        dichten Bereichen wirkt das Geflecht etwas heller. Noch nicht als ADR-011-Eintrag
+        festgehalten.
       - Solange das Layout eines großen Graphen läuft, werden Knoten außerhalb des sichtbaren
         Ausschnitts (mit Rand) ausgeblendet statt bewegt und Kanten dort ausgelassen
-        (`writePositions.ts`). Am Ende steht alles da; Verschieben und Zoomen in Ruhe sind
-        unverändert.
+        (`nodePositions.ts`, `linkPaths.ts`). Am Ende steht alles da; Verschieben und Zoomen in
+        Ruhe sind unverändert.
   - Fluss-Layout: Der Graph sank, solange ein Knoten gehalten wurde (und schwächer beim Aufbau).
     Die Kanten-Kraft von d3 erhält den Impuls nicht, und die Fluss-Regeln nahmen nur dem Ziel die
     Geschwindigkeit; behoben in `forceLayout.ts` (Kraft `drift`) und `flow.ts`.

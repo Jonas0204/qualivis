@@ -1,8 +1,10 @@
 import type { VisualLink, VisualNode } from '@qualivis/core';
 import { act } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithState } from '../../../../test/renderWithState';
-import { GraphCanvas, type GraphZoom } from '../GraphCanvas';
+import type { Bounds } from '../../zoom/zoomMath';
+import { GraphCanvas, type GraphCanvasHandle, type GraphZoom } from '../GraphCanvas';
 import type { GraphNodeSettings } from '../GraphNode';
 
 const settings: GraphNodeSettings = { text: true, currentSizeMetricErrorHighlighting: false };
@@ -42,6 +44,15 @@ const drawCanvas = (
         />
     );
 
+const transforms = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('g.node'), group => group.getAttribute('transform'));
+
+/** The solid and the dashed lines of the kept links. */
+const linePaths = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('g.links > g:first-child > path'), path =>
+        path.getAttribute('d')
+    ).slice(0, 2);
+
 /** Label size and link width that the zoom group passes on as CSS variables. */
 const zoomStyle = (container: HTMLElement) => {
     const style = container.querySelector<SVGGElement>('g.zoom-group')?.style;
@@ -55,9 +66,7 @@ describe('GraphCanvas', () => {
     it('draws one group per node with its label, or its id without a label', () => {
         const { container } = drawCanvas();
 
-        const groups = container.querySelectorAll('g.node');
-        expect(groups).toHaveLength(3);
-        expect(Array.from(groups, group => group.getAttribute('transform'))).toEqual([
+        expect(transforms(container)).toEqual([
             'translate(0, 0)',
             'translate(100, 0)',
             'translate(0, 100)',
@@ -68,19 +77,6 @@ describe('GraphCanvas', () => {
                 label => label.textContent
             )
         ).toEqual(['App', 'Header', '/app/src/Footer.js#Footer']);
-    });
-
-    it('draws one arrow per link, all with the marker of this graph', () => {
-        const { container } = drawCanvas();
-
-        const marker = container.querySelector('marker');
-        const lines = Array.from(container.querySelectorAll('g.links line'));
-        expect(lines).toHaveLength(2);
-        expect(marker?.id).toMatch(/^qv-arrowhead-[\w-]+$/);
-        for (const line of lines) {
-            expect(line.getAttribute('marker-end')).toBe(`url(#${marker?.id})`);
-        }
-        expect(lines[1]?.getAttribute('stroke-dasharray')).toBe('4 2');
     });
 
     it('hatches class components with the pattern of this graph', () => {
@@ -100,8 +96,8 @@ describe('GraphCanvas', () => {
         expect(zoomGroup?.getAttribute('transform')).toBe('translate(0,0) scale(1)');
         expect(zoomGroup?.getAttribute('class')).toBe('zoom-group');
         expect(zoomGroup?.querySelectorAll('g.node')).toHaveLength(3);
-        expect(zoomGroup?.querySelectorAll('g.links line')).toHaveLength(2);
-        expect(container.querySelector('g.links line')?.getAttribute('style')).toBeNull();
+        // Solid and dashed lines at the node positions (GraphLinks).
+        expect(linePaths(container)).toEqual(['M0,0L75.5,0', 'M0,0L0,75.5']);
     });
 
     it('applies the zoom transform and the sizes set by zooming', () => {
@@ -120,9 +116,6 @@ describe('GraphCanvas', () => {
         expect(zoomGroup?.getAttribute('class')).toBe('zoom-group');
         // One style on the zoom group instead of one per label and link.
         expect(zoomStyle(container)).toEqual({ labelFontSize: '8px', linkStrokeWidth: '0.64' });
-        for (const line of container.querySelectorAll('g.links line')) {
-            expect(line.getAttribute('style')).toBeNull();
-        }
     });
 
     it('eases transform and sizes for 100 ms with the wheel transition, from where they are', () => {
@@ -216,5 +209,76 @@ describe('GraphCanvas', () => {
             'var(--qv-graph-function-fill)',
             'var(--qv-graph-component-fill)',
         ]);
+    });
+
+    describe('move', () => {
+        const drawMoving = () => {
+            const a = placed('a', 0, 0);
+            const b = placed('b', 100, 0);
+            const far = placed('far', 5000, 5000);
+            const drawn = [a, b, far];
+            const canvas = createRef<GraphCanvasHandle>();
+            const ui = (shown = drawn, showCluster = false) => (
+                <GraphCanvas
+                    nodes={shown}
+                    links={[{ source: a, target: b }]}
+                    view="component"
+                    settings={settings}
+                    showCluster={showCluster}
+                    canvasRef={canvas}
+                />
+            );
+            const { container, rerender } = renderWithState(ui());
+            const move = (moved = drawn, area?: Bounds) => canvas.current?.move(moved, area);
+            return {
+                far,
+                a,
+                b,
+                drawn,
+                container,
+                move,
+                rerender: (shown = drawn) => rerender(ui(shown, true)),
+            };
+        };
+
+        it('moves nodes and links without React, and a render keeps them there', () => {
+            const { a, b, drawn, container, move, rerender } = drawMoving();
+
+            a.y = 50;
+            b.x = 0;
+            b.y = 150;
+            expect(move()).toBe(true);
+            rerender();
+
+            expect(transforms(container).slice(0, 2)).toEqual([
+                'translate(0, 50)',
+                'translate(0, 150)',
+            ]);
+            expect(linePaths(container)[0]).toBe('M0,50L0,125.5');
+            // Other nodes than the drawn ones: React has to render them.
+            expect(move([...drawn])).toBe(false);
+        });
+
+        it('hides the nodes outside of the area, until a move without area or new nodes', () => {
+            const { far, drawn, container, move, rerender } = drawMoving();
+            const area = { x: -50, y: -50, width: 200, height: 100 };
+            const displays = () =>
+                Array.from(container.querySelectorAll<SVGGElement>('g.node'), g => g.style.display);
+
+            far.x = 6000;
+            move(undefined, area);
+            expect(displays()).toEqual(['', '', 'none']);
+            expect(transforms(container)[2]).toBe('translate(5000, 5000)');
+
+            move();
+            expect(displays()).toEqual(['', '', '']);
+            expect(transforms(container)[2]).toBe('translate(6000, 5000)');
+
+            // New nodes with the same ids reuse the hidden groups, e.g. a restored view.
+            move(undefined, area);
+            rerender(drawn.map(node => ({ ...node, x: (node.x ?? 0) + 1 })));
+            expect(displays()).toEqual(['', '', '']);
+            expect(transforms(container)[2]).toBe('translate(6001, 5000)');
+        });
     });
 });

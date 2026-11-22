@@ -37,7 +37,7 @@ describe('bundleLinks', () => {
 });
 
 describe('linkPathData', () => {
-    it('draws each line like GraphLink and each head like the arrow marker', () => {
+    it('ends each line at the edge of the target and draws its head like the arrow marker', () => {
         const { lines, heads } = linkPathData([{ source: a, target: b }], 'component', 0.8);
 
         // Radius 24 plus half the stroke: the line ends 24.5 before the target centre.
@@ -45,6 +45,9 @@ describe('linkPathData', () => {
         // The marker is 8 stroke widths large, so one of its 10 units is 0.64: the triangle is 6.4
         // long and 6.4 wide, and its point lies one unit behind the end of the line.
         expect(heads).toBe('M69.74,3.2L76.14,0L69.74,-3.2Z');
+        // Width 62 in the app view: the preview ring is left out, the main radius is 24 again.
+        const wide = { ...b, width: 62 };
+        expect(linkPathData([{ source: a, target: wide }], 'app', 0.8).lines).toBe('M0,0L75.5,0');
     });
 
     it('points the head along the line', () => {
@@ -74,7 +77,7 @@ describe('linkPathData', () => {
         expect(heads.match(/Z/g)).toHaveLength(2);
     });
 
-    it('leaves out a link whose ends are on the same spot, which GraphLink hides', () => {
+    it('leaves out a link whose ends are on the same spot', () => {
         expect(linkPathData([{ source: a, target: node('onA', 0, 0) }], 'component', 0.8)).toEqual({
             lines: '',
             heads: '',

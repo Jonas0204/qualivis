@@ -4,8 +4,9 @@ import type { LayoutEngine } from './layout/types';
 
 type LayoutState = {
     /**
-     * Grows when React has to draw the new positions: at most once per animation frame while the
-     * engine ticks, unless `onFrame` moved the drawn graph itself, and at every end.
+     * Grows when React has to render: at most once per animation frame while the engine ticks,
+     * when `onFrame` could not move the drawn graph (e.g. its nodes are not drawn yet), and at
+     * every end.
      */
     version: number;
     /** Counts the engines started: a new value means the layout restarted. */
@@ -26,9 +27,9 @@ export type Layout = LayoutState & {
 };
 
 /**
- * Moves the drawn graph to the new positions without React (writePositions); false when React has
- * to render them, e.g. before the graph is drawn. `running` is false for the positions at the end
- * of the layout.
+ * Moves the drawn graph to the new positions without React (GraphCanvas `move`); false when React
+ * has to render first, e.g. before the graph is drawn. `running` is false for the positions at the
+ * end of the layout.
  */
 export type FrameHandler = (frame: { running: boolean }) => boolean;
 

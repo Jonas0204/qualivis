@@ -1,13 +1,6 @@
-import {
-    clusterPaint,
-    graphSettings,
-    type View,
-    type VisualLink,
-    type VisualNode,
-} from '@qualivis/core';
+import { graphSettings, type View, type VisualLink, type VisualNode } from '@qualivis/core';
 import {
     type CSSProperties,
-    memo,
     type MouseEvent as ReactMouseEvent,
     type ReactNode,
     type PointerEvent as ReactPointerEvent,
@@ -15,22 +8,22 @@ import {
     type RefCallback,
     useCallback,
     useId,
+    useImperativeHandle,
     useMemo,
     useRef,
 } from 'react';
-import { countEvent } from '../../../lib/perfStats';
-import { bundlesLinks } from '../layout/largeGraph';
 import { useZoomTransition, type ZoomFrame } from '../zoom/useZoomTransition';
 import {
+    type Bounds,
     identityTransform,
     transformAttribute,
     type ZoomStyle,
     type ZoomTransform,
 } from '../zoom/zoomMath';
 import { GraphDefs } from './GraphDefs';
-import { GraphLink } from './GraphLink';
-import { GraphLinkBundles } from './GraphLinkBundles';
-import { GraphNode, type GraphNodeSettings, type NodeEvents } from './GraphNode';
+import { GraphLinks, type PositionWriter } from './GraphLinks';
+import type { GraphNodeSettings, NodeEvents } from './GraphNode';
+import { GraphNodes } from './GraphNodes';
 import { GraphDefsContext } from './graphDefsContext';
 import type { GraphFade } from './useFade';
 
@@ -66,6 +59,15 @@ export type GraphEvents = {
     node?: NodeEvents;
 };
 
+export type GraphCanvasHandle = {
+    /**
+     * Moves the drawn graph to the current node positions without React, e.g. in a layout frame;
+     * with `area`, only what lies inside it. False, without writing anything, when `nodes` are not
+     * the drawn ones (not drawn yet): then React has to render.
+     */
+    move: (nodes: readonly VisualNode[], area?: Bounds) => boolean;
+};
+
 type GraphCanvasProps = {
     nodes: readonly VisualNode[];
     links: readonly VisualLink[];
@@ -75,6 +77,7 @@ type GraphCanvasProps = {
     showCluster?: boolean;
     /** Without it the graph is drawn unscaled. */
     zoom?: GraphZoom;
+    canvasRef?: Ref<GraphCanvasHandle>;
     svgRef?: Ref<SVGSVGElement>;
     zoomGroupRef?: Ref<SVGGElement>;
     events?: GraphEvents;
@@ -86,13 +89,10 @@ type GraphCanvasProps = {
 
 const unscaled: GraphZoom = { transform: identityTransform };
 
-/** Fill of indirectly connected nodes while faded (graph.component.ts:787). */
-const indirectFill = 'var(--qv-graph-indirect-fill)';
-
 /**
  * Transform and the label size and link width set by zooming, without a size from zooming the
  * defaults (14 px, 0.8). The sizes are CSS variables of the zoom group, read by the labels
- * (GraphNode) and the links (graph.css): one style change instead of one per label and link, so
+ * (GraphNode) and the links (GraphLinks): one style change instead of one per label and link, so
  * zooming does not render every node again.
  */
 const zoomFrame = (zoom: GraphZoom): ZoomFrame => ({
@@ -107,91 +107,10 @@ const zoomGroupStyle = ({ labelFontSize, linkStrokeWidth }: ZoomFrame) =>
         '--qv-link-stroke-width': linkStrokeWidth,
     }) as CSSProperties;
 
-/** Opacity of a node or link while faded; undefined while nothing is faded. */
-const fadeOpacity = (fade: GraphFade<VisualLink> | undefined, opaque: boolean | undefined) =>
-    fade && (opaque ? 1 : graphSettings.fadeOpacity);
-
-type GraphContentProps = Pick<GraphCanvasProps, 'nodes' | 'links' | 'view' | 'settings'> &
-    Pick<GraphHighlight, 'selected' | 'fade'> & {
-        showCluster: boolean;
-        hiddenLabels?: GraphLabels['hidden'];
-        labelRef?: GraphLabels['ref'];
-        nodeEvents?: NodeEvents;
-        /** Only for bundled links (GraphLinkBundles): the width of the lines set by zooming. */
-        linkStrokeWidth?: number;
-    };
-
 /**
- * Links and nodes of the graph. Memoized on props that pan and zoom leave alone, so that a wheel
- * step or a pan move renders only the zoom group, not every node and link (P08-S09).
+ * SVG of the graph. React draws what the nodes and links are; where they are, the layers write
+ * themselves when what they draw changes, and `move` writes it in every layout frame.
  */
-const GraphContent = memo(
-    ({
-        nodes,
-        links,
-        view,
-        settings,
-        showCluster,
-        selected,
-        fade,
-        hiddenLabels,
-        labelRef,
-        nodeEvents,
-        linkStrokeWidth,
-    }: GraphContentProps) => {
-        countEvent('render.GraphContent');
-        return (
-            <>
-                {linkStrokeWidth === undefined ? (
-                    <g
-                        className="links"
-                        stroke={graphSettings.linkColor}
-                        strokeOpacity={graphSettings.linkOpacity}
-                    >
-                        {links.map((link, index) => (
-                            // Index as key: links keep their order, and the same pair can occur twice.
-                            <GraphLink
-                                key={index}
-                                link={link}
-                                view={view}
-                                opacity={fadeOpacity(fade, fade?.opaqueLinks.has(link))}
-                            />
-                        ))}
-                    </g>
-                ) : (
-                    <GraphLinkBundles
-                        links={links}
-                        view={view}
-                        fade={fade}
-                        strokeWidth={linkStrokeWidth}
-                    />
-                )}
-                <g className="nodes">
-                    {nodes.map(node => {
-                        const paint = clusterPaint(node.cluster, view, showCluster);
-                        return (
-                            <GraphNode
-                                key={node.id}
-                                node={node}
-                                view={view}
-                                settings={settings}
-                                selected={selected?.has(node.id)}
-                                fill={fade?.indirectNodes.has(node.id) ? indirectFill : paint?.fill}
-                                stroke={paint?.stroke}
-                                opacity={fadeOpacity(fade, fade?.opaqueNodes.has(node.id))}
-                                labelHidden={hiddenLabels?.has(node.id)}
-                                labelRef={labelRef?.(node.id)}
-                                events={nodeEvents}
-                            />
-                        );
-                    })}
-                </g>
-            </>
-        );
-    }
-);
-
-/** SVG of the graph at the current node positions. */
 export const GraphCanvas = ({
     nodes,
     links,
@@ -199,6 +118,7 @@ export const GraphCanvas = ({
     settings,
     showCluster = false,
     zoom = unscaled,
+    canvasRef,
     svgRef,
     zoomGroupRef,
     events = {},
@@ -229,6 +149,23 @@ export const GraphCanvas = ({
         [zoomGroupRef]
     );
 
+    const nodeWriter = useRef<PositionWriter>(null);
+    const linkWriter = useRef<PositionWriter>(null);
+    useImperativeHandle(
+        canvasRef,
+        () => ({
+            move: (drawn, area) => {
+                if (drawn !== nodes || !nodeWriter.current || !linkWriter.current) {
+                    return false;
+                }
+                nodeWriter.current(area);
+                linkWriter.current(area);
+                return true;
+            },
+        }),
+        [nodes]
+    );
+
     return (
         <GraphDefsContext value={defIds}>
             {/* biome-ignore lint/a11y/useKeyWithClickEvents: mouse only like the legacy graph; keyboard access follows in P08-S07 */}
@@ -248,9 +185,16 @@ export const GraphCanvas = ({
                     transform={transformAttribute(frame.transform)}
                     style={zoomGroupStyle(frame)}
                 >
-                    <GraphContent
-                        nodes={nodes}
+                    <GraphLinks
                         links={links}
+                        view={view}
+                        fade={fade}
+                        // The target width: the arrow heads do not ease with the wheel transition.
+                        strokeWidth={frame.linkStrokeWidth}
+                        writerRef={linkWriter}
+                    />
+                    <GraphNodes
+                        nodes={nodes}
                         view={view}
                         settings={settings}
                         showCluster={showCluster}
@@ -258,9 +202,8 @@ export const GraphCanvas = ({
                         fade={fade}
                         hiddenLabels={labels?.hidden}
                         labelRef={labels?.ref}
-                        nodeEvents={events.node}
-                        // The target width: the arrow heads do not ease with the wheel transition.
-                        linkStrokeWidth={bundlesLinks(links) ? frame.linkStrokeWidth : undefined}
+                        events={events.node}
+                        writerRef={nodeWriter}
                     />
                 </g>
             </svg>

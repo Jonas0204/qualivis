@@ -56,7 +56,6 @@ describe('GraphNode', () => {
           <g
             class="node"
             style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1);"
-            transform="translate(10, 20)"
           >
             <circle
               r="24"
@@ -203,21 +202,5 @@ describe('GraphNode', () => {
             expect.anything()
         );
         expect(events.onClick).toHaveBeenCalledTimes(2);
-    });
-
-    it('renders again only when a prop changes', () => {
-        const node = visual();
-        const events = { onClick: vi.fn() };
-        const { container, rerender } = renderWithState(ui({ node, events }));
-        const transform = () => container.querySelector('g.node')?.getAttribute('transform');
-
-        // The layout moves the node without React (writePositions).
-        node.x = 99;
-        container.querySelector('g.node')?.setAttribute('transform', 'moved by the layout');
-        rerender(ui({ node, events }));
-        expect(transform()).toBe('moved by the layout');
-
-        rerender(ui({ node, events, fill: 'red' }));
-        expect(transform()).toBe('translate(99, 20)');
     });
 });

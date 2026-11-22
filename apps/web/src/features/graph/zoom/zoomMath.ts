@@ -46,8 +46,8 @@ export const invert = ({ k, x, y }: ZoomTransform, point: Point): Point => ({
 const drawnMargin = 300;
 
 /**
- * The part of the graph to draw while the layout runs (writePositions): what the viewport shows,
- * with a margin for nodes whose centre is outside but whose circle or label reaches in.
+ * The part of the graph to draw while the layout runs (GraphCanvas `move`): what the viewport
+ * shows, with a margin for nodes whose centre is outside but whose circle or label reaches in.
  */
 export const drawnArea = (transform: ZoomTransform, viewport: Viewport): Bounds => {
     const topLeft = invert(transform, { x: 0, y: 0 });

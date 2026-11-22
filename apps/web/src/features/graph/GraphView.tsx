@@ -19,10 +19,9 @@ import {
 } from '../../state/selectionAtoms';
 import type { ViewGraph } from '../../state/selectViewGraph';
 import { componentIdAtom, fullScreenAtom, viewGraphAtom } from '../../state/viewAtoms';
-import { GraphCanvas, type GraphEvents } from './canvas/GraphCanvas';
+import { GraphCanvas, type GraphCanvasHandle, type GraphEvents } from './canvas/GraphCanvas';
 import type { NodeEvents } from './canvas/GraphNode';
 import { useFade } from './canvas/useFade';
-import { writePositions } from './canvas/writePositions';
 import { GraphActions } from './GraphActions';
 import { Legend } from './Legend';
 import { type LabelMeasure, useLabelCollision } from './labels/useLabelCollision';
@@ -110,6 +109,7 @@ export const GraphView = ({
     // The legacy restart (after a removal or another size metric) kept the node objects, so the
     // layout went on from where the nodes were.
     const nodesBeforeRestartRef = useRef<ReadonlyMap<string, LayoutNode>>(undefined);
+    const canvasRef = useRef<GraphCanvasHandle>(null);
 
     // Deviation ADR-011 A22: a view shown before in this analysis comes back as it was left, with
     // its positions and zoom, instead of a new layout from scratch. The legacy app laid it out
@@ -164,17 +164,14 @@ export const GraphView = ({
         [built, size !== undefined, flowLayout, createLayout],
         ({ running }) =>
             model !== undefined &&
-            viewGraph !== undefined &&
-            writePositions(panZoom.zoomGroupRef.current, {
-                nodes: model.nodes,
-                links: model.links,
-                view: viewGraph.view,
+            (canvasRef.current?.move(
+                model.nodes,
                 // Only a running layout of a large graph leaves out what is out of sight.
-                area:
-                    running && size && runsInWorker(model.nodes)
-                        ? drawnArea(panZoom.getTransform(), size)
-                        : undefined,
-            })
+                running && size && runsInWorker(model.nodes)
+                    ? drawnArea(panZoom.getTransform(), size)
+                    : undefined
+            ) ??
+                false)
     );
 
     // G18: measure the labels again at every end of the layout (also after dragging) and when the
@@ -361,6 +358,7 @@ export const GraphView = ({
                         transform: panZoom.transform,
                         transition: panZoom.transition,
                     }}
+                    canvasRef={canvasRef}
                     svgRef={panZoom.svgRef}
                     zoomGroupRef={panZoom.zoomGroupRef}
                     events={events}

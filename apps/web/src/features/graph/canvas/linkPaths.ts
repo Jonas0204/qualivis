@@ -1,11 +1,12 @@
-import type { View, VisualLink } from '@qualivis/core';
+import { linkEnd, mainRadius, type View, type VisualLink } from '@qualivis/core';
 import { round } from '../../../lib/round';
 import type { Bounds } from '../zoom/zoomMath';
-import { linkCoordinates } from './GraphLink';
+import { point } from './nodePositions';
 
 /**
- * The arrow marker of a link (GraphDefs): a triangle from (0, -5) and (0, 5) to (10, 0) in a
- * 10 × 10 view box, drawn 8 stroke widths large, with the point (9, 0) on the end of the line.
+ * The arrow head of a link: a triangle from (0, -5) and (0, 5) to (10, 0) in a 10 × 10 view box,
+ * drawn 8 stroke widths large, with the point (9, 0) on the end of the line. The legend draws it as
+ * marker (GraphDefs), the graph as path (linkPathData).
  */
 export const arrowMarker = { viewBoxSize: 10, refX: 9, size: 8 };
 
@@ -34,22 +35,46 @@ export const bundleLinks = (
     return bundles;
 };
 
-const outside = (x1: number, y1: number, x2: number, y2: number, area: Bounds) =>
-    Math.max(x1, x2) < area.x ||
-    Math.min(x1, x2) > area.x + area.width ||
-    Math.max(y1, y2) < area.y ||
-    Math.min(y1, y2) > area.y + area.height;
+type LineCoordinates = { x1: number; y1: number; x2: number; y2: number };
+
+/**
+ * From the centre of the source to the edge of the target (legacy tick,
+ * graph.component.ts:657-671). Undefined while both are on the same spot: the legacy line got NaN
+ * coordinates and did not show.
+ */
+const linkCoordinates = (link: VisualLink, view: View): LineCoordinates | undefined => {
+    const start = point(link.source);
+    const end = linkEnd(start, point(link.target), mainRadius(link.target.width, view));
+    if (Number.isNaN(end.x) || Number.isNaN(end.y)) {
+        return undefined;
+    }
+    return { x1: start.x, y1: start.y, x2: end.x, y2: end.y };
+};
+
+// Plain numbers: it runs for every link in every frame of a large layout.
+const outside = ({ source, target }: VisualLink, area: Bounds) => {
+    const x1 = source.x ?? 0;
+    const y1 = source.y ?? 0;
+    const x2 = target.x ?? 0;
+    const y2 = target.y ?? 0;
+    return (
+        Math.max(x1, x2) < area.x ||
+        Math.min(x1, x2) > area.x + area.width ||
+        Math.max(y1, y2) < area.y ||
+        Math.min(y1, y2) > area.y + area.height
+    );
+};
 
 export type LinkPathData = {
-    /** Path of all lines, each as GraphLink draws it (linkCoordinates). */
+    /** Path of all lines (linkCoordinates). */
     lines: string;
-    /** Path of all arrow heads, each as the marker of a line with this stroke width. */
+    /** Path of all arrow heads, each as large as the marker of a line with this stroke width. */
     heads: string;
 };
 
 /**
  * The paths of the links at the current node positions. A link whose ends are on the same spot is
- * left out, as GraphLink hides it; with `area`, also every link that lies outside of it.
+ * left out; with `area`, also every link that lies outside of it.
  */
 export const linkPathData = (
     links: readonly VisualLink[],
@@ -63,12 +88,9 @@ export const linkPathData = (
     const half = (arrowMarker.viewBoxSize / 2) * unit;
     let lines = '';
     let heads = '';
-    for (const { source, target } of links) {
+    for (const link of links) {
         // The line lies between the centres of its nodes, so they tell whether it is outside.
-        if (area && outside(source.x ?? 0, source.y ?? 0, target.x ?? 0, target.y ?? 0, area)) {
-            continue;
-        }
-        const line = linkCoordinates({ source, target }, view);
+        const line = area && outside(link, area) ? undefined : linkCoordinates(link, view);
         if (!line) {
             continue;
         }
@@ -89,12 +111,3 @@ export const linkPathData = (
     }
     return { lines, heads };
 };
-
-/** Writes the paths of a drawn bundle of links again; with `area`, only the links inside it. */
-export type LinkWriter = { links: readonly VisualLink[]; write: (area?: Bounds) => void };
-
-/**
- * The writers of the drawn link layers (GraphLinkBundles) by their `g.links` element, so that
- * writePositions can move bundled links without React.
- */
-export const linkWriters = new WeakMap<Element, LinkWriter>();
