@@ -27,18 +27,23 @@ export class LinkWriter {
     private opaque: ReadonlySet<VisualLink> | undefined;
     private bundles: LinkBundles = bundleLinks([]);
     private readonly segments: LinkSegments = { lines: [], heads: [] };
+    /** Whether the links that do not stay opaque are faded, and whether the layer shows it. */
+    private fadeWanted = false;
     private faded = false;
     private strokeWidth: number = graphSettings.linkStrokeWidth;
     private readonly written = new Map<Element, string>();
 
-    /** Without a layer it lets go of the links too: no graph is drawn. */
+    /**
+     * The layer gets the paths of the last write. The links stay without a layer: StrictMode
+     * detaches and attaches the layer of a new canvas after the run has set them (GraphScene lets
+     * go of them when the run stops).
+     */
     bind(layer: SVGGElement | null): void {
         this.layer = layer;
         this.written.clear();
         this.faded = false;
-        if (!layer) {
-            this.setLinks([], this.view);
-        }
+        this.join();
+        this.showFade();
     }
 
     setLinks(links: readonly VisualLink[], view: View): void {
@@ -92,11 +97,16 @@ export class LinkWriter {
     }
 
     private setFaded(faded: boolean): void {
+        this.fadeWanted = faded;
+        this.showFade();
+    }
+
+    private showFade(): void {
         const rest = this.layer?.children[1];
-        if (faded === this.faded || !(rest instanceof SVGElement)) {
+        if (this.fadeWanted === this.faded || !(rest instanceof SVGElement)) {
             return;
         }
-        rest.style.opacity = faded ? fadedOpacity : '';
-        this.faded = faded;
+        rest.style.opacity = this.fadeWanted ? fadedOpacity : '';
+        this.faded = this.fadeWanted;
     }
 }

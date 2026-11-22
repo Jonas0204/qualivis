@@ -203,6 +203,19 @@ describe('GraphView', () => {
         expect(vi.getTimerCount()).toBe(0);
     });
 
+    // StrictMode attaches the refs of a newly drawn canvas twice, after the run has started; the
+    // links must survive the detach in between (seen only with the dev server).
+    it('draws the links of a graph that comes after the view in StrictMode', () => {
+        const { layout, store, container } = draw({ strict: true, initialValues: [] });
+        act(() => store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result }));
+        end(layout.last());
+
+        const paths = Array.from(container.querySelectorAll('g.links path'), path =>
+            path.getAttribute('d')
+        );
+        expect(paths.some(data => data !== null && data.length > 0)).toBe(true);
+    });
+
     it('selects and fades on a click on a node, shows all on a click on the background (G1, G7)', () => {
         const { store, svg, overlay, opacities, linkFade } = draw();
 

@@ -105,4 +105,20 @@ describe('LinkWriter', () => {
             'M79.51,81.77L82.9,82.9L81.77,79.51ZM-1.6,172.62L0,175.82L1.6,172.62Z'
         );
     });
+
+    // StrictMode detaches and attaches the layer of a new canvas after the links are set.
+    it('keeps the links without a layer and gives a new layer the last paths and fading', () => {
+        const { writer, inheritance } = setup();
+        writer.write();
+        writer.setFade(new Set([inheritance]));
+
+        writer.bind(null);
+        const layer = drawLayer();
+        writer.bind(layer);
+
+        const [kept, rest] = Array.from(layer.children as HTMLCollectionOf<SVGGElement>);
+        expect(kept?.children[1]?.getAttribute('d')).toBe('M0,0L0,175.5');
+        expect(rest?.children[0]?.getAttribute('d')).toBe('M0,0L75.5,0');
+        expect(rest?.style.opacity).toBe('0.1');
+    });
 });

@@ -208,6 +208,8 @@ export class GraphScene {
             run.stop();
             if (this.run === run) {
                 this.run = undefined;
+                // No graph laid out: keep no links alive; a next run sets its own.
+                this.links.setLinks([], viewGraph.view);
             }
         };
     }
