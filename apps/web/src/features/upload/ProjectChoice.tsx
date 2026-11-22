@@ -4,7 +4,6 @@ import { Button, Card, Field, Select } from '../../../../../common-components';
 import styles from './ProjectChoice.module.css';
 
 type ProjectChoiceProps = {
-    /** App folder candidates, sorted by dir (findAppCandidates). */
     candidates: readonly WorkspacePackage[];
     /** The chosen app folder, or undefined for "Whole project". */
     onAnalyze: (appDir: string | undefined) => void;
@@ -12,8 +11,6 @@ type ProjectChoiceProps = {
 };
 
 const wholeProject = { value: '', label: 'Whole project' };
-
-/** Asks which folder of a monorepo upload is the app; "Whole project" is preselected. */
 export const ProjectChoice = ({ candidates, onAnalyze, onCancel }: ProjectChoiceProps) => {
     const [appDir, setAppDir] = useState('');
     const options = [

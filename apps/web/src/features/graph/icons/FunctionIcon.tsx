@@ -1,5 +1,4 @@
-import { previewClassName } from '@qualivis/core';
-import { NodeIcon } from './NodeIcon';
+import { NodeShape, PreviewShape } from '../canvas/NodeShape';
 
 export type FunctionIconProps = {
     special?: boolean;
@@ -14,10 +13,10 @@ export type FunctionIconProps = {
  */
 export const FunctionIcon = ({ special, returnsJSX, component }: FunctionIconProps) =>
     component && returnsJSX ? (
-        <NodeIcon type="innerFunction" special={special} returnsJSX={returnsJSX} />
+        <NodeShape node={{ type: 'innerFunction', special, returnsJSX }} radius={12} />
     ) : (
-        <circle
-            className={previewClassName({ type: 'innerFunction', special, returnsJSX })}
+        <PreviewShape
+            fn={{ type: 'innerFunction', special, returnsJSX }}
             r={component ? 12 : 5}
             opacity={component ? undefined : 0.5}
         />

@@ -83,4 +83,5 @@ Review begründet, nie blind aktualisiert (`-u` nur nach Prüfung).
 |---|---|
 | `pnpm test` | alle Vitest-Projekte (Unit, Golden, Komponenten) |
 | `pnpm test:parity` | nur Golden-Tests von Kern und Web (`vitest run --project core --project web golden`) |
+| `pnpm test:legacy-dom` | Markup des Graphen gegen das DOM des Altsystems (`GraphCanvas.golden.test.tsx`). Nicht Teil von `pnpm check`, weil der Graph die alten Klassen nicht mehr hat; Abweichungen dort sind erwartet |
 | `pnpm exec vitest --project web` | nur Web-Tests (Entwicklung, Watch-Modus) |

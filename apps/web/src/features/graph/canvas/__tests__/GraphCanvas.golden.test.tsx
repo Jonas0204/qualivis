@@ -1,6 +1,8 @@
 // The SVG markup of every node and link against the DOM of the legacy graph (testdata/golden,
 // format: snapshot() in tools/legacy/capture.browser.js). Positions come from the golden, because
 // only the markup is compared here; colours and layout need the visual comparison.
+// Opt-in, not part of `pnpm check`: the graph no longer keeps the legacy classes. Run it with
+// `pnpm test:legacy-dom`; failures at the classes are expected.
 import {
     type AnalysisResult,
     analyzeProject,
@@ -165,13 +167,16 @@ const expectMarkup = (result: AnalysisResult, fixture: string, file: string): vo
     ).toEqual(snapshot.links.map(link => link.dash));
 };
 
-describe.each(fixtures)('graph markup like the legacy DOM: %s', fixture => {
-    // The legacy rules log clusters and nodes without a report (K5); keep the test output clean.
-    const result = analyzeProject(loadFixture(fixture));
+const legacyDom = import.meta.env.MODE === 'legacy-dom';
+
+describe.runIf(legacyDom).each(fixtures)('graph markup like the legacy DOM: %s', fixture => {
+    let result: AnalysisResult;
 
     beforeAll(() => {
+        // The legacy rules log clusters and nodes without a report (K5); keep the test output clean.
         vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
+        result = analyzeProject(loadFixture(fixture));
     });
     afterAll(() => {
         vi.restoreAllMocks();

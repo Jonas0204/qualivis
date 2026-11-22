@@ -1,10 +1,7 @@
 import {
     buildViewModel,
     defaultSettings,
-    graphSettings,
-    qualityMetrics,
     type Settings,
-    type View,
     type VisualLink,
     type VisualNode,
     withoutNodes,
@@ -46,6 +43,7 @@ import {
 import { useElementSize } from './useElementSize';
 import { useLayout } from './useLayout';
 import { useNodeDrag } from './useNodeDrag';
+import { useSizeMetric } from './useSizeMetric';
 import { browserMeasure, type PanZoomMeasure, usePanZoom } from './zoom/usePanZoom';
 import {
     drawnArea,
@@ -75,19 +73,6 @@ const noLinks: readonly VisualLink[] = [];
 type Removal = { viewGraph: ViewGraph; nodeIds: readonly string[] };
 
 /**
- * G14: the size metric of the select; as in the legacy app it stays when the view changes. N11
- * (legacy graph.component.ts:124-134): the component view offers no component-only metric, so it
- * goes back to "Lines of Code" there.
- */
-const useSizeMetric = (view: View | undefined) => {
-    const [sizeMetric, setSizeMetric] = useState(graphSettings.defaultSizeMetric);
-    if (view === 'component' && qualityMetrics[sizeMetric]?.componentOnly) {
-        setSizeMetric('sloc.physical');
-    }
-    return [sizeMetric, setSizeMetric] as const;
-};
-
-/**
  * Graph of the current view, laid out by the engine of the settings, with pan, zoom, drag,
  * selection, fading, hiding of overlapping labels, the legend and the action bars.
  */
@@ -101,7 +86,7 @@ export const GraphView = ({
     const analysis = useAtomValue(analysisAtom);
     const viewGraph = useAtomValue(viewGraphAtom);
     const [componentId, setComponentId] = useAtom(componentIdAtom);
-    const [fullScreen, setFullScreen] = useAtom(fullScreenAtom);
+    const fullScreen = useAtomValue(fullScreenAtom);
     const selection = useAtomValue(selectionAtom);
     const selectNode = useSetAtom(selectNodeAtom);
     const deselect = useSetAtom(deselectAtom);
@@ -389,21 +374,18 @@ export const GraphView = ({
             {viewGraph && (
                 <GraphActions
                     view={viewGraph.view}
-                    // N13: back to the app view (useUrlState removes `?id=`).
-                    onBack={componentId === undefined ? undefined : () => setComponentId(undefined)}
                     layout={{ running: layout.running, onStop: layout.halt }}
                     cluster={{
-                        hasCluster: model?.hasCluster ?? false,
-                        show: showCluster,
-                        onToggle: () => setShowCluster(show => !show),
+                        available: model?.hasCluster ?? false,
+                        visible: showCluster,
+                        onVisibleChange: setShowCluster,
                     }}
                     sizeMetric={{ value: sizeMetric, onChange: changeSizeMetric }}
                     zoom={{
-                        level: zoomLevel(panZoom.transform.k),
-                        onZoomTo100: panZoom.zoomTo100,
-                        onZoomToFit: panZoom.zoomToFit,
+                        percent: zoomLevel(panZoom.transform.k),
+                        onActualSize: panZoom.zoomTo100,
+                        onFit: panZoom.zoomToFit,
                     }}
-                    fullScreen={{ on: fullScreen, onToggle: () => setFullScreen(on => !on) }}
                 />
             )}
         </div>

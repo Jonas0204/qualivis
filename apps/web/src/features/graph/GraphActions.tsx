@@ -1,110 +1,90 @@
-import { qualityMetrics, type View } from '@qualivis/core';
-import {
-    Button,
-    Icon,
-    Select,
-    type SelectOption,
-    Toggle,
-    Tooltip,
-} from '../../../../../common-components';
-
-/**
- * Size metrics of the select (G14): all in the app view, without the component-only ones in the
- * component view (N11).
- */
-export const sizeMetricOptions = (view: View): SelectOption[] =>
-    Object.entries(qualityMetrics)
-        .filter(([, metric]) => view === 'app' || !metric.componentOnly)
-        .map(([value, metric]) => ({ value, label: metric.name }));
+import type { View } from '@qualivis/core';
+import { useAtom, useSetAtom } from 'jotai';
+import type { CSSProperties } from 'react';
+import { Button, Select, Toggle, Tooltip } from '../../../../../common-components';
+import { componentIdAtom, fullScreenAtom } from '../../state/viewAtoms';
+import { ActionButton } from './ActionButton';
+import { sizeMetricOptions } from './useSizeMetric';
 
 type GraphActionsProps = {
     view: View;
-    /** N13: shown in the component view when given. */
-    onBack?: () => void;
-    /** Stop button, shown while the layout runs (not in the legacy app, P08-S09). */
     layout: { running: boolean; onStop: () => void };
-    /** G15: the cluster button is shown in the component view when the graph has clusters. */
-    cluster: { hasCluster: boolean; show: boolean; onToggle: () => void };
+    cluster: { available: boolean; visible: boolean; onVisibleChange: (visible: boolean) => void };
     sizeMetric: { value: string; onChange: (metric: string) => void };
-    /** G11, G12: zoom level in percent. */
-    zoom: { level: number; onZoomTo100: () => void; onZoomToFit: () => void };
-    /** G13. */
-    fullScreen: { on: boolean; onToggle: () => void };
+    zoom: { percent: number; onActualSize: () => void; onFit: () => void };
 };
+
+const bar: CSSProperties = {
+    position: 'absolute',
+    top: 8,
+    display: 'flex',
+    alignItems: 'center',
+    gap: 4,
+    color: 'var(--colorTextMuted)',
+};
+
+const styles = {
+    left: { ...bar, left: 8 },
+    right: { ...bar, right: 8 },
+    clusterToggle: { marginRight: 12 },
+    // The width of the legacy mat-select.
+    sizeMetric: { width: 180 },
+} satisfies Record<string, CSSProperties>;
 
 /**
  * Action bars above the graph (legacy graph.component.html:165-218): back and stopping the layout
  * on the left; cluster, size metric, zoom and full screen on the right.
  */
-export const GraphActions = ({
-    view,
-    onBack,
-    layout,
-    cluster,
-    sizeMetric,
-    zoom,
-    fullScreen,
-}: GraphActionsProps) => {
-    const component = view === 'component';
-    const fullScreenText = fullScreen.on ? 'Exit fullscreen' : 'Enter fullscreen';
+export const GraphActions = ({ view, layout, cluster, sizeMetric, zoom }: GraphActionsProps) => {
+    const setComponentId = useSetAtom(componentIdAtom);
+    const [fullScreen, setFullScreen] = useAtom(fullScreenAtom);
 
     return (
         <>
-            <div className="qv-graph-actions left">
-                {component && onBack && (
-                    <Tooltip text="Back to app graph">
-                        <Button size="icon" aria-label="Back to app graph" onClick={onBack}>
-                            <Icon name="arrow_back" />
-                        </Button>
-                    </Tooltip>
+            <div style={styles.left}>
+                {view === 'component' && (
+                    // useUrlState removes `?id=` from the URL.
+                    <ActionButton
+                        tooltip="Back to app graph"
+                        icon="arrow_back"
+                        onClick={() => setComponentId(undefined)}
+                    />
                 )}
+                {/* Not in the legacy app (P08-S09). */}
                 {layout.running && (
-                    <Tooltip text="Stop layout">
-                        <Button size="icon" aria-label="Stop layout" onClick={layout.onStop}>
-                            <Icon name="stop" />
-                        </Button>
-                    </Tooltip>
+                    <ActionButton tooltip="Stop layout" icon="stop" onClick={layout.onStop} />
                 )}
             </div>
-            <div className="qv-graph-actions right">
-                {component && cluster.hasCluster && (
+            <div style={styles.right}>
+                {cluster.available && (
                     <Toggle
                         variant="outline"
-                        className="show-cluster-button"
-                        pressed={cluster.show}
-                        onPressedChange={cluster.onToggle}
+                        style={styles.clusterToggle}
+                        pressed={cluster.visible}
+                        onPressedChange={cluster.onVisibleChange}
                     >
                         Toggle cluster
                     </Toggle>
                 )}
-                <Tooltip text="Node size metric">
-                    <Select
-                        aria-label="Node size metric"
-                        value={sizeMetric.value}
-                        className="size-metric"
-                        options={sizeMetricOptions(view)}
-                        onChange={event => sizeMetric.onChange(event.currentTarget.value)}
-                    />
-                </Tooltip>
+                <div style={styles.sizeMetric}>
+                    <Tooltip text="Node size metric">
+                        <Select
+                            value={sizeMetric.value}
+                            options={sizeMetricOptions(view)}
+                            onChange={event => sizeMetric.onChange(event.currentTarget.value)}
+                        />
+                    </Tooltip>
+                </div>
                 <Tooltip text="Zoom to 100%">
-                    <Button aria-label="Zoom to 100%" onClick={zoom.onZoomTo100}>
-                        {zoom.level || 100}%
-                    </Button>
+                    {/* Legacy: below 0.5 % the percent rounds to 0 and showed as 100 %. */}
+                    <Button onClick={zoom.onActualSize}>{zoom.percent || 100}%</Button>
                 </Tooltip>
-                <Tooltip text="Zoom to fit">
-                    <Button size="icon" aria-label="Zoom to fit" onClick={zoom.onZoomToFit}>
-                        <Icon name="all_out" />
-                    </Button>
-                </Tooltip>
-                <Tooltip text={fullScreenText}>
-                    <Button
-                        size="icon"
-                        aria-label="Toggle fullscreen"
-                        onClick={fullScreen.onToggle}
-                    >
-                        <Icon name={fullScreen.on ? 'fullscreen_exit' : 'fullscreen'} />
-                    </Button>
-                </Tooltip>
+                <ActionButton tooltip="Zoom to fit" icon="all_out" onClick={zoom.onFit} />
+                <ActionButton
+                    tooltip={fullScreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                    icon={fullScreen ? 'fullscreen_exit' : 'fullscreen'}
+                    onClick={() => setFullScreen(!fullScreen)}
+                />
             </div>
         </>
     );

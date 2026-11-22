@@ -91,8 +91,9 @@ const indirectFill = 'var(--qv-graph-indirect-fill)';
 
 /**
  * Transform and the label size and link width set by zooming, without a size from zooming the
- * defaults (14 px, 0.8). The sizes are CSS variables of the zoom group (graph.css): one style
- * change instead of one per label and link, so zooming does not render every node again.
+ * defaults (14 px, 0.8). The sizes are CSS variables of the zoom group, read by the labels
+ * (GraphNode) and the links (graph.css): one style change instead of one per label and link, so
+ * zooming does not render every node again.
  */
 const zoomFrame = (zoom: GraphZoom): ZoomFrame => ({
     transform: zoom.transform,
@@ -175,20 +176,11 @@ const GraphContent = memo(
                                 view={view}
                                 settings={settings}
                                 selected={selected?.has(node.id)}
-                                inlineStyle={{
-                                    fill: fade?.indirectNodes.has(node.id)
-                                        ? indirectFill
-                                        : paint?.fill,
-                                    stroke: paint?.stroke,
-                                    opacity: fadeOpacity(fade, fade?.opaqueNodes.has(node.id)),
-                                }}
-                                label={
-                                    hiddenLabels &&
-                                    labelRef && {
-                                        hidden: hiddenLabels.has(node.id),
-                                        ref: labelRef(node.id),
-                                    }
-                                }
+                                fill={fade?.indirectNodes.has(node.id) ? indirectFill : paint?.fill}
+                                stroke={paint?.stroke}
+                                opacity={fadeOpacity(fade, fade?.opaqueNodes.has(node.id))}
+                                labelHidden={hiddenLabels?.has(node.id)}
+                                labelRef={labelRef?.(node.id)}
                                 events={nodeEvents}
                             />
                         );
@@ -199,7 +191,7 @@ const GraphContent = memo(
     }
 );
 
-/** SVG of the graph at the current node positions; markup and classes as in the legacy app. */
+/** SVG of the graph at the current node positions. */
 export const GraphCanvas = ({
     nodes,
     links,

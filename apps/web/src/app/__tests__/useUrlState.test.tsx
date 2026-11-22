@@ -168,7 +168,7 @@ describe('component view over the URL', () => {
             initialValues: [done],
         });
         const appNode = Array.from(container.querySelectorAll('g.node')).find(
-            node => node.querySelector('.label-text')?.textContent === 'App'
+            node => node.querySelector('text > tspan')?.textContent === 'App'
         );
         if (!appNode) {
             throw new Error('no App node');
@@ -177,19 +177,19 @@ describe('component view over the URL', () => {
         fireEvent.doubleClick(appNode);
         expect(window.location.search).toBe(`?id=${encodedApp}`);
 
-        fireEvent.click(getByRole('button', { name: 'Back to app graph' }));
+        fireEvent.click(getByRole('button', { description: 'Back to app graph' }));
         expect(window.location.search).toBe('');
         expect(store.get(componentIdAtom)).toBeUndefined();
 
         goTo(`?id=${encodedApp}`);
-        expect(getByRole('button', { name: 'Back to app graph' })).toBeTruthy();
+        expect(getByRole('button', { description: 'Back to app graph' })).toBeTruthy();
     });
 
     it('resets a component-only size metric when the URL opens a component view (N11)', async () => {
         const { getByRole } = renderWithState(<GraphWithUrl />, {
             initialValues: [done],
         });
-        const select = () => getByRole('combobox', { name: 'Node size metric' });
+        const select = () => getByRole('combobox', { description: 'Node size metric' });
         chooseOption(select(), 'Lines of JSX Code');
         expect(chosenLabel(select())).toBe('Lines of JSX Code');
 

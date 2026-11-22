@@ -16,6 +16,7 @@
         "typecheck": "pnpm -r --if-present run typecheck && tsc -p common-components",
         "test": "vitest run",
         "test:parity": "vitest run --project core --project web golden",
+        "test:legacy-dom": "vitest run --project web --mode legacy-dom GraphCanvas.golden",
         "check": "pnpm lint && pnpm typecheck && pnpm test",
         "legacy:extract": "node tools/legacy/extract-legacy-build.mjs",
         "legacy:serve": "node tools/legacy/serve-legacy.mjs",

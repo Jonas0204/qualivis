@@ -56,7 +56,10 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
 
 - Nur Funktionskomponenten und Hooks. Keine Klassen (Ausnahme: Error-Boundary, die React nur als
   Klasse anbietet – eine einzige, in `app/ErrorBoundary.tsx`).
-- Props typisiert als `type XxxProps = { … }`; Props gering halten (zusammengehörige zu einem Objekt bündeln).
+- Props typisiert als `type XxxProps = { … }`. Wenige Props bleiben flach. Erst wenn es so viele
+  werden, dass die Komponente unübersichtlich wird (Richtwert: um die zehn), oder wenn sie immer
+  gemeinsam weitergereicht werden, zu einem Objekt bündeln. Keine harte Grenze. Unter `memo` bricht
+  ein bei jedem Render neu gebautes Objekt den Vergleich, dort flache Props bevorzugen.
 - Zustand: lokal mit `useState`/`useReducer`; geteilt über Jotai-Atome (`state/`). Kein Prop-Drilling
   über mehr als zwei Ebenen. Abgeleitete Werte als abgeleitete Atome oder `useMemo`, nicht per
   `useEffect` + `setState`.
@@ -76,12 +79,15 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
 ## 6. CSS
 
 - Tokens aus `styles/tokens.css` verwenden (`var(--qv-primary)`), keine harten Farbwerte in
-  Komponenten (Ausnahme: `graph.css`, das die exakten Altwerte über Tokens bezieht).
+  Komponenten.
 - Komponenten in `apps/web` bevorzugt mit Inline-Styles: `style={{ … }}` direkt am Element oder
   `CSSProperties`-Konstanten in derselben Datei, ohne Klassennamen und ohne eigene CSS-Datei.
   Zustände wie Hover oder Bildschirmbreite steuert TypeScript (State, `matchMedia`) statt `:hover`
   oder `@media`. Bestehende CSS Modules werden beim nächsten Anfassen der Komponente umgestellt.
-- Ausnahme Graph: `graph.css` global unter `.qv-graph`.
+- Das gilt auch für den Graph: Knoten, Preview-Kreise und Legende färben sich inline über die
+  Tokens (`canvas/NodeShape.tsx`). Die Klassen des Altsystems müssen nicht mehr erhalten bleiben.
+  In `graph.css` bleibt nur, was ohne React gezeichnet oder für viele Elemente auf einmal gesetzt
+  wird (Graph-Fläche, Links).
 - Erlaubt sind daneben CSS Modules und normales CSS (Vite kann CSS-Nesting nativ verarbeiten). Keine
   CSS-Bibliotheken: keine CSS-in-JS-Bibliothek, kein Tailwind, kein Präprozessor.
 - Ausnahme `common-components/`: Jede Komponente liegt in einem eigenen Ordner mit einer normalen CSS-Datei gleichen Namens

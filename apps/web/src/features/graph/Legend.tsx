@@ -73,7 +73,7 @@ const entryStyle: CSSProperties = {
 
 export const Legend = ({ view }: LegendProps) => {
     return (
-        <div className="qv-legend" style={legendStyle}>
+        <div style={legendStyle}>
             <h3 style={{ margin: '0 0 8px', fontSize: 16, fontWeight: 400 }}>Legend</h3>
             <IconProvider icons={graphIcons}>
                 <ul style={entriesStyle}>

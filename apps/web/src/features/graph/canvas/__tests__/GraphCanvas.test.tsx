@@ -63,7 +63,10 @@ describe('GraphCanvas', () => {
             'translate(0, 100)',
         ]);
         expect(
-            Array.from(container.querySelectorAll('.label-text'), label => label.textContent)
+            Array.from(
+                container.querySelectorAll('g.node text > tspan:first-child'),
+                label => label.textContent
+            )
         ).toEqual(['App', 'Header', '/app/src/Footer.js#Footer']);
     });
 
@@ -83,11 +86,11 @@ describe('GraphCanvas', () => {
     it('hatches class components with the pattern of this graph', () => {
         const { container } = drawCanvas();
 
-        const pattern = container.querySelector('pattern.diagonal-hatch');
+        const pattern = container.querySelector('pattern');
         expect(pattern?.id).toMatch(/^qv-hatch-[\w-]+$/);
-        expect(container.querySelector('.circle-overlay')?.getAttribute('fill')).toBe(
-            `url(#${pattern?.id})`
-        );
+        expect(
+            container.querySelector('g.node > circle:nth-of-type(2)')?.getAttribute('fill')
+        ).toBe(`url(#${pattern?.id})`);
     });
 
     it('draws nodes and links in the zoom group, unscaled without zoom', () => {
@@ -98,7 +101,6 @@ describe('GraphCanvas', () => {
         expect(zoomGroup?.getAttribute('class')).toBe('zoom-group');
         expect(zoomGroup?.querySelectorAll('g.node')).toHaveLength(3);
         expect(zoomGroup?.querySelectorAll('g.links line')).toHaveLength(2);
-        expect(container.querySelector('.node-label')?.getAttribute('style')).toBeNull();
         expect(container.querySelector('g.links line')?.getAttribute('style')).toBeNull();
     });
 
@@ -116,11 +118,8 @@ describe('GraphCanvas', () => {
         // The first frame shows at once, also with the wheel transition.
         expect(zoomGroup?.getAttribute('transform')).toBe('translate(10,-20) scale(2.5)');
         expect(zoomGroup?.getAttribute('class')).toBe('zoom-group');
-        // One style on the zoom group instead of one per label and link (graph.css uses them).
+        // One style on the zoom group instead of one per label and link.
         expect(zoomStyle(container)).toEqual({ labelFontSize: '8px', linkStrokeWidth: '0.64' });
-        for (const label of container.querySelectorAll('.node-label')) {
-            expect(label.getAttribute('style')).toBeNull();
-        }
         for (const line of container.querySelectorAll('g.links line')) {
             expect(line.getAttribute('style')).toBeNull();
         }
@@ -207,11 +206,15 @@ describe('GraphCanvas', () => {
         const off = drawCanvas({ nodes: clustered }).container;
 
         const fills = (container: HTMLElement) =>
-            Array.from(container.querySelectorAll('.circle-node'), circle =>
-                circle.getAttribute('style')
+            Array.from(
+                container.querySelectorAll<SVGCircleElement>('g.node > circle:first-of-type'),
+                circle => circle.style.fill
             );
         // Cluster 0 as captured from the legacy app (testdata/golden/mini/legacy-cluster-colors.json).
-        expect(fills(on)).toEqual(['fill: rgb(224, 199, 246);', null]);
-        expect(fills(off)).toEqual([null, null]);
+        expect(fills(on)).toEqual(['rgb(224, 199, 246)', 'var(--qv-graph-component-fill)']);
+        expect(fills(off)).toEqual([
+            'var(--qv-graph-function-fill)',
+            'var(--qv-graph-component-fill)',
+        ]);
     });
 });

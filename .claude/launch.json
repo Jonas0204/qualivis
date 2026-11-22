@@ -1,0 +1,17 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "showcase",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": ["showcase"],
+            "port": 5174
+        },
+        {
+            "name": "web",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": ["--filter", "@qualivis/web", "preview", "--port", "4173"],
+            "port": 4173
+        }
+    ]
+}

@@ -1,8 +1,8 @@
 import type { View } from '@qualivis/core';
 import type { CSSProperties } from 'react';
+import { NodeShape } from '../canvas/NodeShape';
 import { FunctionIcon } from './FunctionIcon';
 import { LinkIcon } from './LinkIcon';
-import { NodeIcon } from './NodeIcon';
 
 export type IconVariant =
     | 'functionComponent'
@@ -31,9 +31,11 @@ export type IconProps = {
 const symbol = (variant: IconVariant, component: boolean) => {
     switch (variant) {
         case 'functionComponent':
-            return <NodeIcon type="component" kind="FunctionComponent" />;
+            return (
+                <NodeShape node={{ type: 'component', kind: 'FunctionComponent' }} radius={12} />
+            );
         case 'classComponent':
-            return <NodeIcon type="component" kind="ClassComponent" />;
+            return <NodeShape node={{ type: 'component', kind: 'ClassComponent' }} radius={12} />;
         case 'innerReactFunction':
             return <FunctionIcon special component={component} />;
         case 'innerReactJSXFunction':
