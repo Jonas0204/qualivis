@@ -110,7 +110,7 @@ gekürzt. Die Zeilenangaben gelten unverändert, denn die Dateien wurden nur ver
 | `packages/core/` | Analyse-Kern `@qualivis/core` |
 | `apps/web/` | React-App |
 | `common-components/` | Basis-UI-Komponenten mit Hell-/Dunkelmodus und Showcase (kein Paket, siehe unten) |
-| `tools/` | Hilfsprogramme mit Tests: Node-Versionsprüfung, Legacy-Server, Capture-Skript, JSON-Diff |
+| `tools/` | Hilfsprogramme mit Tests: Node-Versionsprüfung, Legacy-Server, Capture-Skript, JSON-Diff, Generator für die Testprojekte `large` und `medium` |
 | `testdata/fixtures/`, `testdata/golden/` | Testprojekte und Referenzdaten aus dem alten Build |
 | `legacy/angular/` | Altsystem, nur lesen |
 
