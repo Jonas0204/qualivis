@@ -11,6 +11,8 @@ export type LayoutWorker = {
     postMessage: (request: LayoutRequest) => void;
     terminate: () => void;
     onmessage: ((event: { data: LayoutReply }) => void) | null;
+    /** The worker did not load or failed (e.g. a strict content security policy). */
+    onerror?: ((error: unknown) => void) | null;
 };
 
 const startLayoutWorker = (): LayoutWorker => {
@@ -19,8 +21,11 @@ const startLayoutWorker = (): LayoutWorker => {
         postMessage: request => worker.postMessage(request),
         terminate: () => worker.terminate(),
         onmessage: null,
+        onerror: null,
     };
     worker.onmessage = (event: MessageEvent<LayoutReply>) => layoutWorker.onmessage?.(event);
+    worker.onerror = event => layoutWorker.onerror?.(event);
+    worker.onmessageerror = event => layoutWorker.onerror?.(event);
     return layoutWorker;
 };
 
@@ -67,6 +72,20 @@ export const createWorkerLayout = (
     worker.onmessage = event => {
         if (worker) {
             take(event.data);
+        }
+    };
+    // Without the worker no positions come: the layout ends where the nodes are (the start
+    // positions), so that the graph is fitted and no stop button stays.
+    worker.onerror = error => {
+        if (!worker) {
+            return;
+        }
+        console.error('Layout worker failed:', error);
+        worker.terminate();
+        worker = undefined;
+        if (!atRest) {
+            atRest = true;
+            notify('end');
         }
     };
 

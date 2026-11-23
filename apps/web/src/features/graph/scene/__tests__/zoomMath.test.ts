@@ -74,6 +74,13 @@ describe('fitTransform', () => {
             fitTransform({ x: 5, y: 5, width: 100, height: 0 }, viewport, 0.95, 1)
         ).toBeUndefined();
     });
+
+    it('has nothing to fit into a viewport without width or height', () => {
+        const bounds = { x: 5, y: 5, width: 100, height: 100 };
+
+        expect(fitTransform(bounds, { width: 0, height: 400 })).toBeUndefined();
+        expect(fitTransform(bounds, { width: 400, height: 0 })).toBeUndefined();
+    });
 });
 
 describe('zoomAt', () => {

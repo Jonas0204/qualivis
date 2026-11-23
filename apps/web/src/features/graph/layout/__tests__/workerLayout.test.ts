@@ -44,6 +44,7 @@ const startLayout = (options: ForceLayoutOptions) => {
         worker.onmessage?.({ data: { type, positions: Float64Array.from(positions), tickMs } });
     return {
         engine,
+        worker,
         requests,
         reply,
         ticks: () => ticks,
@@ -219,5 +220,25 @@ describe('createWorkerLayout', () => {
         expect(positions(options.nodes)).toEqual([1, 2, 3, 4, 5, 6]);
         expect(ticks()).toBe(1);
         expect(requests).toHaveLength(1);
+    });
+
+    it('ends where the nodes are when the worker fails, and logs it', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        try {
+            const options = graph();
+            const { engine, worker, ends, terminated } = startLayout(options);
+            engine.start();
+            const start = positions(options.nodes);
+
+            worker.onerror?.(new Error('blocked'));
+            worker.onerror?.(new Error('blocked'));
+
+            expect(ends()).toBe(1);
+            expect(terminated()).toBe(true);
+            expect(positions(options.nodes)).toEqual(start);
+            expect(consoleError).toHaveBeenCalledTimes(1);
+        } finally {
+            consoleError.mockRestore();
+        }
     });
 });

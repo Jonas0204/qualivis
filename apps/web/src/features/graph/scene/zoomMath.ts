@@ -15,7 +15,8 @@ const maxFitScale = 3;
 /**
  * Transform that centres the bounds in the viewport (legacy zoomToFit, graph.component.ts:1058-1089):
  * the graph fills `padding` of the viewport, scaled at most 3 times, or exactly `forceScale`.
- * Nothing to fit without width or height.
+ * Nothing to fit without width or height of the bounds or the viewport (a viewport without width
+ * would give scale 0, from which the wheel cannot zoom back).
  */
 export const fitTransform = (
     bounds: Bounds,
@@ -24,7 +25,7 @@ export const fitTransform = (
     forceScale?: number
 ): ZoomTransform | undefined => {
     const { width, height } = bounds;
-    if (width === 0 || height === 0) {
+    if (width === 0 || height === 0 || viewport.width <= 0 || viewport.height <= 0) {
         return undefined;
     }
 
