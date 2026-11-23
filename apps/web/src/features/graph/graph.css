@@ -18,11 +18,3 @@
     /* d3-zoom and d3-drag set this, so touch input pans and drags instead of scrolling */
     touch-action: none;
 }
-
-/* The global `box-sizing: inherit` makes every element depend on the style of its parent: when the
-   layout moves a node (its transform), the browser would compute the style of all its children
-   again, in every frame (P08-S09: 480 ms instead of 3 ms per frame with 700 nodes). A fixed value
-   ends that; box-sizing has no effect on SVG shapes and text. */
-.qv-graph :not(svg) {
-    box-sizing: content-box;
-}

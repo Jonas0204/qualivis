@@ -1,51 +1,49 @@
 import type { VisualLink } from '@qualivis/core';
-import { timed } from '../../../lib/perfStats';
+import { recordDuration, timed } from '../../../lib/perfStats';
 import { runsInWorker } from '../layout/largeGraph';
 import type { LayoutEngine } from '../layout/types';
 import type { Shown } from '../model/graphModel';
-import { isRestoredAtRest, type SavedViews, saveView } from '../savedViews';
-import type { Camera } from './camera';
 import { Fading } from './fade';
-import type { LabelScheduler } from './labels';
-import { LayoutSession } from './layoutSession';
 import type { LinkWriter } from './linkWriter';
-import type { NodeDrag } from './nodeDrag';
 import { writeNodeFade, writeNodePositions } from './nodeWriters';
 import { checkNodeGroups } from './sceneIndex';
 import type { WritableStore } from './store';
-import { type Bounds, drawnArea, type Viewport } from './zoomMath';
+import type { Bounds } from './zoomMath';
 
 /** What a run uses of its scene. */
 export type RunContext = {
     /** The layer of the node groups, while it is drawn. */
     layer: () => SVGGElement | null;
-    viewport: () => Viewport;
-    /** Setting "auto zoom". */
-    autoZoom: () => boolean;
-    camera: Camera;
     links: LinkWriter;
-    labels: LabelScheduler;
-    drag: NodeDrag;
-    views: SavedViews;
+    /** What is in sight, in graph coordinates. */
+    sight: () => Bounds;
+    /** True from the first tick (also after dragging) to the end. */
     running: WritableStore<boolean>;
+    /** After every end, also after dragging, when the final positions are drawn. */
+    ended: (run: LayoutRun, first: boolean) => void;
 };
 
 /**
- * One layout run of a shown graph, from `start` to `stop`: the engine, the fading and whether it
- * has fitted the graph in. A new graph or another engine is a new run.
+ * One layout run of a shown graph, from `start` to `stop`: the engine and the fading. A new graph
+ * or another engine is a new run. It bundles the ticks of the engine into one write per animation
+ * frame, so that a layout frame renders nothing (P08-S09), and records the times for
+ * qualivis.info().
  */
 export class LayoutRun {
     readonly shown: Shown;
-    readonly session: LayoutSession;
+    readonly engine: LayoutEngine;
     readonly fading: Fading<VisualLink>;
     private readonly context: RunContext;
-    private fitted = false;
-    private ended = false;
+    private hasEnded = false;
+    private frame: number | undefined;
     private linkFrame: number | undefined;
-    private stopped = false;
+    private startedAt = 0;
+    private lastFrameAt: number | undefined;
+    private unsubscribe: (() => void) | undefined;
 
     constructor(shown: Shown, engine: LayoutEngine, context: RunContext) {
         this.shown = shown;
+        this.engine = engine;
         this.context = context;
         const { nodes, links } = shown.model;
         this.fading = new Fading(links, fade => {
@@ -55,36 +53,39 @@ export class LayoutRun {
             }
             timed('fade.links', () => context.links.setFade(fade?.opaqueLinks));
         });
-        this.session = new LayoutSession(engine, {
-            frame: () => this.write(this.area()),
-            end: () => this.end(),
-            running: running => context.running.set(running),
-        });
     }
 
-    /** Draws every node at its start position and starts the engine. */
+    /** The layout has come to rest at least once; a later drag does not change that. */
+    get ended(): boolean {
+        return this.hasEnded;
+    }
+
+    /**
+     * Draws every node at its start position, then listens to the engine and starts it; an engine
+     * may come to rest within `start`.
+     */
     start(): void {
+        const { engine } = this;
         this.write();
-        this.session.start();
+        const offTick = engine.onTick(() => this.tick());
+        const offEnd = engine.onEnd(() => this.end());
+        this.unsubscribe = () => {
+            offTick();
+            offEnd();
+        };
+        this.startedAt = performance.now();
+        engine.start();
     }
 
     /** Writes nothing: React may already have replaced the drawn nodes (sceneIndex). */
     stop(): void {
-        if (this.stopped) {
-            return;
+        this.unsubscribe?.();
+        this.engine.stop();
+        this.cancelFrame();
+        if (this.linkFrame !== undefined) {
+            cancelAnimationFrame(this.linkFrame);
+            this.linkFrame = undefined;
         }
-        this.stopped = true;
-        const { session, shown, ended, context } = this;
-        context.drag.cancel();
-        session.stop();
-        this.cancelLinkFrame();
-        context.labels.cancel();
-        saveView(context.views, shown.viewGraph.graph, shown.model.nodes, {
-            running: !ended,
-            transform: context.camera.transform,
-            zoomStyle: context.camera.style,
-            ...shown.sizing,
-        });
     }
 
     /**
@@ -98,11 +99,31 @@ export class LayoutRun {
         });
     }
 
-    private cancelLinkFrame(): void {
-        if (this.linkFrame !== undefined) {
-            cancelAnimationFrame(this.linkFrame);
-            this.linkFrame = undefined;
+    private tick(): void {
+        this.context.running.set(true);
+        this.frame ??= requestAnimationFrame(now => {
+            this.frame = undefined;
+            if (this.lastFrameAt !== undefined) {
+                recordDuration('layout.frameGap', now - this.lastFrameAt);
+            }
+            this.lastFrameAt = now;
+            timed('layout.frameWrite', () => this.write(this.area()));
+        });
+    }
+
+    private end(): void {
+        const first = !this.hasEnded;
+        this.hasEnded = true;
+        this.lastFrameAt = undefined;
+        // The final positions at once, not in the next frame: what reacts to the end (zoom to
+        // fit, the labels) measures the drawn graph.
+        this.cancelFrame();
+        if (first) {
+            recordDuration('layout.startToEnd', performance.now() - this.startedAt);
         }
+        this.write();
+        this.context.ended(this, first);
+        this.context.running.set(false);
     }
 
     private write(area?: Bounds): void {
@@ -115,25 +136,16 @@ export class LayoutRun {
         this.context.links.write(area);
     }
 
-    /** G17, G18: fit once per run, unless a view restored at rest keeps its zoom. */
-    private end(): void {
-        const { context } = this;
-        this.write();
-        this.ended = true;
-        if (!this.fitted) {
-            this.fitted = true;
-            if (context.autoZoom() && !isRestoredAtRest(this.shown.restored)) {
-                context.camera.zoomToFit();
-            }
-        }
-        context.labels.schedule();
-    }
-
     /** While a large graph is laid out, only what is in sight is drawn (P08-S09). */
     private area(): Bounds | undefined {
-        const { nodes } = this.shown.model;
-        return this.context.running.get() && runsInWorker(nodes)
-            ? drawnArea(this.context.camera.transform, this.context.viewport())
-            : undefined;
+        const { running, sight } = this.context;
+        return running.get() && runsInWorker(this.shown.model.nodes) ? sight() : undefined;
+    }
+
+    private cancelFrame(): void {
+        if (this.frame !== undefined) {
+            cancelAnimationFrame(this.frame);
+            this.frame = undefined;
+        }
     }
 }

@@ -2,7 +2,13 @@ import { defaultSettings, type Settings } from '@qualivis/core';
 import type { SelectableNode } from '../../../state/selection';
 import type { LayoutFactory, LayoutKey } from '../layout/createLayout';
 import type { Shown } from '../model/graphModel';
-import { layoutRestore, restoredZoomStyle, type SavedViews } from '../savedViews';
+import {
+    isRestoredAtRest,
+    layoutRestore,
+    restoredZoomStyle,
+    type SavedViews,
+    saveView,
+} from '../savedViews';
 import { browserMeasure, Camera, type CameraMeasure } from './camera';
 import { bindBackgroundEvents, bindNodeEvents, type InteractionHandlers } from './interaction';
 import { type DrawnNodes, type LabelMeasure, LabelScheduler } from './labels';
@@ -12,7 +18,7 @@ import { NodeDrag } from './nodeDrag';
 import { writeNodeFade } from './nodeWriters';
 import { checkNodeGroups } from './sceneIndex';
 import { createStore, type Store } from './store';
-import type { Viewport } from './zoomMath';
+import { drawnArea, type Viewport } from './zoomMath';
 
 export type SceneOptions = Pick<
     Required<Settings>,
@@ -74,33 +80,30 @@ export class GraphScene {
     constructor(env: SceneEnv) {
         this.env = env;
         this.measure = env.measure ?? browserMeasure;
-        this.camera = new Camera(this.measure);
+        this.camera = new Camera(this.measure, {
+            // G18: measure the labels again when the zoom level changes (legacy lastZoomValue);
+            // panning moves all labels alike.
+            onZoom: () => this.labels.schedule(),
+            onLinkWidth: width => {
+                this.links.setStrokeWidth(width);
+                this.run?.writeLinksSoon();
+            },
+        });
         this.percent = this.camera.percent;
         this.labels = new LabelScheduler(() => this.drawn(), env.measureLabel);
         this.hiddenLabels = this.labels.hidden;
         this.drag = new NodeDrag({
-            engine: () => this.run?.session.engine,
+            engine: () => this.run?.engine,
             transform: () => this.camera.transform,
             dragging: dragging => this.run?.fading.setDragging(dragging),
         });
-        // G18: measure the labels again when the zoom level changes (legacy lastZoomValue);
-        // panning moves all labels alike.
-        this.camera.onZoom(() => this.labels.schedule());
         this.runContext = {
             layer: () => this.layer,
-            viewport: () => this.viewport,
-            autoZoom: () => this.options.autoZoom,
-            camera: this.camera,
             links: this.links,
-            labels: this.labels,
-            drag: this.drag,
-            views: env.views,
+            sight: () => drawnArea(this.camera.transform, this.viewport),
             running: this.running,
+            ended: (run, first) => this.runEnded(run, first),
         };
-        this.camera.onLinkWidth(width => {
-            this.links.setStrokeWidth(width);
-            this.run?.writeLinksSoon();
-        });
     }
 
     /** The SVG: pan and zoom, clicks on the background, its size. */
@@ -171,7 +174,7 @@ export class GraphScene {
      * stopped first, so that no engine is left running.
      */
     startRun({ shown, method }: RunInput): () => void {
-        this.run?.stop();
+        this.stopRun();
         const { model, viewGraph, restored } = shown;
         const { layer, camera } = this;
         if (layer) {
@@ -203,9 +206,8 @@ export class GraphScene {
         this.run = run;
         run.start();
         return () => {
-            run.stop();
             if (this.run === run) {
-                this.run = undefined;
+                this.stopRun();
                 // No graph laid out: keep no links alive; a next run sets its own.
                 this.links.setLinks([], viewGraph.view);
             }
@@ -222,7 +224,35 @@ export class GraphScene {
 
     /** Ends the running layout where the nodes are. */
     halt(): void {
-        this.run?.session.halt();
+        this.run?.engine.halt();
+    }
+
+    /** Stops the run and saves its view as it is left (ADR-011 A22). */
+    private stopRun(): void {
+        const { run, camera } = this;
+        if (!run) {
+            return;
+        }
+        // The drag still needs the engine of the run.
+        this.drag.cancel();
+        run.stop();
+        this.run = undefined;
+        this.labels.cancel();
+        const { shown } = run;
+        saveView(this.env.views, shown.viewGraph.graph, shown.model.nodes, {
+            running: !run.ended,
+            transform: camera.transform,
+            zoomStyle: camera.style,
+            ...shown.sizing,
+        });
+    }
+
+    /** G17, G18: fit once per run, unless a view restored at rest keeps its zoom. */
+    private runEnded(run: LayoutRun, first: boolean): void {
+        if (first && this.options.autoZoom && !isRestoredAtRest(run.shown.restored)) {
+            this.camera.zoomToFit();
+        }
+        this.labels.schedule();
     }
 
     private drawn(): DrawnNodes | undefined {

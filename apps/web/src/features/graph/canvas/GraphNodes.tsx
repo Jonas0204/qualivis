@@ -31,7 +31,7 @@ export const GraphNodes = ({
     selected,
 }: GraphNodesProps) => {
     countEvent('render.GraphNodes');
-    // Destructured: the compiler takes an object whose members go to `ref` for a ref itself.
+    // Destructured as in GraphCanvas.
     const { bindNodes, hiddenLabels } = scene;
     const hidden = useSyncExternalStore(hiddenLabels.subscribe, hiddenLabels.get);
 

@@ -13,13 +13,11 @@ const setup = (measured = measure) => {
     const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     svg.append(group);
     document.body.append(svg);
-    const camera = new Camera(measured);
-    const unbind = camera.bindSvg(svg);
-    camera.bindGroup(group);
     const onZoom = vi.fn();
     const onLinkWidth = vi.fn();
-    camera.onZoom(onZoom);
-    camera.onLinkWidth(onLinkWidth);
+    const camera = new Camera(measured, { onZoom, onLinkWidth });
+    const unbind = camera.bindSvg(svg);
+    camera.bindGroup(group);
     /** What the zoom group shows. */
     const shown = () => ({
         transform: group.getAttribute('transform'),

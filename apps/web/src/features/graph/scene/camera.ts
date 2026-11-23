@@ -32,6 +32,14 @@ export const browserMeasure: CameraMeasure = {
 /** Duration of zoom to fit: the default duration of d3 transitions. */
 const fitDuration = 250;
 
+/** What follows the camera. */
+export type CameraListeners = {
+    /** The scale has changed. */
+    onZoom: (k: number) => void;
+    /** The link width set by zooming has changed (arrow heads). */
+    onLinkWidth: (width: number) => void;
+};
+
 type Animation = {
     /** `wheel` eases what is on screen to the transform, which is set at once. */
     mode: 'wheel' | 'fit';
@@ -46,6 +54,7 @@ type Animation = {
 export class Camera {
     readonly percent = createStore(zoomLevel(identityTransform.k));
     private readonly measure: CameraMeasure;
+    private readonly listeners: CameraListeners;
     private current = identityTransform;
     private zoomStyle: ZoomStyle = {};
     private shown: ZoomFrame | undefined;
@@ -54,11 +63,10 @@ export class Camera {
     private group: SVGGElement | null = null;
     private lastScale: number | undefined;
     private lastLinkWidth = graphSettings.linkStrokeWidth;
-    private readonly zoomListeners = new Set<(k: number) => void>();
-    private readonly linkWidthListeners = new Set<(width: number) => void>();
 
-    constructor(measure: CameraMeasure) {
+    constructor(measure: CameraMeasure, listeners: CameraListeners) {
         this.measure = measure;
+        this.listeners = listeners;
     }
 
     /** The current transform, also while an animation is on its way to it. */
@@ -97,18 +105,6 @@ export class Camera {
             this.stopAnimation();
             this.show(this.frame());
         }
-    }
-
-    /** Called with the scale whenever it changes. */
-    onZoom(listener: (k: number) => void): () => void {
-        this.zoomListeners.add(listener);
-        return () => this.zoomListeners.delete(listener);
-    }
-
-    /** Called with the link width set by zooming whenever it changes (arrow heads). */
-    onLinkWidth(listener: (width: number) => void): () => void {
-        this.linkWidthListeners.add(listener);
-        return () => this.linkWidthListeners.delete(listener);
     }
 
     zoomToFit(): void {
@@ -211,9 +207,7 @@ export class Camera {
         this.tellLinkWidth();
         if (transform.k !== this.lastScale) {
             this.lastScale = transform.k;
-            for (const listener of this.zoomListeners) {
-                listener(transform.k);
-            }
+            this.listeners.onZoom(transform.k);
         }
     }
 
@@ -238,8 +232,6 @@ export class Camera {
             return;
         }
         this.lastLinkWidth = width;
-        for (const listener of this.linkWidthListeners) {
-            listener(width);
-        }
+        this.listeners.onLinkWidth(width);
     }
 }
