@@ -36,8 +36,8 @@ export type PreviewCircle = {
 
 const fullCircle = Math.PI * 2;
 
-/** Class of the preview circle of a function (graph.css); the legend draws its dots with it. */
-export const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): string => {
+/** Class of the preview circle of a function in the legacy markup; G2 compares it. */
+const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): string => {
     let className = `function ${fn.type}`;
     if (fn.returnsJSX) {
         className += ' jsx';

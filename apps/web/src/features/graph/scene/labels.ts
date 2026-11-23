@@ -23,7 +23,7 @@ const sameIds = (a: ReadonlySet<string>, b: ReadonlySet<string>) =>
 export type DrawnNodes = { layer: SVGGElement; nodes: readonly VisualNode[] };
 
 /**
- * Overlapping labels (G18, §13): 250 ms after the last call of `schedule` it hides the earlier of
+ * Overlapping labels (G18): 250 ms after the last call of `schedule` it hides the earlier of
  * two overlapping labels; the node then shows its label as tooltip (GraphNode).
  */
 export class LabelScheduler {

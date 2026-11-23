@@ -1,6 +1,5 @@
-/* legacy code-quality.component.scss with the Material typography classes mat-h3 and mat-h4
-   (style reference §2, §3) */
-/* the side column of the graph page (legacy graph-view.component.scss) */
+/* the side column of the graph page (legacy graph-view.component.scss) and the legacy
+   code-quality.component.scss with the Material typography classes mat-h3 and mat-h4 */
 .panel {
     flex: 0 0 575px;
     overflow: auto;

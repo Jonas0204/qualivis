@@ -9,6 +9,8 @@ const wrapperTypes = new Set([
     'TSNonNullExpression',
     'TSTypeAssertion',
     'TSInstantiationExpression',
+    // Only with the parser option createParenthesizedExpressions, which legacy/parser.ts does
+    // not set: a guard for a parser that keeps parentheses as nodes.
     'ParenthesizedExpression',
 ]);
 

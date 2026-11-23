@@ -52,7 +52,7 @@ export type RunInput = { shown: Shown; method: LayoutKey };
  * which nodes there are and how they look; the scene writes where they are and how visible.
  */
 export class GraphScene {
-    readonly running: Store<boolean>;
+    readonly running = createStore(false);
     readonly percent: Store<number>;
     readonly hiddenLabels: Store<ReadonlySet<string>>;
 
@@ -62,7 +62,6 @@ export class GraphScene {
     private readonly links = new LinkWriter();
     private readonly labels: LabelScheduler;
     private readonly drag: NodeDrag;
-    private readonly runningStore = createStore(false);
     private readonly runContext: RunContext;
     private options: SceneOptions = defaultSettings;
     private svg: SVGSVGElement | null = null;
@@ -74,7 +73,6 @@ export class GraphScene {
     /** Without side effects: React may build a scene and drop it (StrictMode). */
     constructor(env: SceneEnv) {
         this.env = env;
-        this.running = this.runningStore;
         this.measure = env.measure ?? browserMeasure;
         this.camera = new Camera(this.measure);
         this.percent = this.camera.percent;
@@ -97,7 +95,7 @@ export class GraphScene {
             labels: this.labels,
             drag: this.drag,
             views: env.views,
-            running: this.runningStore,
+            running: this.running,
         };
         this.camera.onLinkWidth(width => {
             this.links.setStrokeWidth(width);
@@ -180,7 +178,7 @@ export class GraphScene {
             checkNodeGroups(layer, model.nodes);
             writeNodeFade(layer, model.nodes, undefined);
         }
-        this.runningStore.set(false);
+        this.running.set(false);
         this.labels.reset();
         camera.resetStyle(restoredZoomStyle(restored));
         // A restored view shows its zoom again; a new engine for the same graph keeps the zoom.

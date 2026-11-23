@@ -7,7 +7,7 @@ import { getNodeIcons, type VisualIcon } from './icons';
 import { previewWidth } from './previewGeometry';
 import { metricValue, resolveThreshold, thresholdLevel } from './thresholds';
 
-/** App view (`app`) or component view (`component`), see visual rules §1. */
+/** App view (`app`) or component view (`component`); several visual rules depend on it. */
 export type View = 'app' | 'component';
 
 export type VisualOptions = { view: View; sizeMetric: string; nodeSizesBasedOnMetrics: boolean };

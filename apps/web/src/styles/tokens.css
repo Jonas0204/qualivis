@@ -7,7 +7,7 @@
     --qv-warn: #f2a60d;
     --qv-error: #f20d0d;
 
-    /* Graph (compiled color.scale values, style reference §1 "Graph"): border, fill of the main
+    /* Graph (compiled color.scale values of the legacy styles): border, fill of the main
        circle, fill when selected, fill of a preview circle and of a JSX preview circle */
     --qv-graph-component: #28bd8c;
     --qv-graph-component-fill: light-dark(#c5f3e4, #1b4537);

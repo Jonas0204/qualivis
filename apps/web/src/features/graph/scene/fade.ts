@@ -5,7 +5,7 @@ import type { NodeFade } from './nodeWriters';
 /** Fading of nodes and links; the easing is d3.easeCubicInOut, as in the legacy graph. */
 export const fadeTransition = 'opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)';
 
-/** What stays visible while the graph is faded to a node (§12); the rest fades to 10 %. */
+/** What stays visible while the graph is faded to a node (legacy createFading, graph.component.ts:711-804); the rest fades to 10 %. */
 export type GraphFade<L extends LinkEnds = LinkEnds> = NodeFade & { opaqueLinks: ReadonlySet<L> };
 
 /** Legacy createFading (graph.component.ts:711-809): what stays visible around `focus`. */

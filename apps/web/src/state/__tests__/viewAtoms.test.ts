@@ -43,4 +43,15 @@ describe('viewGraphAtom', () => {
             result.fileMap['/mini/src/App.js']?.components?.App?.graph?.nodes.map(node => node.id)
         );
     });
+
+    it('stays the same object when the analysis state changes but not its result', () => {
+        const store = createStore();
+        const result = analyzeProject(loadFixture('mini'));
+        store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result });
+        const before = store.get(viewGraphAtom);
+
+        store.set(analysisAtom, state => ({ ...state, progress: 100 }));
+
+        expect(store.get(viewGraphAtom)).toBe(before);
+    });
 });

@@ -40,7 +40,7 @@ type DebugInfo = {
         largestComponentGraphs: { nodes: number; links: number }[];
     };
     view: { view: string; nodes: number; links: number } | null;
-    dom: { elements: number; graphNodes: number; graphLinkPaths: number };
+    dom: { elements: number; graphNodes: number };
     perf: PerfSnapshot;
     longTasks: LongWork | 'unsupported';
     longAnimationFrames: LongWork | 'unsupported';
@@ -176,7 +176,6 @@ const createDebugConsole = (store: StateStore): DebugConsole & { dispose: () => 
                 dom: {
                     elements: document.getElementsByTagName('*').length,
                     graphNodes: graph?.querySelectorAll('g.node').length ?? 0,
-                    graphLinkPaths: graph?.querySelectorAll('g.links path').length ?? 0,
                 },
                 perf: perfSnapshot(),
                 longTasks: longTasks?.read() ?? 'unsupported',

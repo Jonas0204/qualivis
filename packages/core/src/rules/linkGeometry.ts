@@ -4,7 +4,7 @@ export type Point = { x: number; y: number };
 
 /**
  * End of a link: it stops at the outer edge of the target's stroke (main radius + 0.5), so the
- * arrowhead touches the circle (legacy graph.component.ts:615-642, visual rules §8). When source
+ * arrowhead touches the circle (legacy graph.component.ts:615-642). When source
  * and target are at the same place, the legacy division by zero gives NaN; the graph does not
  * draw such a link.
  */

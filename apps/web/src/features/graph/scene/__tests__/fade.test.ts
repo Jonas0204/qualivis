@@ -12,7 +12,7 @@ const links = [link('a', 'b'), link('b', 'c'), link('c', 'd'), link('e', 'c')];
 const on = { fade: true, highlightIndirectNodes: true };
 
 describe('fadeGraph', () => {
-    it('keeps the node, its neighbours and the nodes reached from it (§12)', () => {
+    it('keeps the node, its neighbours and the nodes reached from it', () => {
         const faded = fadeGraph('b', links, true);
 
         expect([...faded.opaqueNodes].sort()).toEqual(['a', 'b', 'c', 'd']);

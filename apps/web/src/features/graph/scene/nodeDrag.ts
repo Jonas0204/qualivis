@@ -10,13 +10,6 @@ export type NodeDragContext = {
     dragging: (dragging: boolean) => void;
 };
 
-type RunningDrag = {
-    /** Stops following the pointer. */
-    stop: () => void;
-    /** Stops following the pointer and ends the drag without pinning the node. */
-    cancel: () => void;
-};
-
 /**
  * Drags nodes like d3-drag 1.x did in the legacy app (graph.component.ts:703-708, 1091-1120): the
  * node keeps its offset to the pointer, the engine reacts as in its legacy drag handler. The drag
@@ -24,7 +17,8 @@ type RunningDrag = {
  */
 export class NodeDrag {
     private readonly context: NodeDragContext;
-    private running: RunningDrag | undefined;
+    /** Stops following the pointer and ends the running drag without pinning its node. */
+    private cancelRunning: (() => void) | undefined;
 
     constructor(context: NodeDragContext) {
         this.context = context;
@@ -41,7 +35,7 @@ export class NodeDrag {
 
         // A second finger or pen on another node ends the running drag first. Otherwise its node
         // would stay fixed and clicks would no longer fade.
-        this.running?.cancel();
+        this.cancelRunning?.();
 
         const { context } = this;
         const view = svg.ownerDocument.defaultView ?? window;
@@ -53,7 +47,7 @@ export class NodeDrag {
 
         /** Ends the drag; false if it never started, so the pointer down stays a click. */
         const finish = (pin: boolean): boolean => {
-            this.running = undefined;
+            this.cancelRunning = undefined;
             if (!engine) {
                 return false;
             }
@@ -84,12 +78,9 @@ export class NodeDrag {
                 }
             },
         });
-        this.running = {
-            stop,
-            cancel: () => {
-                stop();
-                finish(false);
-            },
+        this.cancelRunning = () => {
+            stop();
+            finish(false);
         };
     }
 
@@ -98,6 +89,6 @@ export class NodeDrag {
      * held node would keep its fixed position in the next run and in the saved view.
      */
     cancel(): void {
-        this.running?.cancel();
+        this.cancelRunning?.();
     }
 }

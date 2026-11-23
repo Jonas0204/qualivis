@@ -20,6 +20,12 @@ export const initialAnalysisState: AnalysisState = {
 
 export const analysisAtom = atom<AnalysisState>(initialAnalysisState);
 
+/**
+ * Only the result: what depends on it is computed again only for a new result, not when other
+ * fields of the analysis state change.
+ */
+export const analysisResultAtom = atom(get => get(analysisAtom).result);
+
 /** Only the progress value, so components re-render only when it changes. */
 export const analysisProgressAtom = atom(get => get(analysisAtom).progress);
 

@@ -70,7 +70,7 @@ Alle Plan-Dateien liegen unter `docs/migration/`.
 | In der Karte | Datei |
 |---|---|
 | Funktionsinventar, IDs `U`, `N`, `G`, `F`, `Q`, `S`, `P` + Zahl | `01-referenz-altsystem/01-funktionsinventar.md` |
-| Analyse-Kern §n, Eigenheiten K1–K12 | `01-referenz-altsystem/02-analyse-kern.md` |
+| Analyse-Kern §n, Eigenheiten K1–K12 und V1–V6 | `01-referenz-altsystem/02-analyse-kern.md` |
 | Architektur §n, Konventionen §n, Teststrategie §n | `00-grundlagen/03-architektur.md`, `05-konventionen.md`, `06-teststrategie.md` |
 | M0–M8 (Meilensteine) | `00-grundlagen/01-ziele-und-scope.md` §4 |
 | ADR-nnn, ADR-011 A1–A25 (Korrekturen) | `00-grundlagen/07-entscheidungen.md` |
@@ -93,7 +93,7 @@ gekürzt. Die Zeilenangaben gelten unverändert, denn die Dateien wurden nur ver
 
 | Befehl | Zweck |
 |---|---|
-| `pnpm check` | Lint (Biome), Typprüfung, alle Tests; vor jeder Übergabe grün |
+| `pnpm check` | Lint (Biome), Typprüfung, ungenutzter Code (knip), alle Tests; vor jeder Übergabe grün |
 | `pnpm format` | formatieren und automatisch behebbare Lint-Fehler beheben |
 | `pnpm test:parity` | nur die Golden-Tests von Kern und Web |
 | `pnpm dev`, `pnpm build` | App starten bzw. bauen |

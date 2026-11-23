@@ -126,6 +126,18 @@ Diese Eigenheiten stehen im übernommenen Altcode in `packages/core/src/legacy/`
 | K11 | Die Knotenreihenfolge folgt der **Eingabereihenfolge** der Dateien. Neu: Der Kern sortiert die Eingabe kanonisch (JS-Standardsortierung der Pfade), siehe ADR-006. Die Goldens werden mit derselben Sortierung erzeugt. | `data.service.ts:31` |
 | K12 | Importe ohne Endung werden per **Präfix** aufgelöst (`<pfad>.` bzw. `<pfad>/index.`): Liegt `Header.styles.ts` neben `Header.tsx`, gewinnt die erste passende Datei in Sortierreihenfolge (`Header.styles.ts`), und die Kante zu `Header` fehlt. Gefunden am 09.11.2026; der Monorepo-Weg (P05.5) umgeht es mit Endungen. | `traverseHelper.ts:541-565`, `generateAppGraph.ts:129-145` |
 
+**Eigenheiten der Darstellung (V1–V6).** Sie stammen aus `components/graph/graph.component.ts` und
+sind außerhalb von `legacy/` nachgebildet (bzw. korrigiert, wo vermerkt).
+
+| ID | Eigenheit | Altcode | Neu |
+|---|---|---|---|
+| V1 | Bei „Node sizes based on metrics“ = aus: keine Icons, kein warn/error. **Korrigiert** (ADR-011 A8): Größe fest 48, Icons und warn/error werden berechnet. | `generateNodeSizes`, Z. 245-315 | `rules/nodeVisuals.ts` |
+| V2 | Knoten ohne Report: Breite 20, keine Icons (z. B. `connect()`-Komponenten, K5). | `generateNodeSizes`, Z. 245-315 | `rules/nodeVisuals.ts` |
+| V3 | `hasCluster` wird nie zurückgesetzt. **Korrigiert** (ADR-011): ohne Kanten keine Cluster. | `generateCluster`, Z. 323-368 | `rules/cluster.ts` |
+| V4 | React-Constraints: Ein Paar wird übersprungen, wenn der **nächste** Index `0` (falsy) ist. | `generateReactConstraints`, Z. 530-561 | `rules/reactConstraints.ts` |
+| V5 | Label-Größe und Kantenbreite werden beim Herauszoomen nicht zurückgesetzt. | `createSVG`, Z. 472-510 | `scene/zoomMath.ts` |
+| V6 | Vorschaukreise rechnen mit der Breite des Elternknotens. | `createPreviewCircles`, Z. 811-857 | `rules/previewGeometry.ts` |
+
 ## 7. Plugin-Liste des Parsers (unverändert übernehmen)
 
 `asyncGenerators, bigInt, classProperties, classPrivateProperties, classPrivateMethods,

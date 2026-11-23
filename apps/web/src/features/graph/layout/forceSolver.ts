@@ -97,7 +97,7 @@ export const freedAfterDrag = (pin: boolean, flow: ForceSolverOptions['flow']): 
     !pin || flow !== undefined;
 
 /**
- * The legacy force layout with the legacy dragging (§11), and with `flow` the setting "Vertical
+ * The legacy force layout with the legacy dragging (graph.component.ts:1091-1120), and with `flow` the setting "Vertical
  * flow layout" (on by default). The legacy app took WebCola for that (graph.component.ts:571-584),
  * which needs seconds to start a large graph and seldom comes to rest; here the flow rules correct
  * the positions after every tick. "At rest" is d3's alpha below its minimum.

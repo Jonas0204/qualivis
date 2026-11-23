@@ -22,7 +22,7 @@ Live: https://jonas0204.github.io/qualivis/ (state of `rewrite/react`)
 | Command | Purpose |
 |---|---|
 | `pnpm install` | install dependencies (exact versions, 3-day minimum release age) |
-| `pnpm check` | lint (Biome), type check (TypeScript), tests (Vitest) |
+| `pnpm check` | lint (Biome), type check (TypeScript), unused code (knip), tests (Vitest) |
 | `pnpm format` | format and fix with Biome |
 | `pnpm dev` | start the app |
 | `pnpm start` | build the app and serve the production build (faster than `pnpm dev`, e.g. for demos) |
