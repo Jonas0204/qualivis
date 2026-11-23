@@ -1,6 +1,6 @@
 import { type AnalysisResult, analyzeProject, type VisualNode } from '@qualivis/core';
 import { createStore } from 'jotai';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { loadFixture } from '../../test/fixtures';
 import { analysisAtom, initialAnalysisState } from '../analysisAtoms';
 import { deselectAtom, selectFileAtom, selectionAtom, selectNodeAtom } from '../selectionAtoms';
@@ -18,16 +18,11 @@ const storeWithMini = () => {
 };
 
 describe('selectionAtom', () => {
-    afterEach(() => {
-        vi.restoreAllMocks();
-    });
-
     it('starts without a selection', () => {
         expect(createStore().get(selectionAtom)).toBeNull();
     });
 
-    it('selects a graph node with the fields of the legacy selectNode and logs it', () => {
-        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    it('selects a graph node with the fields of the legacy selectNode', () => {
         const store = storeWithMini();
         const icons = [
             { icon: 'warning', class: 'warn' as const, description: { text: 'Too long' } },
@@ -56,11 +51,9 @@ describe('selectionAtom', () => {
             icons,
         };
         expect(store.get(selectionAtom)).toEqual([selected]);
-        expect(log).toHaveBeenCalledWith('Select node: ', selected);
     });
 
-    it('selects the components of a file with icons and logs them', () => {
-        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    it('selects the components of a file with icons', () => {
         const store = storeWithMini();
 
         store.set(selectFileAtom, '/mini/src/components/Header.js');
@@ -68,11 +61,9 @@ describe('selectionAtom', () => {
         const selection = store.get(selectionAtom);
         expect(selection?.map(each => each.id)).toEqual(['/mini/src/components/Header.js#Header']);
         expect(selection?.[0]?.icons?.map(icon => icon.icon)).toContain('device_hub');
-        expect(log).toHaveBeenCalledWith('Select file -> nodes: ', selection);
     });
 
     it('clears the selection to null', () => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         const store = storeWithMini();
         store.set(selectFileAtom, '/mini/src/components/Header.js');
 

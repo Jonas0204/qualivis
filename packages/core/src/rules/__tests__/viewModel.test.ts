@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Graph, Node } from '../../model/graph';
 import type { MetricReport } from '../../model/report';
+import { computeClusters } from '../cluster';
 import type { VisualOptions } from '../nodeVisuals';
 import { buildViewModel } from '../viewModel';
+
+vi.mock('../cluster', { spy: true });
 
 const report = (physical: number): MetricReport => ({
     cyclomatic: 1,
@@ -57,9 +60,8 @@ const byId = <T extends { id: string }>(nodes: readonly T[], id: string): T | un
     nodes.find(node => node.id === id);
 
 describe('buildViewModel', () => {
-    // The legacy app logs the clusters and missing link ends; keep the test output clean.
+    // The legacy app logs missing link ends; keep the test output clean.
     beforeEach(() => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
     afterEach(() => {
@@ -124,6 +126,7 @@ describe('buildViewModel', () => {
     });
 
     it('has no clusters or constraints in the app view', () => {
+        vi.mocked(computeClusters).mockClear();
         const model = buildViewModel(appGraph(), appView);
         const app = byId(model.nodes, '/p/App.js#App');
 
@@ -132,7 +135,7 @@ describe('buildViewModel', () => {
         expect(model.nodes.every(node => node.cluster === undefined)).toBe(true);
         expect(model.hasCluster).toBe(false);
         expect(model.constraints).toEqual([]);
-        expect(console.log).not.toHaveBeenCalled();
+        expect(computeClusters).not.toHaveBeenCalled();
     });
 
     it('leaves out a link with a missing end and logs it like the legacy app', () => {

@@ -53,7 +53,6 @@ const drawPanel = (selection: NodeSelection[] | null) =>
 
 describe('CodeQualityPanel', () => {
     beforeEach(() => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
     afterEach(() => {

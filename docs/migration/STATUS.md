@@ -75,4 +75,5 @@ Karten oder Grundlagen oder wird gestrichen; Erledigtes steht in der Git-Histori
   Material-Balken hinter dem Text), Hinweise als `Alert` mit eigenem Icon. Die Beschreibung der
   Metrik (im Altsystem Tooltip am Namen) steht am Anfang der Erklärung, Wert/Schwelle (Tooltip am
   Wert) ist der Text des Meters für Screenreader. Die Goldens G4 lesen diese Stellen. Die
-  Konsolen-Logs des Panels (Metrik-Tabelle beim Start, jeder Report) sind entfallen.
+  Konsolen-Logs des Panels (Metrik-Tabelle beim Start, jeder Report) sind entfallen;
+  ebenso die Logs der Auswahl und der Cluster (Nutzer, 23.11.2026).

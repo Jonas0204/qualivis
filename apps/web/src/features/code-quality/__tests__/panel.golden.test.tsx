@@ -132,7 +132,6 @@ describe.each(fixtures)('G4 code quality panel, fixture %s', fixture => {
 
     beforeAll(() => {
         // The view model logs nodes without a report (K5).
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
         result = analyzeProject(loadFixture(fixture));
     });

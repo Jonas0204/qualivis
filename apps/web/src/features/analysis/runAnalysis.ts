@@ -3,6 +3,7 @@ import { errorText } from '../../lib/errorText';
 import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
 import type { StateStore } from '../../state/StateProvider';
+import { deselectAtom } from '../../state/selectionAtoms';
 import { componentIdAtom, viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {
@@ -47,6 +48,8 @@ export const runAnalysis = async (
     // The legacy app navigates to /graph right away and shows the progress bar there.
     store.set(viewModeAtom, 'graph');
     store.set(componentIdAtom, undefined);
+    // The legacy app kept the nodes selected in the project before (ADR-011 A28).
+    store.set(deselectAtom);
 
     const options = {
         signal,

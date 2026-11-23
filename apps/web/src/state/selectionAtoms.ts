@@ -37,19 +37,18 @@ const appIconsAtom = atom(get => {
  * preview circle.
  */
 export const selectNodeAtom = atom(null, (_get, set, node: SelectableNode) => {
-    const selectedNode = createNodeSelection(node);
-    console.log('Select node: ', selectedNode);
-    set(selectionAtom, [selectedNode]);
+    set(selectionAtom, [createNodeSelection(node)]);
 });
 
 /** Selects all components of a file (legacy DataService.selectFile). */
 export const selectFileAtom = atom(null, (get, set, fileName: string) => {
     const result = get(analysisAtom).result;
-    const selectedNodes = result
-        ? createFileSelection(result.fileMap, result.report, fileName, get(appIconsAtom))
-        : [];
-    console.log('Select file -> nodes: ', selectedNodes);
-    set(selectionAtom, selectedNodes);
+    set(
+        selectionAtom,
+        result
+            ? createFileSelection(result.fileMap, result.report, fileName, get(appIconsAtom))
+            : []
+    );
 });
 
 /** Clears the selection (legacy DataService.deselectNodes sets null). */

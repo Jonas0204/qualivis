@@ -1,5 +1,5 @@
 import { qualityMetrics, type View } from '@qualivis/core';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom } from 'jotai';
 import type { CSSProperties } from 'react';
 import { Select, type SelectOption, Toggle, Tooltip } from '../../../../../common-components';
 import { componentIdAtom, fullScreenAtom } from '../../state/viewAtoms';
@@ -43,14 +43,15 @@ const sizeMetricOptions = (view: View): SelectOption[] =>
  * on the left; cluster, size metric, zoom and full screen on the right.
  */
 export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsProps) => {
-    const setComponentId = useSetAtom(componentIdAtom);
+    const [componentId, setComponentId] = useAtom(componentIdAtom);
     const [fullScreen, setFullScreen] = useAtom(fullScreenAtom);
 
     return (
         <>
             <div style={styles.left}>
-                {view === 'component' && (
-                    // useUrlState removes `?id=` from the URL.
+                {componentId !== undefined && (
+                    // As in the legacy app not in a project with one component, which shows its
+                    // graph without an id. useUrlState removes `?id=` from the URL.
                     <ActionButton
                         tooltip="Back to app graph"
                         icon="arrow_back"

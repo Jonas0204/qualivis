@@ -9,8 +9,7 @@ let app: ViewGraph;
 let component: ViewGraph;
 
 beforeAll(() => {
-    // The legacy rules log clusters and nodes without a report (K5).
-    vi.spyOn(console, 'log').mockImplementation(() => {});
+    // The legacy rules log nodes without a report (K5).
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const result = analyzeProject(loadFixture('mini'));
     app = selectViewGraph(result, undefined) as ViewGraph;

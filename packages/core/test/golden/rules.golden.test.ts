@@ -156,9 +156,8 @@ const expectViewModel = (model: ViewModel, snapshot: DomSnapshot, label: string)
 };
 
 describe.each(fixtures)('G2 visual rules golden master: %s', fixture => {
-    // The legacy rules log clusters and nodes without a report (K5); keep the test output clean.
+    // The legacy rules log nodes without a report (K5); keep the test output clean.
     beforeAll(() => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
     afterAll(() => {

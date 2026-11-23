@@ -9,6 +9,7 @@ import {
 import { createStore } from 'jotai';
 import { describe, expect, it, vi } from 'vitest';
 import { type AnalysisState, analysisAtom } from '../../../state/analysisAtoms';
+import { selectionAtom, selectNodeAtom } from '../../../state/selectionAtoms';
 import { componentIdAtom, viewModeAtom } from '../../../state/viewAtoms';
 import { loadFixture } from '../../../test/fixtures';
 import { runAnalysis } from '../runAnalysis';
@@ -30,6 +31,7 @@ describe('runAnalysis', () => {
     it('reports progress, stores the result and switches to the graph view', async () => {
         const store = createStore();
         store.set(componentIdAtom, '/app/src/Old.js');
+        store.set(selectNodeAtom, { id: '/app/src/Old.js#Old', type: 'component' });
         const states = recordAnalysisStates(store);
         const analyzeProject = async (
             _files: readonly SourceFile[],
@@ -51,6 +53,7 @@ describe('runAnalysis', () => {
         expect(store.get(analysisAtom).result).toBe(fakeResult);
         expect(store.get(viewModeAtom)).toBe('graph');
         expect(store.get(componentIdAtom)).toBeUndefined();
+        expect(store.get(selectionAtom)).toBeNull();
     });
 
     it('analyses all source files the old way without an app folder', async () => {

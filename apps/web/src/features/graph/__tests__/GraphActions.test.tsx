@@ -15,9 +15,12 @@ type Overrides = Partial<{
     fullScreen: boolean;
     zoomPercent: number;
     layoutRunning: boolean;
+    singleComponent: boolean;
 }>;
 
 const draw = (view: View, overrides: Overrides = {}) => {
+    // A project with one component shows its graph without an id.
+    const hasId = view === 'component' && !overrides.singleComponent;
     const scene = {
         running: createStore(overrides.layoutRunning ?? false),
         percent: createStore(overrides.zoomPercent ?? 50),
@@ -39,7 +42,7 @@ const draw = (view: View, overrides: Overrides = {}) => {
         />,
         {
             initialValues: [
-                initial(componentIdAtom, view === 'component' ? '/app.tsx#App' : undefined),
+                initial(componentIdAtom, hasId ? '/app.tsx#App' : undefined),
                 initial(fullScreenAtom, overrides.fullScreen ?? false),
             ],
         }
@@ -83,6 +86,12 @@ describe('GraphActions', () => {
         expect(store.get(componentIdAtom)).toBeUndefined();
 
         expect(draw('app').queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
+    });
+
+    it('has no back button in a project with one component, as the legacy app', () => {
+        const { queryByRole } = draw('component', { singleComponent: true });
+
+        expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
     });
 
     it('shows the stop button only while the layout runs', () => {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { readGolden } from '../../../test/golden/loadFixture';
 import type { Node } from '../../model/graph';
 import { computeClusters } from '../cluster';
@@ -14,14 +14,6 @@ type DomGraph = {
 };
 
 describe('computeClusters', () => {
-    // The legacy app logs every result; keep the test output clean.
-    beforeEach(() => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
-    });
-    afterEach(() => {
-        vi.restoreAllMocks();
-    });
-
     it('puts two separate pairs into two clusters', () => {
         const [a, b, c, d] = ['a', 'b', 'c', 'd'].map(fn) as [Node, Node, Node, Node];
         const { clusters, hasCluster } = computeClusters([a, b, c, d], [link(a, b), link(c, d)]);
@@ -30,7 +22,7 @@ describe('computeClusters', () => {
         expect(clusters.c).toBe(clusters.d);
         expect(clusters.a).not.toBe(clusters.c);
         expect(hasCluster).toBe(true);
-        expect(console.log).toHaveBeenCalledWith('Cluster:', { a: 0, b: 0, c: 1, d: 1 });
+        expect(clusters).toEqual({ a: 0, b: 0, c: 1, d: 1 });
     });
 
     it('gives components and render functions no cluster', () => {

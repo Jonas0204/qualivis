@@ -28,7 +28,6 @@ const drawHook = () => renderHookWithState(() => useUrlState(), { initialValues:
 describe('useUrlState', () => {
     beforeEach(() => {
         window.history.replaceState(null, '', '/qualivis/');
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
     afterEach(() => {
@@ -133,7 +132,6 @@ describe('component view over the URL', () => {
     beforeEach(() => {
         window.history.replaceState(null, '', '/qualivis/');
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
-        vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
     afterEach(() => {

@@ -34,7 +34,6 @@ export const computeClusters = (
         return { clusters: {}, hasCluster: false };
     }
 
-    console.log('Cluster:', communities);
     return {
         // Object.fromEntries defines own properties, so ids like `__proto__` stay plain keys.
         clusters: Object.fromEntries(nodes.map(node => [node.id, communities[louvainId(node.id)]])),

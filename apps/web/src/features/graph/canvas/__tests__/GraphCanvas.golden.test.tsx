@@ -198,8 +198,7 @@ describe.runIf(legacyDom).each(fixtures)('graph markup like the legacy DOM: %s',
     let result: AnalysisResult;
 
     beforeAll(() => {
-        // The legacy rules log clusters and nodes without a report (K5); keep the test output clean.
-        vi.spyOn(console, 'log').mockImplementation(() => {});
+        // The legacy rules log nodes without a report (K5); keep the test output clean.
         vi.spyOn(console, 'error').mockImplementation(() => {});
         result = analyzeProject(loadFixture(fixture));
     });
