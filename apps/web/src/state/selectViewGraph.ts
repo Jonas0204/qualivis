@@ -10,9 +10,15 @@ import {
 /** The graph of a view as the analysis has it (no copy) and the view it is shown in. */
 export type ViewGraph = { graph: Graph; view: View };
 
-/** The component `<file>#<component>`; own keys only, so URL ids like `#constructor` find nothing. */
-export const findComponent = (fileMap: FileMap, componentId: string): Component | undefined => {
+/** The file and the name of a component id `<file>#<component>`. */
+export const splitComponentId = (componentId: string) => {
     const [fileName = '', componentName = ''] = componentId.split('#');
+    return { fileName, componentName };
+};
+
+/** The component of an id; own keys only, so URL ids like `#constructor` find nothing. */
+export const findComponent = (fileMap: FileMap, componentId: string): Component | undefined => {
+    const { fileName, componentName } = splitComponentId(componentId);
     const components = Object.hasOwn(fileMap, fileName) ? fileMap[fileName]?.components : undefined;
     return components && Object.hasOwn(components, componentName)
         ? components[componentName]

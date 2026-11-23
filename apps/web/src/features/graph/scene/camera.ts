@@ -1,9 +1,9 @@
 import { graphSettings } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
 import { animate, interpolateFrame, writeFrame, type ZoomFrame } from './cameraAnimation';
 import { bindGestures } from './gestures';
 import { createStore } from './store';
 import {
-    type Bounds,
     easeCubicInOut,
     easeOut,
     fitTransform,
@@ -20,7 +20,7 @@ import {
 /** Measurements for zoom to fit and the layout; jsdom has no layout, so tests pass fixed values. */
 export type CameraMeasure = {
     /** Bounding box of the drawn graph in graph coordinates. */
-    bounds: (zoomGroup: SVGGElement) => Bounds;
+    bounds: (zoomGroup: SVGGElement) => Rect;
     viewport: (svg: SVGSVGElement) => Viewport;
 };
 
@@ -107,18 +107,32 @@ export class Camera {
         }
     }
 
-    zoomToFit(): void {
-        this.fit();
+    /** Centres the graph, as large as it fits or at exactly `scale` (1 = 100 %). */
+    zoomToFit(scale?: number): void {
+        if (!this.svg || !this.group) {
+            return;
+        }
+        const target = fitTransform(
+            this.measure.bounds(this.group),
+            this.measure.viewport(this.svg),
+            scale
+        );
+        if (!target) {
+            return;
+        }
+        this.stopAnimation();
+        const from = this.current;
+        this.run('fit', fitDuration, t => {
+            this.apply(t === 1 ? target : interpolateTransform(from, target, easeCubicInOut(t)));
+            this.show(this.frame());
+        });
     }
 
-    /** Zoom to 100 %, centred on the graph (legacy zoomToFit(null, 1)). */
-    zoomTo100(): void {
-        this.fit(1);
-    }
-
-    /** Shows `transform` at once, e.g. the zoom of a view shown before (ADR-011 A22). */
-    restore(transform: ZoomTransform): void {
-        this.moveTo(transform);
+    /** Shows `transform` at once: panning, or the zoom of a view shown before (ADR-011 A22). */
+    moveTo(transform: ZoomTransform): void {
+        this.stopAnimation();
+        this.apply(transform);
+        this.show(this.frame());
     }
 
     /**
@@ -130,12 +144,6 @@ export class Camera {
         this.stopAnimation('wheel');
         this.zoomStyle = style;
         this.tellLinkWidth();
-        this.show(this.frame());
-    }
-
-    private moveTo(transform: ZoomTransform): void {
-        this.stopAnimation();
-        this.apply(transform);
         this.show(this.frame());
     }
 
@@ -154,27 +162,6 @@ export class Camera {
         this.run('wheel', wheelTransitionDuration, t =>
             this.show(t === 1 ? to : interpolateFrame(from, to, easeOut(t)))
         );
-    }
-
-    private fit(forceScale?: number): void {
-        if (!this.svg || !this.group) {
-            return;
-        }
-        const target = fitTransform(
-            this.measure.bounds(this.group),
-            this.measure.viewport(this.svg),
-            undefined,
-            forceScale
-        );
-        if (!target) {
-            return;
-        }
-        this.stopAnimation();
-        const from = this.current;
-        this.run('fit', fitDuration, t => {
-            this.apply(t === 1 ? target : interpolateTransform(from, target, easeCubicInOut(t)));
-            this.show(this.frame());
-        });
     }
 
     private run(mode: Animation['mode'], duration: number, step: (t: number) => void): void {

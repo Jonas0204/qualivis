@@ -210,7 +210,7 @@ describe('Camera', () => {
     it('zooms to 100 %, centred on the graph', () => {
         const { camera } = setup();
 
-        camera.zoomTo100();
+        camera.zoomToFit(1);
         wait(300);
 
         expect(camera.transform).toEqual({ k: 1, x: 100, y: 150 });
@@ -274,7 +274,7 @@ describe('Camera', () => {
     it('shows a restored transform at once', () => {
         const { camera, shown, onZoom } = setup();
 
-        camera.restore({ k: 3, x: 10, y: 20 });
+        camera.moveTo({ k: 3, x: 10, y: 20 });
 
         expect(shown().transform).toBe('translate(10,20) scale(3)');
         expect(onZoom.mock.calls).toEqual([[3]]);

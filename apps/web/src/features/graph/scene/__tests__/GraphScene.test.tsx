@@ -5,7 +5,7 @@ import type { ViewGraph } from '../../../../state/selectViewGraph';
 import { fakeLayout } from '../../../../test/fakeLayout';
 import { renderWithState } from '../../../../test/renderWithState';
 import { GraphCanvas } from '../../canvas/GraphCanvas';
-import { largeGraph } from '../../layout/largeGraph';
+import { workerNodes } from '../../layout/largeGraph';
 import { GraphScene } from '../GraphScene';
 
 const node = (index: number): VisualNode => ({
@@ -18,11 +18,11 @@ const node = (index: number): VisualNode => ({
 });
 
 /**
- * A graph laid out in a web worker (largeGraph), drawn in a 400 × 300 SVG without zoom. The fake
+ * A graph laid out in a web worker (workerNodes), drawn in a 400 × 300 SVG without zoom. The fake
  * engine puts the nodes in a row, 100 apart: most of them lie outside of the area in sight.
  */
 const drawLarge = () => {
-    const nodes = Array.from({ length: largeGraph.workerNodes }, (_, index) => node(index));
+    const nodes = Array.from({ length: workerNodes }, (_, index) => node(index));
     const links: VisualLink[] = nodes.slice(1).map((target, index) => ({
         source: nodes[index] as VisualNode,
         target,
@@ -79,7 +79,7 @@ describe('GraphScene with a large graph', () => {
     it('shows every node at its start position at once, before the first layout frame', () => {
         const { layout, shown } = drawLarge();
 
-        expect(shown()).toBe(largeGraph.workerNodes);
+        expect(shown()).toBe(workerNodes);
         expect(layout.last().options).toMatchObject({ width: 400, height: 300 });
     });
 
@@ -96,7 +96,7 @@ describe('GraphScene with a large graph', () => {
         expect(lines().split('M').length).toBeLessThan(allLines);
 
         act(() => layout.last().end());
-        expect(shown()).toBe(largeGraph.workerNodes);
+        expect(shown()).toBe(workerNodes);
         expect(lines().split('M').length).toBe(allLines);
     });
 });

@@ -1,10 +1,10 @@
 // Zoom and pan as in d3-zoom 1.x, which the legacy app used (d3 5): graph point · k + (x, y) =
 // screen point.
 import { graphSettings } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
 
 export type ZoomTransform = { k: number; x: number; y: number };
 export type Point = { x: number; y: number };
-export type Bounds = { x: number; y: number; width: number; height: number };
 export type Viewport = { width: number; height: number };
 
 export const identityTransform: ZoomTransform = { k: 1, x: 0, y: 0 };
@@ -12,16 +12,18 @@ export const identityTransform: ZoomTransform = { k: 1, x: 0, y: 0 };
 /** Largest scale of zoom to fit ("max auto zoom" in the legacy zoomToFit). */
 const maxFitScale = 3;
 
+/** Share of the viewport that zoom to fit fills. */
+const fitShare = 0.95;
+
 /**
  * Transform that centres the bounds in the viewport (legacy zoomToFit, graph.component.ts:1058-1089):
- * the graph fills `padding` of the viewport, scaled at most 3 times, or exactly `forceScale`.
+ * the graph fills `fitShare` of the viewport, scaled at most 3 times, or exactly `forceScale`.
  * Nothing to fit without width or height of the bounds or the viewport (a viewport without width
  * would give scale 0, from which the wheel cannot zoom back).
  */
 export const fitTransform = (
-    bounds: Bounds,
+    bounds: Rect,
     viewport: Viewport,
-    padding = 0.95,
     forceScale?: number
 ): ZoomTransform | undefined => {
     const { width, height } = bounds;
@@ -33,7 +35,10 @@ export const fitTransform = (
     const midY = bounds.y + height / 2;
     const k =
         forceScale ||
-        Math.min(padding / Math.max(width / viewport.width, height / viewport.height), maxFitScale);
+        Math.min(
+            fitShare / Math.max(width / viewport.width, height / viewport.height),
+            maxFitScale
+        );
     return { k, x: viewport.width / 2 - k * midX, y: viewport.height / 2 - k * midY };
 };
 
@@ -50,7 +55,7 @@ const drawnMargin = 300;
  * The part of the graph to draw while a large graph is laid out (GraphScene): what the viewport
  * shows, with a margin for nodes whose centre is outside but whose circle or label reaches in.
  */
-export const drawnArea = (transform: ZoomTransform, viewport: Viewport): Bounds => {
+export const drawnArea = (transform: ZoomTransform, viewport: Viewport): Rect => {
     const topLeft = invert(transform, { x: 0, y: 0 });
     const bottomRight = invert(transform, { x: viewport.width, y: viewport.height });
     return {

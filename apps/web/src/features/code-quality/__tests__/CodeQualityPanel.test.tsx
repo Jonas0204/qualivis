@@ -1,9 +1,10 @@
 import { analyzeProject, qualityMetrics } from '@qualivis/core';
 import { act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { analysisAtom, initialAnalysisState } from '../../../state/analysisAtoms';
+import { analysisAtom } from '../../../state/analysisAtoms';
 import type { NodeSelection } from '../../../state/selection';
 import { selectFileAtom, selectionAtom } from '../../../state/selectionAtoms';
+import { doneAnalysis } from '../../../test/doneAnalysis';
 import { loadFixture } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
 import { initial } from '../../../test/TestProvider';
@@ -11,7 +12,7 @@ import { CodeQualityPanel } from '../CodeQualityPanel';
 import { metricExplanations } from '../metricExplanations';
 
 const mini = analyzeProject(loadFixture('mini'));
-const done = initial(analysisAtom, { ...initialAnalysisState, status: 'done', result: mini });
+const done = initial(analysisAtom, doneAnalysis(mini));
 
 const report = {
     cyclomatic: 3,

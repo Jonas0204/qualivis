@@ -85,9 +85,9 @@ CSS-Transitions.
 | Kollision mit Gitter statt Quadtree (nur im Worker) | `layout/gridCollide.ts` | Schritt bei 1.500 Knoten 15,2 → 10,9 ms |
 | Kanten als wenige SVG-Pfade (bis 22.11.2026 erst ab 500 Kanten, seitdem immer) | `GraphLinks.tsx`, `scene/linkWriter.ts`, `scene/linkPaths.ts` | 6 Elemente statt tausender Linien mit Markern |
 | Unsichtbares beim Aufbau auslassen | `scene/nodeWriters.ts`, `scene/linkPaths.ts`, `scene/zoomMath.ts` (`drawnArea`) | weniger Schreiben, Layout und Paint pro Bild |
-| Endpositionen sofort zeichnen | `scene/layoutSession.ts` | „Zoom to fit“ und Label-Messung sehen den fertigen Graph |
+| Endpositionen sofort zeichnen | `scene/layoutRun.ts` | „Zoom to fit“ und Label-Messung sehen den fertigen Graph |
 
-Die Grenze steht in `layout/largeGraph.ts` (`workerNodes: 300`). Kleinere Graphen laufen wie
+Die Grenze steht in `layout/largeGraph.ts` (`workerNodes = 300`). Kleinere Graphen laufen wie
 bisher (eine Schleife im Haupt-Thread, d3-Kollision). Die Grenze `bundledLinks: 500` für die
 Kanten ist seit 22.11.2026 weg: Alle Graphen zeichnen ihre Kanten als Pfade.
 
@@ -588,7 +588,7 @@ M8 ist die „richtige“ Lösung im Sinne der Literatur für das Fluss-Layout, 
 erst sinnvoll, wenn 1 bis 3 nicht reichen.
 
 Für alle gilt: Wie bei den Maßnahmen aus Teil A können die Änderungen auf große Graphen
-(`largeGraph`) beschränkt werden, damit kleine Graphen wie im Altsystem aussehen. Ob auch kleine
+(`workerNodes`) beschränkt werden, damit kleine Graphen wie im Altsystem aussehen. Ob auch kleine
 Graphen profitieren sollen, ist eine Entscheidung zur Parität (ADR).
 
 ### C6. Wie man die Güte misst

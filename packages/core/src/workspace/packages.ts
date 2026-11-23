@@ -1,5 +1,6 @@
 import posix from 'path-browserify';
 import type { SourceFile } from '../analysis/analyzeProject';
+import { compareCodeUnits } from '../analysis/sortFiles';
 import { readConfigFile } from './jsonc';
 
 export type WorkspacePackage = {
@@ -36,5 +37,4 @@ export const findPackages = (configs: readonly SourceFile[]): WorkspacePackage[]
             const json = readConfigFile(file);
             return json ? [toPackage(file.path, json)] : [];
         })
-        // Plain code-unit comparison, like sortFiles (ADR-006).
-        .sort((a, b) => (a.dir < b.dir ? -1 : a.dir > b.dir ? 1 : 0));
+        .sort((a, b) => compareCodeUnits(a.dir, b.dir));

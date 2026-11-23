@@ -1,11 +1,8 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
 import { selectFileAtom } from '../../state/selectionAtoms';
-import type { ViewGraph } from '../../state/selectViewGraph';
+import { splitComponentId, type ViewGraph } from '../../state/selectViewGraph';
 import { componentIdAtom } from '../../state/viewAtoms';
-
-/** The file of a component id `<file>#<component>`. */
-const fileOf = (componentId: string) => componentId.split('#')[0] ?? '';
 
 /**
  * N10 (legacy graph.component.ts:123-130): opening a component view selects its file, also when
@@ -18,7 +15,7 @@ export const useSelectComponentFile = (viewGraph: ViewGraph | undefined): void =
     const viewComponentId = viewGraph?.view === 'component' ? componentId : undefined;
     useEffect(() => {
         if (viewComponentId !== undefined) {
-            selectFile(fileOf(viewComponentId));
+            selectFile(splitComponentId(viewComponentId).fileName);
         }
     }, [viewComponentId, selectFile]);
 };

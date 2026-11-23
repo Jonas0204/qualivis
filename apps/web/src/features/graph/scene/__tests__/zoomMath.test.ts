@@ -59,7 +59,6 @@ describe('fitTransform', () => {
         const fit = fitTransform(
             { x: -50, y: 20, width: 200, height: 100 },
             { width: 400, height: 300 },
-            0.95,
             1
         );
 
@@ -70,9 +69,7 @@ describe('fitTransform', () => {
         const viewport = { width: 400, height: 400 };
 
         expect(fitTransform({ x: 5, y: 5, width: 0, height: 100 }, viewport)).toBeUndefined();
-        expect(
-            fitTransform({ x: 5, y: 5, width: 100, height: 0 }, viewport, 0.95, 1)
-        ).toBeUndefined();
+        expect(fitTransform({ x: 5, y: 5, width: 100, height: 0 }, viewport, 1)).toBeUndefined();
     });
 
     it('has nothing to fit into a viewport without width or height', () => {

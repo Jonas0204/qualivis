@@ -1,4 +1,5 @@
 import type { VisualLink } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
 import { recordDuration, timed } from '../../../lib/perfStats';
 import { runsInWorker } from '../layout/largeGraph';
 import type { LayoutEngine } from '../layout/types';
@@ -8,7 +9,6 @@ import type { LinkWriter } from './linkWriter';
 import { writeNodeFade, writeNodePositions } from './nodeWriters';
 import { checkNodeGroups } from './sceneIndex';
 import type { WritableStore } from './store';
-import type { Bounds } from './zoomMath';
 
 /** What a run uses of its scene. */
 export type RunContext = {
@@ -16,7 +16,7 @@ export type RunContext = {
     layer: () => SVGGElement | null;
     links: LinkWriter;
     /** What is in sight, in graph coordinates. */
-    sight: () => Bounds;
+    sight: () => Rect;
     /** True from the first tick (also after dragging) to the end. */
     running: WritableStore<boolean>;
     /** After every end, also after dragging, when the final positions are drawn. */
@@ -126,7 +126,7 @@ export class LayoutRun {
         this.context.running.set(false);
     }
 
-    private write(area?: Bounds): void {
+    private write(area?: Rect): void {
         const layer = this.context.layer();
         const { nodes } = this.shown.model;
         if (layer) {
@@ -137,7 +137,7 @@ export class LayoutRun {
     }
 
     /** While a large graph is laid out, only what is in sight is drawn (P08-S09). */
-    private area(): Bounds | undefined {
+    private area(): Rect | undefined {
         const { running, sight } = this.context;
         return running.get() && runsInWorker(this.shown.model.nodes) ? sight() : undefined;
     }

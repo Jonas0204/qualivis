@@ -1,14 +1,15 @@
 import { analyzeProject } from '@qualivis/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { countEvent, resetPerfStats } from '../../lib/perfStats';
-import { analysisAtom, initialAnalysisState } from '../../state/analysisAtoms';
+import { analysisAtom } from '../../state/analysisAtoms';
+import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
 import { renderHookWithState } from '../../test/renderWithState';
 import { initial } from '../../test/TestProvider';
 import { type DebugConsole, useDebugConsole } from '../useDebugConsole';
 
 const mini = analyzeProject(loadFixture('mini'));
-const done = initial(analysisAtom, { ...initialAnalysisState, status: 'done', result: mini });
+const done = initial(analysisAtom, doneAnalysis(mini));
 const consoleOf = () => (window as Window & { qualivis?: DebugConsole }).qualivis;
 
 describe('useDebugConsole', () => {

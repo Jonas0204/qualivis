@@ -1,5 +1,8 @@
 import type { SourceFile } from './analyzeProject';
 
-/** Canonical input order (ADR-006): plain code-unit comparison, like Array.prototype.sort(). */
+/** Plain code-unit comparison, like Array.prototype.sort() (ADR-006). */
+export const compareCodeUnits = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Canonical input order (ADR-006). */
 export const sortFiles = (files: readonly SourceFile[]): SourceFile[] =>
-    [...files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+    [...files].sort((a, b) => compareCodeUnits(a.path, b.path));

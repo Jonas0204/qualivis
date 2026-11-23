@@ -73,7 +73,7 @@ export const createForceLayout = (options: ForceLayoutOptions): LayoutEngine => 
         start: () => {
             // A layout restored at rest ends at once, as after a normal end, so that dragging
             // wakes it up the same way (ADR-011 A22).
-            if (options.restore && !options.restore.running) {
+            if (options.restore?.running === false) {
                 solver.freeze();
                 notify('end');
                 return;

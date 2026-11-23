@@ -3,6 +3,7 @@ import type {
     LayoutKey,
     LayoutOptions,
 } from '../features/graph/layout/createLayout';
+import { createLayoutListeners } from '../features/graph/layout/layoutListeners';
 import type { LayoutEngine, LayoutNode } from '../features/graph/layout/types';
 
 /** A layout engine that ticks and ends when the test says so. */
@@ -32,8 +33,7 @@ type FakeLayoutOptions = {
 export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
     const engines: FakeEngine[] = [];
     const createLayout: LayoutFactory = (method, options) => {
-        const ticks = new Set<() => void>();
-        const ends = new Set<() => void>();
+        const { notify, onTick, onEnd } = createLayoutListeners();
         options.nodes.forEach((node, index) => {
             node.x ??= index * 100;
             node.y ??= 0;
@@ -42,11 +42,7 @@ export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
         let stopped = false;
         let halts = 0;
         const drags: string[] = [];
-        const end = () => {
-            for (const listener of ends) {
-                listener();
-            }
-        };
+        const end = () => notify('end');
         const engine: FakeEngine = {
             method,
             options,
@@ -72,14 +68,8 @@ export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
                 halts++;
                 end();
             },
-            onTick: listener => {
-                ticks.add(listener);
-                return () => ticks.delete(listener);
-            },
-            onEnd: listener => {
-                ends.add(listener);
-                return () => ends.delete(listener);
-            },
+            onTick,
+            onEnd,
             drags,
             drag: (node, { x, y }) => {
                 drags.push(`drag ${node.id} ${x} ${y}`);
@@ -91,9 +81,7 @@ export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
                 if (move) {
                     options.nodes.forEach(move);
                 }
-                for (const listener of ticks) {
-                    listener();
-                }
+                notify('tick');
             },
             end,
         };

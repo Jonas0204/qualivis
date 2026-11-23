@@ -5,15 +5,15 @@ import { brightenColor, clusterColor, clusterPaint } from '../color';
 type ClusterColors = { colors: { id: string; cluster: number; fill: string; stroke: string }[] };
 
 describe('clusterColor', () => {
-    it('uses the legacy palette, also for string indexes', () => {
+    it('uses the legacy palette', () => {
         expect(clusterColor(0)).toBe('#8321d9');
-        expect(clusterColor('3')).toBe('#1d5ebf');
+        expect(clusterColor(3)).toBe('#1d5ebf');
         expect(clusterColor(19)).toBe('#4b5573');
     });
 
     it('is white from index 20 on', () => {
         expect(clusterColor(20)).toBe('white');
-        expect(clusterColor('25')).toBe('white');
+        expect(clusterColor(25)).toBe('white');
     });
 });
 
@@ -22,8 +22,7 @@ describe('brightenColor', () => {
         const { colors } = readGolden('mini', 'legacy-cluster-colors.json') as ClusterColors;
         expect(colors.length).toBeGreaterThan(0);
         for (const { cluster, fill, stroke } of colors) {
-            // The legacy app passes `cluster.toString()` to the colour scale.
-            const color = clusterColor(cluster.toString());
+            const color = clusterColor(cluster);
             expect(brightenColor(color, 0.75)).toBe(fill);
             expect(brightenColor(color, 0.15)).toBe(stroke);
         }

@@ -2,13 +2,7 @@ import { defaultSettings, type Settings } from '@qualivis/core';
 import type { SelectableNode } from '../../../state/selection';
 import type { LayoutFactory, LayoutKey } from '../layout/createLayout';
 import type { Shown } from '../model/graphModel';
-import {
-    isRestoredAtRest,
-    layoutRestore,
-    restoredZoomStyle,
-    type SavedViews,
-    saveView,
-} from '../savedViews';
+import { type SavedViews, saveView } from '../savedViews';
 import { browserMeasure, Camera, type CameraMeasure } from './camera';
 import { bindBackgroundEvents, bindNodeEvents, type InteractionHandlers } from './interaction';
 import { type DrawnNodes, type LabelMeasure, LabelScheduler } from './labels';
@@ -183,10 +177,10 @@ export class GraphScene {
         }
         this.running.set(false);
         this.labels.reset();
-        camera.resetStyle(restoredZoomStyle(restored));
+        camera.resetStyle(restored?.zoomStyle ?? {});
         // A restored view shows its zoom again; a new engine for the same graph keeps the zoom.
         if (restored && shown !== this.previousShown) {
-            camera.restore(restored.transform);
+            camera.moveTo(restored.transform);
         }
         this.previousShown = shown;
         if (this.svg) {
@@ -199,7 +193,7 @@ export class GraphScene {
             links: model.links,
             constraints: model.constraints,
             ...this.viewport,
-            restore: layoutRestore(restored),
+            restore: restored && { running: restored.running },
         });
         this.links.setLinks(model.links, viewGraph.view);
         const run = new LayoutRun(shown, engine, this.runContext);
@@ -219,7 +213,7 @@ export class GraphScene {
     }
 
     zoomTo100(): void {
-        this.camera.zoomTo100();
+        this.camera.zoomToFit(1);
     }
 
     /** Ends the running layout where the nodes are. */
@@ -249,7 +243,8 @@ export class GraphScene {
 
     /** G17, G18: fit once per run, unless a view restored at rest keeps its zoom. */
     private runEnded(run: LayoutRun, first: boolean): void {
-        if (first && this.options.autoZoom && !isRestoredAtRest(run.shown.restored)) {
+        const restoredAtRest = run.shown.restored?.running === false;
+        if (first && this.options.autoZoom && !restoredAtRest) {
             this.camera.zoomToFit();
         }
         this.labels.schedule();

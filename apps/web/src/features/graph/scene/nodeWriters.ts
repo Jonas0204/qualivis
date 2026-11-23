@@ -1,6 +1,7 @@
-import { graphSettings, type VisualNode } from '@qualivis/core';
+import type { VisualNode } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
+import { fadedOpacity } from './fade';
 import { forEachNodeGroup } from './sceneIndex';
-import type { Bounds } from './zoomMath';
 
 // The node groups get position and fading from here, not from React (P08-S09; the legacy app also
 // set them in its tick and fade handlers, graph.component.ts:657-671, 711-809). Each writer keeps
@@ -20,7 +21,7 @@ const writtenOf = (group: SVGElement): Written => {
     return state;
 };
 
-const inside = (x: number, y: number, area: Bounds) =>
+const inside = (x: number, y: number, area: Rect) =>
     x >= area.x && x <= area.x + area.width && y >= area.y && y <= area.y + area.height;
 
 /**
@@ -31,7 +32,7 @@ const inside = (x: number, y: number, area: Bounds) =>
 export const writeNodePositions = (
     layer: SVGGElement,
     nodes: readonly VisualNode[],
-    area?: Bounds
+    area?: Rect
 ): void => {
     forEachNodeGroup(layer, nodes, (group, { x, y }) => {
         const state = writtenOf(group);
@@ -57,8 +58,6 @@ export type NodeFade = {
     /** Nodes reached only indirectly; they get a light fill. */
     indirectNodes: ReadonlySet<string>;
 };
-
-const fadedOpacity = String(graphSettings.fadeOpacity);
 
 /**
  * Fades the nodes that do not stay visible and gives the indirect ones a light fill (CSS variable

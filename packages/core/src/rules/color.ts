@@ -6,8 +6,7 @@ import { clusterColors } from '../model/clusterColors';
 import type { View } from './nodeVisuals';
 
 /** Colour of a cluster; from index 20 on every cluster is white (legacy clusterColorScale). */
-export const clusterColor = (index: number | string): string =>
-    clusterColors[Number(index)] ?? 'white';
+export const clusterColor = (index: number): string => clusterColors[index] ?? 'white';
 
 type Rgb = [r: number, g: number, b: number];
 type Hsl = { h: number; s: number; l: number };
@@ -106,7 +105,6 @@ export const clusterPaint = (
     if (cluster === undefined || !showCluster || view !== 'component') {
         return undefined;
     }
-    // The legacy app passes `cluster.toString()` to the colour scale.
-    const color = clusterColor(cluster.toString());
+    const color = clusterColor(cluster);
     return { fill: brightenColor(color, 0.75), stroke: brightenColor(color, 0.15) };
 };

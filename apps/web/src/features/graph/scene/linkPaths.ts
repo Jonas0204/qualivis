@@ -1,6 +1,6 @@
 import { linkEnd, mainRadius, type View, type VisualLink } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
 import { round } from '../../../lib/round';
-import type { Bounds } from './zoomMath';
 
 /**
  * The arrow head of a link: a triangle from (0, -5) and (0, 5) to (10, 0) in a 10 × 10 view box,
@@ -62,7 +62,7 @@ const linkCoordinates = (
 };
 
 // Plain numbers: it runs for every link in every frame of a large layout.
-const outside = ({ source, target }: VisualLink, area: Bounds) => {
+const outside = ({ source, target }: VisualLink, area: Rect) => {
     const x1 = source.x ?? 0;
     const y1 = source.y ?? 0;
     const x2 = target.x ?? 0;
@@ -88,7 +88,7 @@ export const linkSegments = (
     links: readonly VisualLink[],
     view: View,
     strokeWidth: number,
-    area?: Bounds,
+    area?: Rect,
     into: LinkSegments = { lines: [], heads: [] }
 ): LinkSegments => {
     const unit = (arrowMarker.size * strokeWidth) / arrowMarker.viewBoxSize;

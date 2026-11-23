@@ -1,7 +1,7 @@
 import type { View, VisualLink, VisualNode } from '@qualivis/core';
 import { describe, expect, it } from 'vitest';
+import type { Rect } from '../../../../lib/isColliding';
 import { bundleLinks, bundlePaths, linkSegments } from '../linkPaths';
-import type { Bounds } from '../zoomMath';
 
 const node = (id: string, x: number, y: number): VisualNode => ({
     id,
@@ -38,7 +38,7 @@ describe('bundleLinks', () => {
 });
 
 /** The lines and heads of all links, joined as the paths of one bundle. */
-const linkPathData = (links: VisualLink[], view: View, strokeWidth: number, area?: Bounds) => {
+const linkPathData = (links: VisualLink[], view: View, strokeWidth: number, area?: Rect) => {
     const [solid, dashed, heads] = bundlePaths(
         bundleLinks(links).kept,
         linkSegments(links, view, strokeWidth, area)

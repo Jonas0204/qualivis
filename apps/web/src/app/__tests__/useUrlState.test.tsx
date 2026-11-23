@@ -2,8 +2,9 @@ import { analyzeProject } from '@qualivis/core';
 import { act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GraphView } from '../../features/graph/GraphView';
-import { analysisAtom, initialAnalysisState } from '../../state/analysisAtoms';
+import { analysisAtom } from '../../state/analysisAtoms';
 import { componentIdAtom } from '../../state/viewAtoms';
+import { doneAnalysis } from '../../test/doneAnalysis';
 import { fakeLayout } from '../../test/fakeLayout';
 import { loadFixture } from '../../test/fixtures';
 import { chooseOption, chosenLabel } from '../../test/nativeSelect';
@@ -12,7 +13,7 @@ import { initial } from '../../test/TestProvider';
 import { useUrlState } from '../useUrlState';
 
 const mini = analyzeProject(loadFixture('mini'));
-const done = initial(analysisAtom, { ...initialAnalysisState, status: 'done', result: mini });
+const done = initial(analysisAtom, doneAnalysis(mini));
 const app = '/mini/src/App.js#App';
 const encodedApp = '%2Fmini%2Fsrc%2FApp.js%23App';
 

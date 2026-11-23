@@ -3,9 +3,10 @@ import { act, fireEvent } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../lib/perfStats';
-import { analysisAtom, initialAnalysisState } from '../../../state/analysisAtoms';
+import { analysisAtom } from '../../../state/analysisAtoms';
 import { selectionAtom } from '../../../state/selectionAtoms';
 import { componentIdAtom, fullScreenAtom } from '../../../state/viewAtoms';
+import { doneAnalysis } from '../../../test/doneAnalysis';
 import { fakeLayout } from '../../../test/fakeLayout';
 import { loadFixture } from '../../../test/fixtures';
 import { chooseOption } from '../../../test/nativeSelect';
@@ -15,7 +16,7 @@ import { type InitialAtomValue, initial } from '../../../test/TestProvider';
 import { type GraphOptions, GraphView } from '../GraphView';
 
 const result = analyzeProject(loadFixture('mini'));
-const done = initial(analysisAtom, { ...initialAnalysisState, status: 'done', result });
+const done = initial(analysisAtom, doneAnalysis(result));
 const appId = '/mini/src/App.js#App';
 
 // jsdom has no layout: fixed sizes for zoom to fit (k = 0.95 · 300 / 100) and for the labels.
@@ -206,7 +207,7 @@ describe('GraphView', () => {
     // links must survive the detach in between (seen only with the dev server).
     it('draws the links of a graph that comes after the view in StrictMode', () => {
         const { layout, store, container } = draw({ strict: true, initialValues: [] });
-        act(() => store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result }));
+        act(() => store.set(analysisAtom, doneAnalysis(result)));
         end(layout.last());
 
         const paths = Array.from(container.querySelectorAll('g.links path'), path =>
@@ -413,7 +414,7 @@ describe('GraphView', () => {
         });
         expect(store.get(selectionAtom)).toBeNull();
 
-        act(() => store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result }));
+        act(() => store.set(analysisAtom, doneAnalysis(result)));
 
         expect(store.get(selectionAtom)?.map(node => node.id)).toContain(appId);
     });

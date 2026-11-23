@@ -1,4 +1,4 @@
-/** A rectangle as getBoundingClientRect() returns it. */
+/** A rectangle, as getBoundingClientRect() and getBBox() return it. */
 export type Rect = { x: number; y: number; width: number; height: number };
 
 /**

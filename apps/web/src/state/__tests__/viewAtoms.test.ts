@@ -1,8 +1,9 @@
 import { analyzeProject } from '@qualivis/core';
 import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
+import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
-import { analysisAtom, initialAnalysisState } from '../analysisAtoms';
+import { analysisAtom } from '../analysisAtoms';
 import { componentIdAtom, fullScreenAtom, viewGraphAtom, viewModeAtom } from '../viewAtoms';
 
 describe('viewAtoms', () => {
@@ -30,7 +31,7 @@ describe('viewGraphAtom', () => {
     it('follows the analysis result and the component id', () => {
         const store = createStore();
         const result = analyzeProject(loadFixture('mini'));
-        store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result });
+        store.set(analysisAtom, doneAnalysis(result));
 
         const appGraph = store.get(viewGraphAtom);
         expect(appGraph?.view).toBe('app');
@@ -47,7 +48,7 @@ describe('viewGraphAtom', () => {
     it('stays the same object when the analysis state changes but not its result', () => {
         const store = createStore();
         const result = analyzeProject(loadFixture('mini'));
-        store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result });
+        store.set(analysisAtom, doneAnalysis(result));
         const before = store.get(viewGraphAtom);
 
         store.set(analysisAtom, state => ({ ...state, progress: 100 }));

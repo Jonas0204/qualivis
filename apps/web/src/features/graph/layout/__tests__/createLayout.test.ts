@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createLayout, type LayoutOptions } from '../createLayout';
 import { createForceLayout } from '../forceLayout';
-import { largeGraph } from '../largeGraph';
+import { workerNodes } from '../largeGraph';
 import type { LayoutNode } from '../types';
 import { createWorkerLayout } from '../workerLayout';
 
@@ -43,7 +43,7 @@ describe('createLayout', () => {
 
     it('lays out a large graph in a web worker, with the same options', () => {
         vi.stubGlobal('Worker', class {});
-        const large = { ...options, nodes: manyNodes(largeGraph.workerNodes) };
+        const large = { ...options, nodes: manyNodes(workerNodes) };
         const { constraints: _, ...largeOptions } = large;
 
         expect(createLayout('flow', large)).toEqual({ name: 'worker' });
@@ -52,7 +52,7 @@ describe('createLayout', () => {
             flow: { constraints },
         });
 
-        createLayout('flow', { ...options, nodes: manyNodes(largeGraph.workerNodes - 1) });
+        createLayout('flow', { ...options, nodes: manyNodes(workerNodes - 1) });
         expect(createWorkerLayout).toHaveBeenCalledTimes(1);
         expect(createForceLayout).toHaveBeenCalledTimes(1);
     });
@@ -60,7 +60,7 @@ describe('createLayout', () => {
     it('lays out a large graph on the main thread where there are no web workers', () => {
         vi.stubGlobal('Worker', undefined);
 
-        createLayout('force', { ...options, nodes: manyNodes(largeGraph.workerNodes) });
+        createLayout('force', { ...options, nodes: manyNodes(workerNodes) });
 
         expect(createWorkerLayout).not.toHaveBeenCalled();
         expect(createForceLayout).toHaveBeenCalledTimes(1);

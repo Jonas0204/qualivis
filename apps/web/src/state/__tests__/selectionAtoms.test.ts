@@ -1,8 +1,9 @@
 import { type AnalysisResult, analyzeProject, type VisualNode } from '@qualivis/core';
 import { createStore } from 'jotai';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
-import { analysisAtom, initialAnalysisState } from '../analysisAtoms';
+import { analysisAtom } from '../analysisAtoms';
 import { deselectAtom, selectFileAtom, selectionAtom, selectNodeAtom } from '../selectionAtoms';
 
 let mini: AnalysisResult;
@@ -13,7 +14,7 @@ beforeAll(() => {
 
 const storeWithMini = () => {
     const store = createStore();
-    store.set(analysisAtom, { ...initialAnalysisState, status: 'done', result: mini });
+    store.set(analysisAtom, doneAnalysis(mini));
     return store;
 };
 

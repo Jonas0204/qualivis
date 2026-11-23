@@ -1,5 +1,5 @@
 import type { Graph } from '@qualivis/core';
-import type { LayoutNode, LayoutRestore } from './layout/types';
+import type { LayoutNode } from './layout/types';
 import type { ZoomStyle, ZoomTransform } from './scene/zoomMath';
 
 /**
@@ -62,18 +62,6 @@ export const restoreView = (
     placeLike(nodes, saved.positions);
     return saved;
 };
-
-/** How the engine starts for a restored view; undefined lays it out from scratch. */
-export const layoutRestore = (restored: SavedView | undefined): LayoutRestore | undefined =>
-    restored && { running: restored.running };
-
-/** A view restored at rest keeps its zoom; the others fit in after their first layout end. */
-export const isRestoredAtRest = (restored: SavedView | undefined): boolean =>
-    restored !== undefined && !restored.running;
-
-/** Label size and link width of a restored view; the defaults for a new layout. */
-export const restoredZoomStyle = (restored: SavedView | undefined): ZoomStyle =>
-    restored?.zoomStyle ?? {};
 
 /** The view as it is left: positions, whether the layout still ran, zoom and node sizing. */
 export const saveView = (

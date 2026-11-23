@@ -1,4 +1,6 @@
 import { graphSettings, type View, type VisualLink } from '@qualivis/core';
+import type { Rect } from '../../../lib/isColliding';
+import { fadedOpacity } from './fade';
 import {
     bundleLinks,
     bundlePaths,
@@ -6,12 +8,9 @@ import {
     type LinkSegments,
     linkSegments,
 } from './linkPaths';
-import type { Bounds } from './zoomMath';
 
 /** The groups of GraphLinks: the kept links and the ones that fade, in this order. */
 const groups = ['kept', 'rest'] as const;
-
-const fadedOpacity = String(graphSettings.fadeOpacity);
 
 /**
  * Writes the links into the six paths that GraphLinks draws empty (two groups of solid lines,
@@ -75,7 +74,7 @@ export class LinkWriter {
     }
 
     /** The paths at the current node positions; with `area`, only the links inside it. */
-    write(area?: Bounds): void {
+    write(area?: Rect): void {
         linkSegments(this.links, this.view, this.strokeWidth, area, this.segments);
         this.join();
     }

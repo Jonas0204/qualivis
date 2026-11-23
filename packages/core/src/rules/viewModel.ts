@@ -1,7 +1,6 @@
 // Prepares a graph for drawing the way GraphComponent does (legacy graph.component.ts:166-171 and
 // createSimulation, 563-569).
 import type { Graph, Link, Node } from '../model/graph';
-import { graphSettings } from '../model/graphSettings';
 import { computeClusters } from './cluster';
 import type { VisualIcon } from './icons';
 import { computeNodeVisual, type VisualOptions } from './nodeVisuals';
@@ -87,6 +86,6 @@ export const buildViewModel = (graph: Graph, options: VisualOptions): ViewModel 
         nodes,
         links,
         hasCluster,
-        constraints: reactConstraints(nodes, graphSettings.nodeGap),
+        constraints: reactConstraints(nodes),
     };
 };

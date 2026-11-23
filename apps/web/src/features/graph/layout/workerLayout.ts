@@ -93,7 +93,7 @@ export const createWorkerLayout = (
 
     return {
         start: () => {
-            atRest = restore !== undefined && !restore.running;
+            atRest = restore?.running === false;
             worker?.postMessage({
                 type: 'start',
                 nodes: nodes.map(({ width, x, y, fx, fy }) => ({
