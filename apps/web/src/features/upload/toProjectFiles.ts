@@ -10,7 +10,7 @@ import {
 
 // Like the legacy app (data.service.ts:31), sources are the files `isComponentFile` accepts; the core
 // filters with the same function. Files in a `.venv` folder (ADR-011 A18), tests, mocks and stories
-// (A19) are left out as well.
+// (A19) and git data (A29) are left out as well.
 const isSource = (path: string) =>
     !isExcludedFolder(path) && !isTestFile(path) && isComponentFile({ path }) === true;
 

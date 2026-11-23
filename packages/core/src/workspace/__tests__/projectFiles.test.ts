@@ -35,8 +35,11 @@ describe('isExcludedFolder', () => {
         '/a/src/__tests__',
         '/a/src/__mocks__',
         '/a/src/components/__tests__/SliderTest.tsx',
+        '/a/.git',
+        '/a/.git/refs/heads/fix.ts',
         'a/node_modules',
         'a/__tests__/x.js',
+        'a/.git/refs/heads/fix.ts',
     ])('skips %s', path => {
         expect(isExcludedFolder(path)).toBe(true);
     });
@@ -45,6 +48,7 @@ describe('isExcludedFolder', () => {
         '/a',
         '/a/src',
         '/a/distribution',
+        '/a/.github',
         '/a/venv',
         '/a/src/build.js',
         '/a/src/tests',

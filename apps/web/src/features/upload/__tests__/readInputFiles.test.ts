@@ -70,6 +70,19 @@ describe('readInputFiles', () => {
         });
     });
 
+    it('skips files in .git folders (ADR-011 A29)', async () => {
+        const files = [
+            fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),
+            unreadableFile('my-app/.git/refs/heads/fix.ts'),
+        ];
+
+        // Reading the unreadable file would reject the whole result.
+        expect(await readInputFiles(files)).toEqual({
+            sources: [{ path: '/my-app/src/App.js', code: 'const App = 1;' }],
+            configs: [],
+        });
+    });
+
     it('skips files in __tests__ folders (ADR-011 A19)', async () => {
         const files = [
             fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),

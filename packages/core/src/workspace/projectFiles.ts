@@ -5,10 +5,10 @@ import { excludedFolders } from '../model/files';
 export type ProjectFiles = { sources: SourceFile[]; configs: SourceFile[] };
 
 /**
- * The legacy exclusions, Python environments, whose packages break the parser (ADR-011 A18), and
- * test folders (A19).
+ * The legacy exclusions, Python environments, whose packages break the parser (ADR-011 A18), test
+ * folders (A19), and git data, where a branch named 'fix.ts' is a file of that name (A29).
  */
-const skippedFolders = [...excludedFolders, '/.venv/', '/__tests__/', '/__mocks__/'];
+const skippedFolders = [...excludedFolders, '/.venv/', '/__tests__/', '/__mocks__/', '/.git/'];
 
 const configFileName = /^(package\.json|[jt]sconfig.*\.json)$/;
 
@@ -17,7 +17,7 @@ const isPythonProjectFile = (name: string) =>
 
 /**
  * True for a folder path the upload does not descend into (node_modules, build, dist, .venv,
- * __tests__, __mocks__), and for every path inside one.
+ * __tests__, __mocks__, .git), and for every path inside one.
  */
 export const isExcludedFolder = (folderPath: string): boolean => {
     // A slash on both ends lets '/dist/' match the folder '…/dist' and a path without a leading slash.

@@ -130,6 +130,24 @@ describe('readDroppedFiles', () => {
         });
     });
 
+    it('does not enter .git folders and skips files in them (ADR-011 A29)', async () => {
+        const folder = fakeDirectoryEntry('/my-app', [
+            unreadableDirectoryEntry('/my-app/.git'),
+            fakeFileEntry('/my-app/App.js', 'const App = 1;'),
+        ]);
+        const fallbackFile = unreadableFile('my-app/.git/refs/heads/fix.ts');
+
+        // Reading the folder or the file would reject the whole result.
+        const files = await readDroppedFiles(
+            fakeDataTransfer([fileItem(fallbackFile), entryItem(folder)])
+        );
+
+        expect(files).toEqual({
+            sources: [{ path: '/my-app/App.js', code: 'const App = 1;' }],
+            configs: [],
+        });
+    });
+
     it('does not enter __tests__ folders and skips files in them (ADR-011 A19)', async () => {
         const folder = fakeDirectoryEntry('/my-app', [
             unreadableDirectoryEntry('/my-app/src/__tests__'),

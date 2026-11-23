@@ -51,8 +51,8 @@ const readEntryFile = async (entry: FileSystemFileEntry): Promise<SourceFile> =>
  * the folder selection (the legacy app left out the slash).
  * Fallback files come first, then the entries in item order; the core sorts them later.
  * Only source and config files are read. Excluded folders (node_modules, build, dist, .venv,
- * __tests__, __mocks__) are not entered; a python folder with a Python project is listed but
- * nothing in it is read (ADR-011 A18, A19).
+ * __tests__, __mocks__, .git) are not entered; a python folder with a Python project is listed but
+ * nothing in it is read (ADR-011 A18, A19, A29).
  */
 export const readDroppedFiles = async (dataTransfer: DataTransfer): Promise<ProjectFiles> => {
     // Items are only readable during the drop event, so collect everything before the first await.
