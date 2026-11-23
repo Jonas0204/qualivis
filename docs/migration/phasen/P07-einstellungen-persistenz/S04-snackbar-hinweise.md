@@ -11,14 +11,14 @@ Browser nur einmal (den Tipp zum Fluss-Layout gibt es nicht mehr, ADR-011 A25); 
 - Altcode: `graph.component.ts:145-164, 1036-1046`, `helper/cookie.ts`
 
 ## Dateien
-`apps/web/src/ui/Snackbar.tsx` (+ CSS, + Test), `apps/web/src/state/snackbarAtoms.ts` (+ Test),
-`apps/web/src/lib/onceFlags.ts` (+ Test), Anbindung in `GraphView`, `runAnalysis` (Fehler).
+`Toast` aus `common-components`, `apps/web/src/state/snackbarAtoms.ts` (+ Test),
+`apps/web/src/lib/onceFlags.ts` (+ Test), Anbindung in `App`, `GraphView`, `runAnalysis` (Fehler).
 
 ## Schritte
 1. `snackbarAtom` + Schreib-Atom `showSnackbarAtom`: Warteschlange; `show({ message, action?: { label, run }, durationMs = 8000 })`;
    eine Meldung gleichzeitig (Material-Verhalten: neue ersetzt alte).
-2. `Snackbar`: unten zentriert, `role="status"` (`aria-live="polite"`), Hintergrund `#323232`, Text
-   `hsla(0,0%,100%,.7)`, Aktion in `--qv-accent` (Gewicht 500); schließt nach Dauer oder Aktion.
+2. Ein `Toast` für die aktuelle Meldung, `duration` aus der Meldung; schließt nach Dauer, Aktion oder
+   Schließen. Aussehen und Platz der Basis-Komponente.
 3. `onceFlags`: `runOnce(key, fn)` → wenn `qualivis.once.<key>` fehlt: setzen und `fn()` ausführen
    (Ersatz für `registerCookie`). Schlüssel: `toastDoubleClickComponent`.
 4. Tipps:

@@ -55,7 +55,7 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
 ## 5. React-Regeln
 
 - Nur Funktionskomponenten und Hooks. Keine Klassen. Ausnahmen: die Error-Boundary, die React nur
-  als Klasse anbietet (eine einzige, in `app/ErrorBoundary.tsx`), und imperativer Code ohne React
+  als Klasse anbietet (eine einzige, `app/ErrorBoundary.tsx`, kommt mit P08), und imperativer Code ohne React
   mit eigenem Lebenszyklus in `features/graph/scene/` (ADR-021).
 - Props typisiert als `type XxxProps = { … }`. Wenige Props bleiben flach. Erst wenn es so viele
   werden, dass die Komponente unübersichtlich wird (Richtwert: um die zehn), oder wenn sie immer
@@ -83,14 +83,14 @@ Ordner der Altcode-Kopie (`packages/core/src/legacy/`) behalten die **alten Date
   Komponenten.
 - Komponenten in `apps/web` bevorzugt mit Inline-Styles: `style={{ … }}` direkt am Element oder
   `CSSProperties`-Konstanten in derselben Datei, ohne Klassennamen und ohne eigene CSS-Datei.
-  Zustände wie Hover oder Bildschirmbreite steuert TypeScript (State, `matchMedia`) statt `:hover`
-  oder `@media`. Bestehende CSS Modules werden beim nächsten Anfassen der Komponente umgestellt.
+- CSS Modules sind erlaubt, wo Inline-Styles nicht reichen (`:hover`, `:focus-visible`, `@media`,
+  Pseudo-Elemente). Bestehende Modules dürfen bleiben.
 - Das gilt auch für den Graph: Knoten, Preview-Kreise und Legende färben sich inline über die
   Tokens (`canvas/NodeShape.tsx`). Die Klassen des Altsystems müssen nicht mehr erhalten bleiben.
   In `graph.css` bleibt nur, was ohne React gezeichnet oder für viele Elemente auf einmal gesetzt
   wird (Graph-Fläche, Links).
-- Erlaubt sind daneben CSS Modules und normales CSS (Vite kann CSS-Nesting nativ verarbeiten). Keine
-  CSS-Bibliotheken: keine CSS-in-JS-Bibliothek, kein Tailwind, kein Präprozessor.
+- Keine CSS-Bibliotheken: keine CSS-in-JS-Bibliothek, kein Tailwind, kein Präprozessor. Normales CSS
+  darf CSS-Nesting nutzen (Vite verarbeitet es nativ).
 - Ausnahme `common-components/`: Jede Komponente liegt in einem eigenen Ordner mit einer normalen CSS-Datei gleichen Namens
   (`Button.tsx` importiert `./Button.css`), mit globalen Klassen `cc-…`. Tokens stehen in
   `common-components/theme.css`, in camelCase und ausgeschrieben, ohne Präfix (`--colorPrimary`,
