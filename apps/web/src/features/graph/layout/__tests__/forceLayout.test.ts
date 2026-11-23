@@ -1,4 +1,4 @@
-import { type ReactConstraint, reactConstraints } from '@qualivis/core';
+import { buildViewModel, graphSettings, type ReactConstraint } from '@qualivis/core';
 import type { ForceCenter, ForceCollide, ForceLink, ForceManyBody } from 'd3-force';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../../lib/perfStats';
@@ -357,7 +357,14 @@ describe('createForceLayout, flow rules', () => {
         const nodes = ['App', 'render', 'componentDidMount', 'constructor'].map(node);
         const [app, ...methods] = nodes as [LayoutNode, ...LayoutNode[]];
         const links = methods.map(method => ({ source: app, target: method }));
-        const constraints = reactConstraints(nodes, 100);
+        const { constraints } = buildViewModel(
+            { nodes, links: [] },
+            {
+                view: 'component',
+                sizeMetric: graphSettings.defaultSizeMetric,
+                nodeSizesBasedOnMetrics: true,
+            }
+        );
         startLayout({ nodes, links, width: 800, height: 600, flow: flow(constraints) });
         vi.runAllTimers();
 

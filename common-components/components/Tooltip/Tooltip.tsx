@@ -33,7 +33,7 @@ type TooltipProps = {
 };
 
 /** Hover or keyboard focus this long shows the tooltip. */
-export const tooltipDelay = 500;
+const tooltipDelay = 500;
 
 const setRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {
     if (typeof ref === 'function') {

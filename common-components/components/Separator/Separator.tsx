@@ -7,7 +7,5 @@ type SeparatorProps = {
 
 /** Thin line between groups of content. */
 export const Separator = ({ orientation = 'horizontal' }: SeparatorProps) => (
-    <>
-        <hr className="cc-separator" aria-orientation={orientation} />
-    </>
+    <hr className="cc-separator" aria-orientation={orientation} />
 );

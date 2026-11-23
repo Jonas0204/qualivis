@@ -25,7 +25,6 @@ export { metricRows } from './rules/metricRows';
 export type { View } from './rules/nodeVisuals';
 export { mainRadius, previewCircles, previewDots } from './rules/previewGeometry';
 export type { ReactConstraint } from './rules/reactConstraints';
-export { reactConstraints } from './rules/reactConstraints';
 export type { ViewModel, VisualLink, VisualNode } from './rules/viewModel';
 export { buildViewModel } from './rules/viewModel';
 export { analyzeWorkspaceAsync } from './workspace/analyzeWorkspace';

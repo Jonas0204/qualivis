@@ -9,11 +9,9 @@ type TextareaProps = ComponentProps<'textarea'> & {
 
 /** Text field for several lines; the user can make it taller. */
 export const Textarea = ({ invalid, className, ...props }: TextareaProps) => (
-    <>
-        <textarea
-            aria-invalid={invalid || undefined}
-            {...props}
-            className={cx('cc-textarea', className)}
-        />
-    </>
+    <textarea
+        aria-invalid={invalid || undefined}
+        {...props}
+        className={cx('cc-textarea', className)}
+    />
 );

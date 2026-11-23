@@ -12,12 +12,10 @@ type TableProps = ComponentProps<'table'> & {
  * `th` and `td` as usual; `data-align="end"` right-aligns a cell (numbers).
  */
 export const Table = ({ caption, className, children, ...props }: TableProps) => (
-    <>
-        <div className="cc-table-frame">
-            <table {...props} className={cx('cc-table', className)}>
-                {caption !== undefined && <caption>{caption}</caption>}
-                {children}
-            </table>
-        </div>
-    </>
+    <div className="cc-table-frame">
+        <table {...props} className={cx('cc-table', className)}>
+            {caption !== undefined && <caption>{caption}</caption>}
+            {children}
+        </table>
+    </div>
 );

@@ -25,22 +25,18 @@ export const Checkbox = ({
     }, [indeterminate]);
 
     const box = <input ref={ref} type="checkbox" {...props} className="cc-checkbox" />;
-    return (
-        <>
-            {label === undefined ? (
-                box
-            ) : (
-                // biome-ignore lint/a11y/noLabelWithoutControl: the input is `box` inside the label
-                <label className="cc-choice">
-                    {box}
-                    <span className="cc-choice__text">
-                        {label}
-                        {description !== undefined && (
-                            <span className="cc-choice__description">{description}</span>
-                        )}
-                    </span>
-                </label>
-            )}
-        </>
+    return label === undefined ? (
+        box
+    ) : (
+        // biome-ignore lint/a11y/noLabelWithoutControl: the input is `box` inside the label
+        <label className="cc-choice">
+            {box}
+            <span className="cc-choice__text">
+                {label}
+                {description !== undefined && (
+                    <span className="cc-choice__description">{description}</span>
+                )}
+            </span>
+        </label>
     );
 };

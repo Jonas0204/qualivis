@@ -1,6 +1,6 @@
 import { NodeShape, PreviewShape } from '../canvas/NodeShape';
 
-export type FunctionIconProps = {
+type FunctionIconProps = {
     special?: boolean;
     returnsJSX?: boolean;
     /** Component view: functions are drawn node-sized; otherwise as small preview circles. */

@@ -30,20 +30,18 @@ const step = (item: BreadcrumbItem) => {
 
 /** Path from the top level to the current place. */
 export const Breadcrumb = ({ items, label = 'Breadcrumb' }: BreadcrumbProps) => (
-    <>
-        <nav className="cc-breadcrumb" aria-label={label}>
-            <ol>
-                {items.map((item, index) => (
-                    // Items have no id; their place in the path is stable.
-                    <li key={index}>
-                        {index === items.length - 1 ? (
-                            <span aria-current="page">{item.label}</span>
-                        ) : (
-                            step(item)
-                        )}
-                    </li>
-                ))}
-            </ol>
-        </nav>
-    </>
+    <nav className="cc-breadcrumb" aria-label={label}>
+        <ol>
+            {items.map((item, index) => (
+                // Items have no id; their place in the path is stable.
+                <li key={index}>
+                    {index === items.length - 1 ? (
+                        <span aria-current="page">{item.label}</span>
+                    ) : (
+                        step(item)
+                    )}
+                </li>
+            ))}
+        </ol>
+    </nav>
 );

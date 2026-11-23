@@ -15,15 +15,13 @@ type SelectProps = Omit<ComponentProps<'select'>, 'children' | 'multiple'> & {
  * Props and `ref` go to the `<select>`; `className` to its frame.
  */
 export const Select = ({ options, invalid, className, ...props }: SelectProps) => (
-    <>
-        <span className={cx('cc-select', className)}>
-            <select aria-invalid={invalid || undefined} {...props} className="cc-select__control">
-                {options.map(option => (
-                    <option key={option.value} value={option.value} disabled={option.disabled}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
-        </span>
-    </>
+    <span className={cx('cc-select', className)}>
+        <select aria-invalid={invalid || undefined} {...props} className="cc-select__control">
+            {options.map(option => (
+                <option key={option.value} value={option.value} disabled={option.disabled}>
+                    {option.label}
+                </option>
+            ))}
+        </select>
+    </span>
 );

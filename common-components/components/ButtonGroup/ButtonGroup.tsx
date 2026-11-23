@@ -10,9 +10,7 @@ type ButtonGroupProps = {
 
 /** Buttons joined into one bar. */
 export const ButtonGroup = ({ label, children }: ButtonGroupProps) => (
-    <>
-        <fieldset aria-label={label} className="cc-button-group">
-            {children}
-        </fieldset>
-    </>
+    <fieldset aria-label={label} className="cc-button-group">
+        {children}
+    </fieldset>
 );

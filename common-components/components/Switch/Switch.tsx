@@ -14,22 +14,18 @@ export const Switch = ({ label, description, ...props }: SwitchProps) => {
         // biome-ignore lint/a11y/useAriaPropsForRole: browsers take the checked state of the native checkbox for the switch role
         <input type="checkbox" role="switch" {...props} className="cc-switch" />
     );
-    return (
-        <>
-            {label === undefined ? (
-                control
-            ) : (
-                // biome-ignore lint/a11y/noLabelWithoutControl: the input is `control` inside the label
-                <label className="cc-choice">
-                    {control}
-                    <span className="cc-choice__text">
-                        {label}
-                        {description !== undefined && (
-                            <span className="cc-choice__description">{description}</span>
-                        )}
-                    </span>
-                </label>
-            )}
-        </>
+    return label === undefined ? (
+        control
+    ) : (
+        // biome-ignore lint/a11y/noLabelWithoutControl: the input is `control` inside the label
+        <label className="cc-choice">
+            {control}
+            <span className="cc-choice__text">
+                {label}
+                {description !== undefined && (
+                    <span className="cc-choice__description">{description}</span>
+                )}
+            </span>
+        </label>
     );
 };

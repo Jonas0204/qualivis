@@ -32,7 +32,7 @@ export type LayoutReply = {
     tickMs: number[];
 };
 
-export type LayoutHostOptions = {
+type LayoutHostOptions = {
     post: (reply: LayoutReply) => void;
     /** Runs `run` after `delayMs`, without delay as soon as waiting messages are handled. */
     defer: (run: () => void, delayMs: number) => void;

@@ -8,7 +8,5 @@ type BadgeProps = ComponentProps<'span'> & {
 
 /** Short status label, e.g. a count or a state. */
 export const Badge = ({ variant = 'neutral', className, ...props }: BadgeProps) => (
-    <>
-        <span {...props} className={cx('cc-badge', className)} data-variant={variant} />
-    </>
+    <span {...props} className={cx('cc-badge', className)} data-variant={variant} />
 );

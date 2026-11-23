@@ -11,13 +11,11 @@ export type ButtonProps = ComponentProps<'button'> & {
 
 /** A plain `<button>` of type "button" unless `type` says otherwise. */
 export const Button = ({ variant = 'ghost', size = 'md', className, ...props }: ButtonProps) => (
-    <>
-        <button
-            type="button"
-            {...props}
-            className={cx('cc-button', className)}
-            data-variant={variant}
-            data-size={size}
-        />
-    </>
+    <button
+        type="button"
+        {...props}
+        className={cx('cc-button', className)}
+        data-variant={variant}
+        data-size={size}
+    />
 );
