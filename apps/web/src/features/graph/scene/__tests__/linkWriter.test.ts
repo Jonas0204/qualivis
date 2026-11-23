@@ -106,6 +106,21 @@ describe('LinkWriter', () => {
         );
     });
 
+    it('writes only the arrow heads for a new line width, also of links left out', () => {
+        const { writer, groups, b } = setup();
+        writer.writeHeads();
+        expect(groups()[0]?.paths).toEqual(['', '', '']);
+        // The dashed link lies left of the area.
+        writer.write({ x: 10, y: -10, width: 150, height: 150 });
+
+        // Where the lines were written last, not where the node is now.
+        b.y = 100;
+        writer.setStrokeWidth(0.4);
+        writer.writeHeads();
+
+        expect(groups()[0]?.paths).toEqual(['M0,0L75.5,0', '', 'M72.62,1.6L75.82,0L72.62,-1.6Z']);
+    });
+
     // StrictMode detaches and attaches the layer of a new canvas after the links are set.
     it('keeps the links without a layer and gives a new layer the last paths and fading', () => {
         const { writer, inheritance } = setup();

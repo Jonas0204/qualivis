@@ -80,7 +80,7 @@ export class GraphScene {
             onZoom: () => this.labels.schedule(),
             onLinkWidth: width => {
                 this.links.setStrokeWidth(width);
-                this.run?.writeLinksSoon();
+                this.run?.writeHeadsSoon();
             },
         });
         this.percent = this.camera.percent;

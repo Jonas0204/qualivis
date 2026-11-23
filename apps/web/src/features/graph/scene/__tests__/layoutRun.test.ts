@@ -28,6 +28,7 @@ const setup = ({ endOnStart = false } = {}) => {
     running.subscribe(() => calls.push(running.get() ? 'running' : 'at rest'));
     const links = new LinkWriter();
     vi.spyOn(links, 'write').mockImplementation(() => calls.push('write'));
+    vi.spyOn(links, 'writeHeads').mockImplementation(() => calls.push('heads'));
     const run: LayoutRun = new LayoutRun(shown, engine, {
         layer: () => null,
         links,
@@ -96,7 +97,7 @@ describe('LayoutRun', () => {
         expect(calls).toEqual(['write', 'write', 'first end']);
 
         engine.tick();
-        run.writeLinksSoon();
+        run.writeHeadsSoon();
         run.stop();
         nextFrame();
         engine.end();
@@ -105,15 +106,15 @@ describe('LayoutRun', () => {
         expect(vi.getTimerCount()).toBe(0);
     });
 
-    it('writes the links once in the next frame', () => {
+    it('writes the arrow heads once in the next frame', () => {
         const { run, calls } = setup();
         run.start();
 
-        run.writeLinksSoon();
-        run.writeLinksSoon();
+        run.writeHeadsSoon();
+        run.writeHeadsSoon();
         nextFrame();
 
-        expect(calls).toEqual(['write', 'write']);
+        expect(calls).toEqual(['write', 'heads']);
         expect(vi.getTimerCount()).toBe(0);
     });
 });

@@ -10,12 +10,15 @@ export type LabelRect = { id: string; rect: Rect };
  */
 export const hiddenLabels = (labels: readonly LabelRect[]): Set<string> => {
     const hidden = new Set<string>();
-    labels.forEach(({ rect }, i) => {
-        for (const earlier of labels.slice(0, i)) {
-            if (isColliding(rect, earlier.rect)) {
+    for (const label of labels) {
+        for (const earlier of labels) {
+            if (earlier === label) {
+                break;
+            }
+            if (isColliding(label.rect, earlier.rect)) {
                 hidden.add(earlier.id);
             }
         }
-    });
+    }
     return hidden;
 };

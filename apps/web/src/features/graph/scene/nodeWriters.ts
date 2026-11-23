@@ -1,5 +1,6 @@
 import type { VisualNode } from '@qualivis/core';
 import type { Rect } from '../../../lib/isColliding';
+import { formatRounded } from '../../../lib/round';
 import { fadedOpacity } from './fade';
 import { forEachNodeGroup } from './sceneIndex';
 
@@ -38,7 +39,7 @@ export const writeNodePositions = (
         const state = writtenOf(group);
         const shown = x !== undefined && y !== undefined && (!area || inside(x, y, area));
         if (shown) {
-            const transform = `translate(${x}, ${y})`;
+            const transform = `translate(${formatRounded(x)}, ${formatRounded(y)})`;
             if (state.transform !== transform) {
                 group.setAttribute('transform', transform);
                 state.transform = transform;

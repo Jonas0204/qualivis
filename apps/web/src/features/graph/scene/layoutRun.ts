@@ -36,7 +36,7 @@ export class LayoutRun {
     private readonly context: RunContext;
     private hasEnded = false;
     private frame: number | undefined;
-    private linkFrame: number | undefined;
+    private headFrame: number | undefined;
     private startedAt = 0;
     private lastFrameAt: number | undefined;
     private unsubscribe: (() => void) | undefined;
@@ -82,20 +82,20 @@ export class LayoutRun {
         this.unsubscribe?.();
         this.engine.stop();
         this.cancelFrame();
-        if (this.linkFrame !== undefined) {
-            cancelAnimationFrame(this.linkFrame);
-            this.linkFrame = undefined;
+        if (this.headFrame !== undefined) {
+            cancelAnimationFrame(this.headFrame);
+            this.headFrame = undefined;
         }
     }
 
     /**
-     * The links again in the next frame, e.g. with arrow heads for a new line width: a pinch or a
-     * zoom to fit changes it with every move, and each write covers all links.
+     * The arrow heads in the next frame, for a new line width: a pinch or a zoom to fit changes it
+     * with every move, and each write covers all links.
      */
-    writeLinksSoon(): void {
-        this.linkFrame ??= requestAnimationFrame(() => {
-            this.linkFrame = undefined;
-            this.context.links.write(this.area());
+    writeHeadsSoon(): void {
+        this.headFrame ??= requestAnimationFrame(() => {
+            this.headFrame = undefined;
+            this.context.links.writeHeads();
         });
     }
 

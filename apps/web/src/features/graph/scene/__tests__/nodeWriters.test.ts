@@ -54,8 +54,9 @@ describe('writeNodePositions', () => {
             { transform: 'translate(10, 10)', display: '' },
         ]);
 
+        Object.assign(nodes[1] as VisualNode, { y: 1 / 3 });
         writeNodePositions(layer, nodes);
-        expect(state()[1]).toEqual({ transform: 'translate(900, 0)', display: '' });
+        expect(state()[1]).toEqual({ transform: 'translate(900, 0.33)', display: '' });
     });
 
     it('writes only what changed', () => {

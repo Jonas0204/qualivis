@@ -4,6 +4,8 @@ import { fadedOpacity } from './fade';
 import {
     bundleLinks,
     bundlePaths,
+    emptySegments,
+    headSegments,
     type LinkBundles,
     type LinkSegments,
     linkSegments,
@@ -25,7 +27,7 @@ export class LinkWriter {
     private view: View = 'app';
     private opaque: ReadonlySet<VisualLink> | undefined;
     private bundles: LinkBundles = bundleLinks([]);
-    private readonly segments: LinkSegments = { lines: [], heads: [] };
+    private segments: LinkSegments = emptySegments();
     /** Whether the links that do not stay opaque are faded, and whether the layer shows it. */
     private fadeWanted = false;
     private faded = false;
@@ -50,8 +52,7 @@ export class LinkWriter {
         this.view = view;
         this.opaque = undefined;
         this.bundles = bundleLinks(links);
-        this.segments.lines.length = 0;
-        this.segments.heads.length = 0;
+        this.segments = emptySegments();
         this.setFaded(false);
     }
 
@@ -71,6 +72,12 @@ export class LinkWriter {
     /** Line width as set by zooming; the arrow heads are that many times larger. */
     setStrokeWidth(width: number): void {
         this.strokeWidth = width;
+    }
+
+    /** Only the arrow heads anew, where the lines were written last. */
+    writeHeads(): void {
+        headSegments(this.strokeWidth, this.segments);
+        this.join();
     }
 
     /** The paths at the current node positions; with `area`, only the links inside it. */

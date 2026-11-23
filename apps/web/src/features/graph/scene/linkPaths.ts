@@ -1,6 +1,6 @@
 import { linkEnd, mainRadius, type View, type VisualLink } from '@qualivis/core';
 import type { Rect } from '../../../lib/isColliding';
-import { round } from '../../../lib/round';
+import { formatRounded } from '../../../lib/round';
 
 /**
  * The arrow head of a link: a triangle from (0, -5) and (0, 5) to (10, 0) in a 10 × 10 view box,
@@ -76,7 +76,18 @@ const outside = ({ source, target }: VisualLink, area: Rect) => {
 };
 
 /** The path data of each link by index: its line and its arrow head, empty where left out. */
-export type LinkSegments = { lines: string[]; heads: string[] };
+export type LinkSegments = {
+    lines: string[];
+    heads: string[];
+    /** x1, y1, x2, y2 of each line, NaN where left out. */
+    ends: Float64Array;
+};
+
+export const emptySegments = (): LinkSegments => ({
+    lines: [],
+    heads: [],
+    ends: new Float64Array(),
+});
 
 /**
  * The path data of each link at the current node positions, each arrow head as large as the
@@ -89,40 +100,62 @@ export const linkSegments = (
     view: View,
     strokeWidth: number,
     area?: Rect,
-    into: LinkSegments = { lines: [], heads: [] }
+    into: LinkSegments = emptySegments()
 ): LinkSegments => {
-    const unit = (arrowMarker.size * strokeWidth) / arrowMarker.viewBoxSize;
-    const tip = (arrowMarker.viewBoxSize - arrowMarker.refX) * unit;
-    const back = arrowMarker.refX * unit;
-    const half = (arrowMarker.viewBoxSize / 2) * unit;
-    const { lines, heads } = into;
+    const { lines } = into;
     lines.length = links.length;
-    heads.length = links.length;
+    if (into.ends.length !== links.length * 4) {
+        into.ends = new Float64Array(links.length * 4);
+    }
+    const { ends } = into;
     links.forEach((link, index) => {
         // The line lies between the centres of its nodes, so they tell whether it is outside.
         const coordinates = area && outside(link, area) ? undefined : linkCoordinates(link, view);
         if (!coordinates) {
             lines[index] = '';
-            heads[index] = '';
+            ends.fill(Number.NaN, index * 4, index * 4 + 4);
             return;
         }
         const { x1, y1, x2, y2 } = coordinates;
-        lines[index] = `M${round(x1)},${round(y1)}L${round(x2)},${round(y2)}`;
+        lines[index] =
+            `M${formatRounded(x1)},${formatRounded(y1)}L${formatRounded(x2)},${formatRounded(y2)}`;
+        ends[index * 4] = x1;
+        ends[index * 4 + 1] = y1;
+        ends[index * 4 + 2] = x2;
+        ends[index * 4 + 3] = y2;
+    });
+    headSegments(strokeWidth, into);
+    return into;
+};
+
+/** Only the arrow heads anew, for another stroke width. */
+export const headSegments = (strokeWidth: number, into: LinkSegments): void => {
+    const unit = (arrowMarker.size * strokeWidth) / arrowMarker.viewBoxSize;
+    const tip = (arrowMarker.viewBoxSize - arrowMarker.refX) * unit;
+    const back = arrowMarker.refX * unit;
+    const half = (arrowMarker.viewBoxSize / 2) * unit;
+    const { heads, ends } = into;
+    heads.length = ends.length / 4;
+    for (let index = 0; index < heads.length; index++) {
+        const x1 = ends[index * 4] as number;
+        const y1 = ends[index * 4 + 1] as number;
+        const x2 = ends[index * 4 + 2] as number;
+        const y2 = ends[index * 4 + 3] as number;
         const length = Math.hypot(x2 - x1, y2 - y1);
-        if (length === 0) {
+        // NaN (left out) or 0.
+        if (!length) {
             heads[index] = '';
-            return;
+            continue;
         }
         const dx = (x2 - x1) / length;
         const dy = (y2 - y1) / length;
         const baseX = x2 - dx * back;
         const baseY = y2 - dy * back;
         heads[index] =
-            `M${round(baseX - dy * half)},${round(baseY + dx * half)}` +
-            `L${round(x2 + dx * tip)},${round(y2 + dy * tip)}` +
-            `L${round(baseX + dy * half)},${round(baseY - dx * half)}Z`;
-    });
-    return into;
+            `M${formatRounded(baseX - dy * half)},${formatRounded(baseY + dx * half)}` +
+            `L${formatRounded(x2 + dx * tip)},${formatRounded(y2 + dy * tip)}` +
+            `L${formatRounded(baseX + dy * half)},${formatRounded(baseY - dx * half)}Z`;
+    }
 };
 
 /** The three paths of a bundle: solid lines, dashed lines and all arrow heads. */
