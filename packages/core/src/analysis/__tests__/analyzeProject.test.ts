@@ -64,6 +64,60 @@ describe('analyzeProject', () => {
         ]);
     });
 
+    // ADR-011 A26: the legacy app stopped the whole analysis at these.
+    describe('a component without a name', () => {
+        const importer: SourceFile = {
+            path: '/p/src/App.js',
+            code: "import Card from './Card';\nexport default function App() { return <Card />; }",
+        };
+        const analyzeCard = (code: string) => {
+            const { fileMap, appGraph } = analyzeProject([
+                importer,
+                { path: '/p/src/Card.js', code },
+            ]);
+            return {
+                components: Object.keys(fileMap['/p/src/Card.js']?.components ?? {}),
+                links: appGraph.links.map(link => link.target),
+                graph: fileMap['/p/src/Card.js']?.components?.default?.graph,
+            };
+        };
+
+        it.each([
+            ['an exported function', 'export default function () { return <div />; }'],
+            ['a function given to memo', 'export default memo(() => <div />);'],
+            [
+                'a function given to forwardRef in memo',
+                'export default memo(forwardRef((props, ref) => { return <div ref={ref} />; }));',
+            ],
+        ])('is called default: %s', (_case, code) => {
+            const { components, links } = analyzeCard(code);
+            expect(components).toEqual(['default']);
+            expect(links).toEqual(['/p/src/Card.js#default']);
+        });
+
+        it('keeps the name of the function given to memo, also with a comparison', () => {
+            const code = 'export default memo(function Card() { return <div />; }, areEqual);';
+            const { components, links } = analyzeCard(code);
+            expect(components).toEqual(['Card']);
+            expect(links).toEqual(['/p/src/Card.js#Card']);
+        });
+
+        it('has its inner functions and reports in the component graph', () => {
+            const { graph } = analyzeCard(
+                'export default function () {\n  const open = () => 1;\n  return <a onClick={open} />;\n}'
+            );
+            expect(graph?.nodes.map(node => [node.id, Boolean(node.report)])).toEqual([
+                ['default#1', true],
+                ['open#2', true],
+            ]);
+            expect(graph?.links).toEqual([{ source: 'default#1', target: 'open#2' }]);
+        });
+
+        it('is no component if it is not exported', () => {
+            expect(analyzeCard('render(() => <div />);').components).toEqual([]);
+        });
+    });
+
     it('gives the same result for any input order', () => {
         const files = [...nonComponentFiles, app, child];
         expect(analyzeProject([...files].reverse())).toEqual(analyzeProject(files));

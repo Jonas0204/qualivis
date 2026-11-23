@@ -2,6 +2,7 @@ import { findAppCandidates, type ProjectFiles, type WorkspacePackage } from '@qu
 import { useAtomValue, useStore } from 'jotai';
 import { type ChangeEvent, type CSSProperties, type FocusEvent, useState } from 'react';
 import { Icon } from '../../../../../common-components';
+import { errorText } from '../../lib/errorText';
 import { useMediaQuery } from '../../lib/useMediaQuery';
 import { analysisErrorAtom } from '../../state/analysisAtoms';
 import { runAnalysis } from '../analysis/runAnalysis';
@@ -66,18 +67,21 @@ const styles = {
     error: { margin: '16px 0 0', color: 'var(--colorDanger)', textAlign: 'center' },
 } satisfies Record<string, CSSProperties>;
 
-type UploadCardProps = { onProject: (project: ProjectFiles) => void };
+type UploadCardProps = {
+    onProject: (project: ProjectFiles) => void;
+    onReadError: (error: unknown) => void;
+};
 
-const UploadCard = ({ onProject }: UploadCardProps) => {
+const UploadCard = ({ onProject, onReadError }: UploadCardProps) => {
     const [isHovered, setIsHovered] = useState(false);
     const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
-    const { isDraggingOver, dropHandlers } = useFileDrop(onProject);
+    const { isDraggingOver, dropHandlers } = useFileDrop(onProject, onReadError);
     const isNarrow = useMediaQuery(narrowScreen);
     const isHighlighted = isHovered || isKeyboardFocused || isDraggingOver;
 
     const handleFolderSelected = ({ currentTarget: { files } }: ChangeEvent<HTMLInputElement>) => {
         if (files) {
-            void readInputFiles(files).then(onProject, logReadError);
+            void readInputFiles(files).then(onProject, onReadError);
         }
     };
 
@@ -121,7 +125,10 @@ const UploadCard = ({ onProject }: UploadCardProps) => {
  */
 export const UploadView = () => {
     const store = useStore();
-    const error = useAtomValue(analysisErrorAtom);
+    const analysisError = useAtomValue(analysisErrorAtom);
+    // The error of the last upload, before any analysis (ADR-011 A27).
+    const [uploadError, setUploadError] = useState<string>();
+    const error = uploadError ?? analysisError;
     const [appChoice, setAppChoice] = useState<AppChoice>();
 
     const startAnalysis = (project: ProjectFiles, appDir?: string) => {
@@ -129,7 +136,17 @@ export const UploadView = () => {
         void runAnalysis(project, appDir, store);
     };
 
+    const handleReadError = (readError: unknown) => {
+        logReadError(readError);
+        setUploadError(`Reading files failed: ${errorText(readError)}`);
+    };
+
     const handleProject = (project: ProjectFiles) => {
+        if (project.sources.length === 0) {
+            setUploadError('No .js, .jsx, .ts or .tsx files found.');
+            return;
+        }
+        setUploadError(undefined);
         const candidates = findAppCandidates(project);
         if (candidates.length >= 2) {
             setAppChoice({ project, candidates });
@@ -147,7 +164,7 @@ export const UploadView = () => {
                     onCancel={() => setAppChoice(undefined)}
                 />
             ) : (
-                <UploadCard onProject={handleProject} />
+                <UploadCard onProject={handleProject} onReadError={handleReadError} />
             )}
             {error && (
                 <p role="alert" style={styles.error}>

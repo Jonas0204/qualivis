@@ -8,7 +8,9 @@ import {
   findCallExpressionInnerArgument,
   getComponentDependency,
   getComponentFileFromImportPath,
+  getFunctionDeclarationName,
   getImportPathFromImportSpecifier,
+  getInlineDefaultExportName,
   isReactClassComponent,
   isReactFunctionComponent
 } from './traverseHelper';
@@ -41,7 +43,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
     FunctionDeclaration: path => {
       if (isReactFunctionComponent(path)) {
         path.skip();
-        const functionComponentName = path.node.id!.name;
+        const functionComponentName = getFunctionDeclarationName(path); // ADR-011 A26
         components[functionComponentName] = traverseFunctionComponent(
           path,
           functionComponentName,
@@ -57,10 +59,21 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
       }
       if (isReactFunctionComponent(path)) {
         path.skip();
-        const functionComponentName = (path.findParent(p => p.isVariableDeclarator())!.node as any).id.name; // legacy: untyped Babel access
-        components[functionComponentName] = traverseFunctionComponent(
+        const declarator = path.findParent(p => p.isVariableDeclarator());
+        let functionComponentName: string | undefined;
+        if (declarator) {
+          functionComponentName = (declarator.node as any).id.name; // legacy: untyped Babel access
+        } else {
+          // ADR-011 A26: e.g. export default memo(() => …); other functions without a name are no components
+          functionComponentName = getInlineDefaultExportName(path);
+          if (!functionComponentName) {
+            return;
+          }
+          defaultExport = functionComponentName;
+        }
+        components[functionComponentName!] = traverseFunctionComponent(
           path,
-          functionComponentName,
+          functionComponentName!,
           fileName,
           asts,
           fullReport
@@ -114,7 +127,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
         path.get('declaration').isFunctionDeclaration() &&
         isReactFunctionComponent(path.get('declaration'))
       ) {
-        defaultExport = (path.node as any).id.name; // legacy: untyped Babel access
+        defaultExport = 'default'; // ADR-011 A26: a function without a name
       }
     },
     CallExpression: path => {

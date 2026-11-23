@@ -33,6 +33,7 @@ describe('isExcludedFolder', () => {
         '/a/.venv',
         '/a/.venv/lib/python3.13/site-packages/x/types.d.ts',
         '/a/src/__tests__',
+        '/a/src/__mocks__',
         '/a/src/components/__tests__/SliderTest.tsx',
         'a/node_modules',
         'a/__tests__/x.js',

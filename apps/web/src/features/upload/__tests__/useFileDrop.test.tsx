@@ -10,10 +10,13 @@ import {
 import { renderWithState } from '../../../test/renderWithState';
 import { useFileDrop } from '../useFileDrop';
 
-type DropProbeProps = { onProject: (project: ProjectFiles) => void };
+type DropProbeProps = {
+    onProject: (project: ProjectFiles) => void;
+    onReadError?: (error: unknown) => void;
+};
 
-const DropProbe = ({ onProject }: DropProbeProps) => {
-    const { isDraggingOver, dropHandlers } = useFileDrop(onProject);
+const DropProbe = ({ onProject, onReadError = vi.fn() }: DropProbeProps) => {
+    const { isDraggingOver, dropHandlers } = useFileDrop(onProject, onReadError);
     return (
         <div data-testid="target" {...dropHandlers}>
             <span>child</span>
@@ -84,20 +87,17 @@ describe('useFileDrop', () => {
         );
     });
 
-    it('logs a read error and passes nothing on', async () => {
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    it('reports a read error and passes no project on', async () => {
         const onProject = vi.fn();
-        const { getByTestId } = renderWithState(<DropProbe onProject={onProject} />);
+        const onReadError = vi.fn();
+        const { getByTestId } = renderWithState(
+            <DropProbe onProject={onProject} onReadError={onReadError} />
+        );
         const dataTransfer = fakeDataTransfer([entryItem(unreadableFileEntry('/my-app/App.js'))]);
 
         fireEvent.drop(getByTestId('target'), { dataTransfer });
 
-        await waitFor(() =>
-            expect(consoleError).toHaveBeenCalledWith(
-                'Reading files failed:',
-                expect.any(DOMException)
-            )
-        );
+        await waitFor(() => expect(onReadError).toHaveBeenCalledWith(expect.any(DOMException)));
         expect(onProject).not.toHaveBeenCalled();
     });
 

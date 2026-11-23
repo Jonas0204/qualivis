@@ -3,14 +3,16 @@ import {
     isComponentFile,
     isConfigFile,
     isExcludedFolder,
+    isTestFile,
     type ProjectFiles,
     type SourceFile,
 } from '@qualivis/core';
 
 // Like the legacy app (data.service.ts:31), sources are the files `isComponentFile` accepts; the core
-// filters with the same function. Files in a `.venv` or `__tests__` folder are left out as well
-// (ADR-011 A18, A19).
-const isSource = (path: string) => !isExcludedFolder(path) && isComponentFile({ path }) === true;
+// filters with the same function. Files in a `.venv` folder (ADR-011 A18), tests, mocks and stories
+// (A19) are left out as well.
+const isSource = (path: string) =>
+    !isExcludedFolder(path) && !isTestFile(path) && isComponentFile({ path }) === true;
 
 /** True for a source file for the analysis or a config file. */
 const isUploadFile = (path: string): boolean => isSource(path) || isConfigFile(path);

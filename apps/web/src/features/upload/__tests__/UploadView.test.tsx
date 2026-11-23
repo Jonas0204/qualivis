@@ -105,17 +105,34 @@ describe('UploadView', () => {
         expect(queryByRole('combobox', { name: 'App folder' })).toBeNull();
     });
 
-    it('logs a read error and analyses nothing', async () => {
+    it('logs and shows a read error and analyses nothing (ADR-011 A27)', async () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
-        const { user, input } = drawUpload();
+        const { user, input, findByRole, queryByRole } = drawUpload();
 
         await user.upload(input, [unreadableFile('my-app/src/App.js')]);
+
+        expect((await findByRole('alert')).textContent).toContain('Reading files failed: ');
 
         await waitFor(() =>
             expect(consoleError).toHaveBeenCalledWith(
                 'Reading files failed:',
                 expect.any(DOMException)
             )
+        );
+        expect(analyse).not.toHaveBeenCalled();
+
+        await user.upload(input, [fileWithRelativePath('my-app/src/App.js', 'const App = 1;')]);
+        await waitFor(() => expect(analyse).toHaveBeenCalled());
+        expect(queryByRole('alert')).toBeNull();
+    });
+
+    it('says so when the upload has no source files and analyses nothing (ADR-011 A27)', async () => {
+        const { user, input, findByRole } = drawUpload();
+
+        await user.upload(input, [fileWithRelativePath('my-app/README.md', '# App')]);
+
+        expect((await findByRole('alert')).textContent).toBe(
+            'No .js, .jsx, .ts or .tsx files found.'
         );
         expect(analyse).not.toHaveBeenCalled();
     });

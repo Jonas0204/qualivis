@@ -389,8 +389,28 @@ export function isFunctionWithName(path, functionComponentName: string) {
     ((isFunction(path.node) &&
       path.parentPath.isVariableDeclarator() &&
       path.parentPath.node.id.name === functionComponentName) ||
-      (path.isFunctionDeclaration() && path.node.id.name === functionComponentName))
+      (path.isFunctionDeclaration() && getFunctionDeclarationName(path) === functionComponentName))
   );
+}
+
+/** ADR-011 A26: only `export default function () {}` has no name. */
+export function getFunctionDeclarationName(path): string {
+  return path.node.id ? path.node.id.name : 'default';
+}
+
+/**
+ * ADR-011 A26: the component name of a function given to the call(s) of a default export, e.g.
+ * `export default memo(() => …)`: its own name or 'default'; undefined for any other function.
+ */
+export function getInlineDefaultExportName(path): string | undefined {
+  let callPath = path.parentPath;
+  while (callPath.isCallExpression()) {
+    callPath = callPath.parentPath;
+  }
+  if (!callPath.isExportDefaultDeclaration()) {
+    return;
+  }
+  return path.node.id ? path.node.id.name : 'default';
 }
 
 export function getComponentDependencies(path, fileName: string, asts: AstWithPath[]) {

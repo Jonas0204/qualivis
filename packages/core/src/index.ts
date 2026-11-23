@@ -34,3 +34,4 @@ export { findAppCandidates } from './workspace/appCandidates';
 export type { WorkspacePackage } from './workspace/packages';
 export type { ProjectFiles } from './workspace/projectFiles';
 export { findPythonFolders, isConfigFile, isExcludedFolder } from './workspace/projectFiles';
+export { isTestFile } from './workspace/selectFiles';

@@ -1,9 +1,11 @@
 import type { ProjectFiles } from '@qualivis/core';
 import { type DragEvent, useRef, useState } from 'react';
-import { logReadError } from './logReadError';
 import { readDroppedFiles } from './readDroppedFiles';
 
-export const useFileDrop = (onProject: (project: ProjectFiles) => void) => {
+export const useFileDrop = (
+    onProject: (project: ProjectFiles) => void,
+    onReadError: (error: unknown) => void
+) => {
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     // dragenter and dragleave also fire for every child element, so count how deep the drag is.
     const dragDepthRef = useRef(0);
@@ -29,7 +31,7 @@ export const useFileDrop = (onProject: (project: ProjectFiles) => void) => {
             dragDepthRef.current = 0;
             setIsDraggingOver(false);
             if (event.dataTransfer.items.length > 0) {
-                void readDroppedFiles(event.dataTransfer).then(onProject, logReadError);
+                void readDroppedFiles(event.dataTransfer).then(onProject, onReadError);
             }
         },
     };

@@ -45,22 +45,18 @@ const readEntryFile = async (entry: FileSystemFileEntry): Promise<SourceFile> =>
     code: await (await getFile(entry)).text(),
 });
 
-const readFile = async (file: File, path: string): Promise<SourceFile> => ({
-    path,
-    code: await file.text(),
-});
-
 /**
  * Reads dropped files and folders (recursively) like the legacy `getFilesAsync`: entry paths are
- * `entry.fullPath`, the fallback without `webkitGetAsEntry` uses `file.webkitRelativePath`.
+ * `entry.fullPath`, the fallback without `webkitGetAsEntry` uses `'/' + webkitRelativePath` like
+ * the folder selection (the legacy app left out the slash).
  * Fallback files come first, then the entries in item order; the core sorts them later.
  * Only source and config files are read. Excluded folders (node_modules, build, dist, .venv,
- * __tests__) are not entered; a python folder with a Python project is listed but nothing in it is
- * read (ADR-011 A18, A19).
+ * __tests__, __mocks__) are not entered; a python folder with a Python project is listed but
+ * nothing in it is read (ADR-011 A18, A19).
  */
 export const readDroppedFiles = async (dataTransfer: DataTransfer): Promise<ProjectFiles> => {
     // Items are only readable during the drop event, so collect everything before the first await.
-    const fallbackFiles: File[] = [];
+    const fallbackFiles: { file: File; path: string }[] = [];
     const entryLists: Promise<FileSystemFileEntry[]>[] = [];
 
     for (const item of Array.from(dataTransfer.items)) {
@@ -76,20 +72,20 @@ export const readDroppedFiles = async (dataTransfer: DataTransfer): Promise<Proj
         }
         const file = item.getAsFile();
         if (file) {
-            fallbackFiles.push(file);
+            fallbackFiles.push({ file, path: `/${file.webkitRelativePath}` });
         }
     }
 
     const entries = (await Promise.all(entryLists)).flat();
     // Python folders are known only once every path is listed, so reading starts afterwards.
     const isRead = uploadFileFilter([
-        ...fallbackFiles.map(file => file.webkitRelativePath),
+        ...fallbackFiles.map(({ path }) => path),
         ...entries.map(entry => entry.fullPath),
     ]);
     const files = await Promise.all([
         ...fallbackFiles
-            .filter(file => isRead(file.webkitRelativePath))
-            .map(file => readFile(file, file.webkitRelativePath)),
+            .filter(({ path }) => isRead(path))
+            .map(async ({ file, path }) => ({ path, code: await file.text() })),
         ...entries.filter(entry => isRead(entry.fullPath)).map(readEntryFile),
     ]);
     return toProjectFiles(files);

@@ -3,6 +3,7 @@ import type { Graph } from '../model/graph';
 import { findReportWithGraph } from './findReport';
 import {
   getComponentDependencies,
+  getFunctionDeclarationName,
   getLinesOfCode,
   getMaxJSXNesting,
   isFunction,
@@ -123,8 +124,8 @@ export function traverseFunctionComponent(
         let sourceLine;
 
         if (parent.isFunctionDeclaration()) {
-          source = parent.node.id.name;
-          sourceLine = parent.node.id.loc.start.line;
+          source = getFunctionDeclarationName(parent);
+          sourceLine = (parent.node.id || parent.node).loc.start.line; // ADR-011 A26
         } else {
           source = parent.parent.id.name;
           sourceLine = parent.parent.id.loc.start.line;

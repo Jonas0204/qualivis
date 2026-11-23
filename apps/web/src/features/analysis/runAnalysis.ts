@@ -1,4 +1,5 @@
 import { analyzeProjectAsync, analyzeWorkspaceAsync, type ProjectFiles } from '@qualivis/core';
+import { errorText } from '../../lib/errorText';
 import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
 import type { StateStore } from '../../state/StateProvider';
@@ -15,8 +16,6 @@ const defaultAnalyzers: Analyzers = {
     analyzeProject: analyzeProjectAsync,
     analyzeWorkspace: analyzeWorkspaceAsync,
 };
-
-const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 /** The running analysis of each store; a new one aborts it. */
 const running = new WeakMap<StateStore, AbortController>();

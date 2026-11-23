@@ -43,6 +43,10 @@ describe('readDroppedFiles', () => {
             fakeDirectoryEntry('/my-app/src', [
                 fakeFileEntry('/my-app/src/App.js', 'const App = 1;'),
                 unreadableFileEntry('/my-app/src/App.test.js'),
+                // ADR-011 A19
+                unreadableFileEntry('/my-app/src/App.spec.js'),
+                unreadableFileEntry('/my-app/src/App.stories.js'),
+                unreadableDirectoryEntry('/my-app/src/__mocks__'),
                 unreadableFileEntry('/my-app/src/logo.png'),
                 unreadableFileEntry('/my-app/src/data.json'),
             ]),
@@ -78,7 +82,7 @@ describe('readDroppedFiles', () => {
         expect(files).toEqual({
             sources: [{ path: '/repo/app/App.js', code: 'const App = 1;' }],
             configs: [
-                { path: 'repo/lib/tsconfig.app.json', code: '{}' },
+                { path: '/repo/lib/tsconfig.app.json', code: '{}' },
                 { path: '/repo/package.json', code: '{"name":"root"}' },
                 { path: '/repo/tsconfig.base.json', code: '{}' },
                 { path: '/repo/app/jsconfig.json', code: '{}' },
@@ -200,7 +204,7 @@ describe('readDroppedFiles', () => {
         const files = await readDroppedFiles(fakeDataTransfer([fileItem(file)]));
 
         expect(files).toEqual({
-            sources: [{ path: 'my-app/src/App.js', code: 'const App = 1;' }],
+            sources: [{ path: '/my-app/src/App.js', code: 'const App = 1;' }],
             configs: [],
         });
     });
