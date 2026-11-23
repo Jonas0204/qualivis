@@ -2,8 +2,7 @@ import { defaultSettings, type Settings } from '@qualivis/core';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useState } from 'react';
 import { countEvent } from '../../lib/perfStats';
-import type { NodeSelection } from '../../state/selection';
-import { deselectAtom, selectionAtom, selectNodeAtom } from '../../state/selectionAtoms';
+import { deselectAtom, selectNodeAtom } from '../../state/selectionAtoms';
 import { componentIdAtom, viewGraphAtom } from '../../state/viewAtoms';
 import { GraphCanvas } from './canvas/GraphCanvas';
 import { GraphActions } from './GraphActions';
@@ -31,9 +30,6 @@ export type GraphViewProps = {
     measureLabel?: LabelMeasure;
 };
 
-const selectedIds = (selection: readonly NodeSelection[] | null): ReadonlySet<string> =>
-    new Set(selection?.map(node => node.id));
-
 /**
  * Graph of the current view with legend and action bars. The model decides which graph is shown;
  * the scene lays it out and does pan, zoom, drag, fading and labels (ADR-021).
@@ -46,7 +42,6 @@ export const GraphView = ({
 }: GraphViewProps) => {
     countEvent('render.GraphView');
     const viewGraph = useAtomValue(viewGraphAtom);
-    const selection = useAtomValue(selectionAtom);
     const selectNode = useSetAtom(selectNodeAtom);
     const deselect = useSetAtom(deselectAtom);
     const openComponent = useSetAtom(componentIdAtom);
@@ -76,7 +71,6 @@ export const GraphView = ({
                         view={shown.viewGraph.view}
                         options={settings}
                         showCluster={showCluster}
-                        selected={selectedIds(selection)}
                     >
                         <Legend view={shown.viewGraph.view} />
                     </GraphCanvas>

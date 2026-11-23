@@ -53,6 +53,30 @@ describe('selectionAtom', () => {
         expect(store.get(selectionAtom)).toEqual([selected]);
     });
 
+    it('keeps the selection when the selected node is clicked again', () => {
+        const store = storeWithMini();
+        const node = { id: 'a', report: { aggregate: {} }, icons: [] };
+        store.set(selectNodeAtom, node);
+        const selection = store.get(selectionAtom);
+
+        store.set(selectNodeAtom, { ...node });
+        expect(store.get(selectionAtom)).toBe(selection);
+
+        // The same node with another report.
+        store.set(selectNodeAtom, { ...node, report: { aggregate: {} } });
+        expect(store.get(selectionAtom)).not.toBe(selection);
+    });
+
+    it('reduces the components of a file to the one that is clicked', () => {
+        const store = storeWithMini();
+        const node = { id: 'a' };
+        store.set(selectionAtom, [node, { id: 'b' }]);
+
+        store.set(selectNodeAtom, node);
+
+        expect(store.get(selectionAtom)).toEqual([node]);
+    });
+
     it('selects the components of a file with icons', () => {
         const store = storeWithMini();
 

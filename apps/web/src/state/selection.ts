@@ -26,6 +26,20 @@ export const createNodeSelection = ({
     icons,
 }: SelectableNode): NodeSelection => ({ id, label, type, report, icons });
 
+/** True if this node alone is selected, with the same report and icons. */
+export const isSelectionOf = (
+    selection: readonly NodeSelection[] | null,
+    { id, report, icons }: SelectableNode
+): boolean => {
+    const [selected, ...others] = selection ?? [];
+    return (
+        others.length === 0 &&
+        selected?.id === id &&
+        selected.report === report &&
+        selected.icons === icons
+    );
+};
+
 /**
  * All components of a file (legacy selectFile). Correction ADR-011 A9: the legacy app gave them no
  * icons ("TODO"); here they get the icons of the node with the same id in the app graph.

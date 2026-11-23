@@ -1,6 +1,8 @@
 import { clusterPaint, type Settings, type View, type VisualNode } from '@qualivis/core';
+import { useAtomValue } from 'jotai';
 import { useSyncExternalStore } from 'react';
 import { countEvent } from '../../../lib/perfStats';
+import { selectedIdsAtom } from '../../../state/selectionAtoms';
 import type { GraphScene } from '../scene/GraphScene';
 import { GraphNode } from './GraphNode';
 
@@ -15,24 +17,17 @@ type GraphNodesProps = {
     view: View;
     options: GraphNodeOptions;
     showCluster: boolean;
-    selected: ReadonlySet<string>;
 };
 
 /**
  * One group per node, in the order of `nodes` (sceneIndex). The scene binds the layer for the
  * events and writes position and fading of the groups; here only what they show changes.
  */
-export const GraphNodes = ({
-    scene,
-    nodes,
-    view,
-    options,
-    showCluster,
-    selected,
-}: GraphNodesProps) => {
+export const GraphNodes = ({ scene, nodes, view, options, showCluster }: GraphNodesProps) => {
     countEvent('render.GraphNodes');
     // Destructured as in GraphCanvas.
     const { bindNodes, hiddenLabels } = scene;
+    const selectedIds = useAtomValue(selectedIdsAtom);
     const hidden = useSyncExternalStore(hiddenLabels.subscribe, hiddenLabels.get);
 
     return (
@@ -48,7 +43,7 @@ export const GraphNodes = ({
                         currentSizeMetricErrorHighlighting={
                             options.currentSizeMetricErrorHighlighting
                         }
-                        selected={selected.has(node.id)}
+                        selected={selectedIds.has(node.id)}
                         fill={paint?.fill}
                         stroke={paint?.stroke}
                         labelHidden={hidden.has(node.id)}

@@ -50,6 +50,16 @@ describe('useUrlState', () => {
         expect(window.history.length).toBe(length + 2);
     });
 
+    it('renders nothing while the analysis reports progress', () => {
+        const hook = vi.fn(() => useUrlState());
+        const { store } = renderHookWithState(hook, { initialValues: [done] });
+        const renders = hook.mock.calls.length;
+
+        act(() => store.set(analysisAtom, state => ({ ...state, progress: 50 })));
+
+        expect(hook).toHaveBeenCalledTimes(renders);
+    });
+
     it('follows the URL on back and forward', () => {
         const { store } = drawHook();
 

@@ -1,7 +1,7 @@
 import type { FileMap } from '@qualivis/core';
 import { useAtom, useAtomValue, useStore } from 'jotai';
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { analysisAtom } from '../state/analysisAtoms';
+import { analysisResultAtom } from '../state/analysisAtoms';
 import { findComponent } from '../state/selectViewGraph';
 import { componentIdAtom } from '../state/viewAtoms';
 
@@ -40,7 +40,7 @@ const lacksGraph = (fileMap: FileMap | undefined, componentId: string | undefine
 export const useUrlState = () => {
     const [componentId, setComponentId] = useAtom(componentIdAtom);
     const store = useStore();
-    const fileMap = useAtomValue(analysisAtom).result?.fileMap;
+    const fileMap = useAtomValue(analysisResultAtom)?.fileMap;
     // Removing an unknown id replaces the history entry instead of adding one.
     const replaceNextRef = useRef(false);
     // The id read from the URL until the atom has it; until then the atom must not change the URL.

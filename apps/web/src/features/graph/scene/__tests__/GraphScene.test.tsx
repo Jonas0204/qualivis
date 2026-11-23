@@ -49,7 +49,6 @@ const drawLarge = () => {
             view="component"
             options={{ text: false, currentSizeMetricErrorHighlighting: false }}
             showCluster={false}
-            selected={new Set()}
         />
     );
     const model = { nodes, links, hasCluster: false, constraints: [] };

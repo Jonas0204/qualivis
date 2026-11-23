@@ -402,7 +402,8 @@ describe('GraphView', () => {
 
         act(() => store.set(selectionAtom, [{ id }]));
 
-        expect(perfSnapshot().counts['render.GraphNode']).toBe(2);
+        // Only the node selected before and the one selected now.
+        expect(perfSnapshot().counts).toEqual({ 'render.GraphNodes': 1, 'render.GraphNode': 2 });
         expect([faded?.getAttribute('transform'), faded?.style.opacity]).toEqual(written);
     });
 

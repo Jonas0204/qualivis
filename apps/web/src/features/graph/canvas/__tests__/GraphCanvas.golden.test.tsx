@@ -95,7 +95,6 @@ const drawLikeLegacy = (result: AnalysisResult, snapshot: DomSnapshot) => {
             view={viewGraph.view}
             options={defaultSettings}
             showCluster={false}
-            selected={new Set()}
         />
     );
     const shown = { viewGraph, removedIds: [], sizing, model, restored: undefined };

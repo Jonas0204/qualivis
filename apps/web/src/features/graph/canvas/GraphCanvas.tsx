@@ -16,8 +16,6 @@ type GraphCanvasProps = {
     options: GraphNodeOptions;
     /** Cluster colours ("Toggle cluster"); off by default as in the legacy app. */
     showCluster: boolean;
-    /** Ids of the selected nodes. */
-    selected: ReadonlySet<string>;
     /** Drawn after the SVG with the ids of its defs, e.g. the legend. */
     children?: ReactNode;
 };
@@ -32,7 +30,6 @@ export const GraphCanvas = ({
     view,
     options,
     showCluster,
-    selected,
     children,
 }: GraphCanvasProps) => {
     // Unique ids per graph, so that two graphs in one document do not share their defs. Only
@@ -55,7 +52,6 @@ export const GraphCanvas = ({
                         view={view}
                         options={options}
                         showCluster={showCluster}
-                        selected={selected}
                     />
                 </g>
             </svg>

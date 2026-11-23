@@ -1,8 +1,11 @@
 import type { VisualNode } from '@qualivis/core';
 import { act } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { NodeSelection } from '../../../../state/selection';
+import { selectionAtom } from '../../../../state/selectionAtoms';
 import { renderWithState } from '../../../../test/renderWithState';
 import { svgMarkup } from '../../../../test/svgSnapshot';
+import { initial } from '../../../../test/TestProvider';
 import { createStore } from '../../scene/store';
 import { GraphCanvas } from '../GraphCanvas';
 
@@ -34,7 +37,12 @@ const draw = ({
     scene = sceneStub(),
     shown = nodes,
     showCluster = false,
-    selected = new Set<string>(),
+    selected = null,
+}: {
+    scene?: ReturnType<typeof sceneStub>;
+    shown?: VisualNode[];
+    showCluster?: boolean;
+    selected?: NodeSelection[] | null;
 } = {}) =>
     renderWithState(
         <GraphCanvas
@@ -43,13 +51,13 @@ const draw = ({
             view="component"
             options={{ text: true, currentSizeMetricErrorHighlighting: false }}
             showCluster={showCluster}
-            selected={selected}
-        />
+        />,
+        { initialValues: [initial(selectionAtom, selected)] }
     ).container;
 
 describe('GraphCanvas', () => {
     it('draws defs, the empty link paths and one group per node, hatching class components', () => {
-        const svg = draw({ selected: new Set(['/app/src/Footer.js#Footer']) }).querySelector('svg');
+        const svg = draw({ selected: [{ id: '/app/src/Footer.js#Footer' }] }).querySelector('svg');
         const markup = svgMarkup(svg as Element).replace(/(qv-arrowhead|qv-hatch)-[\w-]+/g, '$1');
 
         expect(markup).toMatchInlineSnapshot(`
