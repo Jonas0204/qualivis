@@ -8,7 +8,7 @@ export function findReport(
   componentName: string,
   functionName?: string
 ) {
-  const component = fileMap[fileName].components![componentName];
+  const component = fileMap[fileName]!.components![componentName]!;
   return findReportWithGraph(component.graph, fullReport, fileName, componentName, functionName);
 }
 
@@ -58,9 +58,9 @@ export function findReportWithGraph(
         return;
       }
 
-      lineStart = parseInt(componentNode.id.split('#')[1], 10);
+      lineStart = parseInt(componentNode.id.split('#')[1]!, 10);
     } else if (functionName.includes('#')) {
-      lineStart = parseInt(functionName.split('#')[1], 10);
+      lineStart = parseInt(functionName.split('#')[1]!, 10);
     }
 
     return moduleReport.methods.find(

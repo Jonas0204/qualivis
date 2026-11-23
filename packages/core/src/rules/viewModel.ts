@@ -59,17 +59,16 @@ const resolveLinks = (links: readonly Link[], nodes: readonly VisualNode[]): Vis
 /**
  * Everything the graph view draws for one graph: nodes with size, warning level, icons and (only
  * in the component view) Louvain cluster, links between those nodes and the React constraints of
- * the component view. Works on a JSON copy like the legacy app, because the layout writes
- * positions into nodes and links; the graph itself stays unchanged.
+ * the component view. Nodes and links are copies, because the layout writes positions into them;
+ * the graph itself stays unchanged. Flat copies are enough (the legacy app copied everything, with
+ * the reports, as JSON): the layout writes no nested values.
  */
 export const buildViewModel = (graph: Graph, options: VisualOptions): ViewModel => {
-    // A JSON copy as in the legacy app: it also drops undefined values.
-    const copy: Graph = JSON.parse(JSON.stringify(graph));
-    const nodes: VisualNode[] = copy.nodes.map(node => ({
+    const nodes: VisualNode[] = graph.nodes.map(node => ({
         ...node,
         ...computeNodeVisual(node, options),
     }));
-    const links = resolveLinks(copy.links, nodes);
+    const links = resolveLinks(graph.links, nodes);
 
     if (options.view !== 'component') {
         return { nodes, links, hasCluster: false, constraints: [] };

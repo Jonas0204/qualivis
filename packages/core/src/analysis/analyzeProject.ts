@@ -99,8 +99,11 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Ana
 
     for (const file of componentFiles) {
         const { components, defaultExport } = traverse(asts, file.path, report);
-        fileMap[file.path].components = components;
-        fileMap[file.path].defaultExport = defaultExport as string; // legacy: null if there is none
+        fileMap[file.path] = {
+            code: file.code,
+            components,
+            defaultExport: defaultExport as string, // legacy: null if there is none
+        };
         yield progressPercent;
     }
 

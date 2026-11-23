@@ -34,10 +34,10 @@ export const isExcludedFolder = (folderPath: string): boolean => {
 export const findPythonFolders = (paths: readonly string[]): string[] => {
     const folders = new Set<string>();
     for (const path of paths) {
-        const parts = path.split('/');
-        if (!isPythonProjectFile(parts[parts.length - 1])) {
+        if (!isPythonProjectFile(path.slice(path.lastIndexOf('/') + 1))) {
             continue;
         }
+        const parts = path.split('/');
         for (let i = 0; i < parts.length - 1; i++) {
             if (parts[i] === 'python') {
                 folders.add(parts.slice(0, i + 1).join('/'));

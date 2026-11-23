@@ -10,6 +10,6 @@ export function isComponentFile(file: FileWithPath): boolean | undefined {
   return (
     fileParts.length >= 2 &&
     fileParts[fileParts.length - 2] !== 'test' &&
-    supportedExtensions.includes(fileParts[fileParts.length - 1])
+    supportedExtensions.includes(fileParts[fileParts.length - 1]!)
   );
 }

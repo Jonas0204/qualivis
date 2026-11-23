@@ -6,12 +6,8 @@ import { clusterColors } from '../model/clusterColors';
 import type { View } from './nodeVisuals';
 
 /** Colour of a cluster; from index 20 on every cluster is white (legacy clusterColorScale). */
-export const clusterColor = (index: number | string): string => {
-    if (Number(index) > clusterColors.length - 1) {
-        return 'white';
-    }
-    return clusterColors[Number(index)];
-};
+export const clusterColor = (index: number | string): string =>
+    clusterColors[Number(index)] ?? 'white';
 
 type Rgb = [r: number, g: number, b: number];
 type Hsl = { h: number; s: number; l: number };
@@ -25,7 +21,7 @@ const parseColor = (color: string): Rgb => {
     if (!match) {
         throw new Error(`Unsupported colour: ${color}`);
     }
-    return [parseInt(match[1], 16), parseInt(match[2], 16), parseInt(match[3], 16)];
+    return match.slice(1).map(hex => parseInt(hex, 16)) as Rgb;
 };
 
 /** d3-color hslConvert: hue NaN for greys, saturation NaN for white and black. */

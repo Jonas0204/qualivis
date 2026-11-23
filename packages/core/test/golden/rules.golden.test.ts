@@ -8,7 +8,6 @@ import {
     analyzeProject,
     buildViewModel,
     defaultSettings,
-    describeIconText,
     type Graph,
     graphSettings,
     previewCircles,
@@ -17,6 +16,7 @@ import {
     type ViewModel,
     type VisualNode,
 } from '../../src/index';
+import { describeIconText } from '../../src/rules/icons';
 import { loadFixture, readGolden, repoRoot } from './loadFixture';
 
 type DomNode = {

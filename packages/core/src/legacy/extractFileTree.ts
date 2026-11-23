@@ -46,7 +46,7 @@ export function extractFileTree(fileMap: FileMap): FileTree[] {
     if (folderIsMissing) {
       if (!innerTree) {
         innerTree = {
-          name: parts[index],
+          name: parts[index]!,
           type: 'folder'
         };
         fileTrees.push(innerTree);
@@ -55,7 +55,7 @@ export function extractFileTree(fileMap: FileMap): FileTree[] {
 
       while (index < parts.length) {
         const folder: FileTree = {
-          name: parts[index],
+          name: parts[index]!,
           type: 'folder'
         };
 

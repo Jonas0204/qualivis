@@ -8,7 +8,34 @@ export type LinkEnds = { source: { id: string }; target: { id: string } };
 /** Ids of the nodes connected to a node, each once. */
 export type Connections = { incoming: string[]; outgoing: string[]; indirect: string[] };
 
-const unique = (ids: readonly string[]): string[] => [...new Set(ids)];
+/** The nodes reached from `outgoing` along outgoing links, without `nodeId` and `outgoing`. */
+const reachedFrom = (
+    nodeId: string,
+    outgoing: ReadonlySet<string>,
+    links: readonly LinkEnds[]
+): string[] => {
+    const targets = new Map<string, string[]>();
+    for (const { source, target } of links) {
+        const list = targets.get(source.id);
+        if (list) {
+            list.push(target.id);
+        } else {
+            targets.set(source.id, [target.id]);
+        }
+    }
+    const found = new Set([nodeId, ...outgoing]);
+    const queue = [...outgoing];
+    // The queue grows while it is read: breadth-first.
+    for (const id of queue) {
+        for (const target of targets.get(id) ?? []) {
+            if (!found.has(target)) {
+                found.add(target);
+                queue.push(target);
+            }
+        }
+    }
+    return queue.slice(outgoing.size);
+};
 
 /**
  * Nodes linked to `nodeId`: sources of its incoming links, targets of its outgoing links and, with
@@ -21,30 +48,21 @@ export const connectedNodes = (
     links: readonly LinkEnds[],
     { indirect }: { indirect: boolean }
 ): Connections => {
-    const incoming = unique(
-        links.filter(link => link.target.id === nodeId).map(link => link.source.id)
-    );
-    const outgoing = unique(
-        links.filter(link => link.source.id === nodeId).map(link => link.target.id)
-    );
-    const indirectNodes: string[] = [];
-
-    if (indirect) {
-        const searched = new Set<string>();
-        let search = outgoing;
-        while (search.length > 0) {
-            for (const id of search) {
-                searched.add(id);
-            }
-            const from = new Set(search);
-            search = unique(
-                links.filter(link => from.has(link.source.id)).map(link => link.target.id)
-            ).filter(id => id !== nodeId && !searched.has(id));
-            indirectNodes.push(...search);
+    const incoming = new Set<string>();
+    const outgoing = new Set<string>();
+    for (const { source, target } of links) {
+        if (target.id === nodeId) {
+            incoming.add(source.id);
+        }
+        if (source.id === nodeId) {
+            outgoing.add(target.id);
         }
     }
-
-    return { incoming, outgoing, indirect: indirectNodes };
+    return {
+        incoming: [...incoming],
+        outgoing: [...outgoing],
+        indirect: indirect ? reachedFrom(nodeId, outgoing, links) : [],
+    };
 };
 
 /**

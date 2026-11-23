@@ -30,7 +30,7 @@ export const metricRows = (
         return [];
     }
 
-    return Object.keys(qualityMetrics).flatMap(id => {
+    return Object.entries(qualityMetrics).flatMap(([id, { name, description }]) => {
         const threshold = resolveThreshold(id, selection);
         if (!threshold) {
             return [];
@@ -38,7 +38,6 @@ export const metricRows = (
         const value = nestedStringAccess(report, id);
         const numeric = Number(value);
         const level = thresholdLevel(numeric, threshold);
-        const { name, description } = qualityMetrics[id];
         return [{ id, name, description, value, threshold, ratio: numeric / threshold, level }];
     });
 };

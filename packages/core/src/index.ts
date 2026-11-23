@@ -19,7 +19,6 @@ export { clusterPaint } from './rules/color';
 export type { LinkEnds } from './rules/connectivity';
 export { connectedNodes, isLinkHighlighted, withoutNodes } from './rules/connectivity';
 export type { VisualIcon } from './rules/icons';
-export { describeIconText } from './rules/icons';
 export { linkEnd } from './rules/linkGeometry';
 export type { MetricRow } from './rules/metricRows';
 export { metricRows } from './rules/metricRows';

@@ -11,9 +11,9 @@ export const resolveThreshold = (
     metricId: string,
     node: Pick<Node, 'type' | 'label' | 'id'>
 ): number | undefined => {
-    const { thresholds } = qualityMetrics[metricId];
-    const custom = thresholds[`${node.type}.${node.label || node.id}`];
-    return custom !== undefined ? custom : thresholds[`${node.type}`];
+    const thresholds = qualityMetrics[metricId]?.thresholds;
+    const custom = thresholds?.[`${node.type}.${node.label || node.id}`];
+    return custom !== undefined ? custom : thresholds?.[`${node.type}`];
 };
 
 export type ThresholdLevel = 'ok' | 'warn' | 'error';

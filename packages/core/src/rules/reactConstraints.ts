@@ -22,14 +22,9 @@ export const reactConstraints = (
         }
     }
 
-    const constraints: ReactConstraint[] = [];
-    for (let i = 0; i < nodeIndexes.length; i++) {
-        const nextNodeIndex = nodeIndexes[i + 1];
+    return nodeIndexes.flatMap((left, i) => {
+        const right = nodeIndexes[i + 1];
         // Legacy quirk V4: a next index of 0 is falsy, so that pair gets no constraint
-        if (!nextNodeIndex) {
-            continue;
-        }
-        constraints.push({ left: nodeIndexes[i], right: nextNodeIndex, gap });
-    }
-    return constraints;
+        return right ? [{ left, right, gap }] : [];
+    });
 };

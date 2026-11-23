@@ -140,7 +140,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
         return;
       }
 
-      const arg = path.get('arguments')[0];
+      const arg = path.get('arguments')[0]!;
 
       if (arg.isIdentifier()) {
         const componentDependency = getComponentDependency(arg, fileName, asts);

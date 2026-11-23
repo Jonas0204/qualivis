@@ -19,10 +19,10 @@ export function mergeAliasesWithOriginals(graph: Graph, aliases: { [alias: strin
   graph.links = graph.links
     .map(link => {
       if (Object.keys(aliases).includes(link.source)) {
-        link.source = aliases[link.source];
+        link.source = aliases[link.source]!;
       }
       if (Object.keys(aliases).includes(link.target)) {
-        link.target = aliases[link.target];
+        link.target = aliases[link.target]!;
       }
       if (link.source === link.target) {
         return;
@@ -151,7 +151,7 @@ export function getAbsolutePath(relativePath: string, basePath: string) {
     if (parts[i] === '..') {
       stack.pop();
     } else {
-      stack.push(parts[i]);
+      stack.push(parts[i]!);
     }
   }
 
@@ -564,9 +564,9 @@ export function getComponentFileFromImportPath(
 ): AstWithPath | undefined {
   if (!importPath.startsWith('/')) {
     const searchString = '/src/';
-    const index = asts[0].srcPath.indexOf(searchString);
+    const index = asts[0]!.srcPath.indexOf(searchString);
     if (index >= 0) {
-      const srcPath = asts[0].srcPath.substr(0, index + searchString.length);
+      const srcPath = asts[0]!.srcPath.substr(0, index + searchString.length);
       return getComponentFileFromImportPath(srcPath + importPath, asts);
     }
     return;

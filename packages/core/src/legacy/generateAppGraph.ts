@@ -148,12 +148,12 @@ function getCompleteFilePath(importPath: string, fileName: string, componentFile
 function getDefaultExport(fileMap: FileMap, dependency: Import, currentFileName: string): Import | undefined {
   const fileName = Object.keys(fileMap).find(name => name === dependency.source);
 
-  if (!fileName || !fileMap[fileName].defaultExport) {
+  if (!fileName || !fileMap[fileName]!.defaultExport) {
     console.error(`Default export not found: ${dependency.source} (${currentFileName})`);
     return;
   }
 
-  const defaultExport = fileMap[fileName].defaultExport;
+  const defaultExport = fileMap[fileName]!.defaultExport;
 
   // default export is an import
   if (defaultExport.startsWith('/')) {
@@ -162,7 +162,7 @@ function getDefaultExport(fileMap: FileMap, dependency: Import, currentFileName:
     const importName = parts[1];
 
     if (importName === 'default') {
-      return getDefaultExport(fileMap, { source: importPath, name: importName }, currentFileName);
+      return getDefaultExport(fileMap, { source: importPath!, name: importName }, currentFileName);
     }
   }
 
