@@ -12,7 +12,8 @@ Eintrag „ändert ADR-x“.
 **Kontext:** Babel 8 ist seit 16.06.2026 stabil und ändert AST-Formen (dynamischer Import →
 `ImportExpression`, TS-Knoten-Umbenennungen) und entfernt `pipelineOperator: minimal`. Das würde
 Kernlogik und escomplex-Ergebnisse ändern. Babel 7 bekommt Sicherheitsupdates bis Juni 2027.
-**Entscheidung:** `7.29.12` (fest gepinnt). Babel 8 als eigene Phase nach dem MVP (P11-S02), mit Golden-Diff.
+**Entscheidung:** `7.29.x` (fest gepinnt, Parser in derselben Version wie bei `@babel/generator`, sonst
+landet er doppelt im Bundle). Babel 8 als eigene Phase nach dem MVP (P11-S02), mit Golden-Diff.
 **Folgen:** Spätestens Q2/2027 muss die Babel-8-Migration erfolgen.
 
 ### ADR-005 escomplex bekommt `path-browserify` als Pfad-Modul

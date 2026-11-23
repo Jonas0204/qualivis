@@ -1,6 +1,6 @@
 import { parse as babelParse, type ParserOptions } from '@babel/parser';
 
-export function parse(code: string, fileName?: string) {
+export function parse(code: string, fileName?: string): ReturnType<typeof babelParse> {
   const fileExtension = fileName!.split('.').pop();
 
   const options: ParserOptions = {
