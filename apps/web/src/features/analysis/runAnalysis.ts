@@ -18,10 +18,15 @@ const defaultAnalyzers: Analyzers = {
 
 const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
+/** The running analysis of each store; a new one aborts it. */
+const running = new WeakMap<StateStore, AbortController>();
+
 /**
  * Analyses the upload and keeps the store up to date: progress while running, then the result or
  * an error message (ADR-011 A5: the legacy app stopped silently). With an app folder only that
- * app and what it uses, else all source files as before. Never rejects.
+ * app and what it uses, else all source files as before. A new analysis aborts the running one,
+ * whose progress, result and error are dropped (the title leads back to the upload while an
+ * analysis runs). Never rejects.
  */
 export const runAnalysis = async (
     project: ProjectFiles,
@@ -30,6 +35,10 @@ export const runAnalysis = async (
     analyzers: Partial<Analyzers> = {}
 ): Promise<void> => {
     const { analyzeProject, analyzeWorkspace } = { ...defaultAnalyzers, ...analyzers };
+    running.get(store)?.abort();
+    const controller = new AbortController();
+    running.set(store, controller);
+    const { signal } = controller;
     store.set(analysisAtom, {
         status: 'running',
         progress: 0,
@@ -41,17 +50,27 @@ export const runAnalysis = async (
     store.set(componentIdAtom, undefined);
 
     const options = {
-        onProgress: (progress: number) =>
-            store.set(analysisAtom, state => ({ ...state, progress })),
+        signal,
+        onProgress: (progress: number) => {
+            if (!signal.aborted) {
+                store.set(analysisAtom, state => ({ ...state, progress }));
+            }
+        },
     };
     const startedAt = performance.now();
     try {
         const result = await (appDir === undefined
             ? analyzeProject(project.sources, options)
             : analyzeWorkspace(project, { appDir }, options));
+        if (signal.aborted) {
+            return;
+        }
         recordDuration('analysis', performance.now() - startedAt);
         store.set(analysisAtom, { status: 'done', progress: undefined, result, error: undefined });
     } catch (error) {
+        if (signal.aborted) {
+            return;
+        }
         store.set(analysisAtom, {
             status: 'error',
             progress: undefined,

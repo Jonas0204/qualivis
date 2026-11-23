@@ -104,6 +104,57 @@ describe('runAnalysis', () => {
         expect(store.get(viewModeAtom)).toBe('upload');
     });
 
+    it('aborts a running analysis when a new one starts and keeps only the new result', async () => {
+        const store = createStore();
+        const states = recordAnalysisStates(store);
+        const newResult = { ...fakeResult };
+        let finishOld: () => void = () => {};
+        let oldSignal: AnalyzeAsyncOptions['signal'];
+        const slow = (_files: readonly SourceFile[], options?: AnalyzeAsyncOptions) =>
+            new Promise<AnalysisResult>(resolve => {
+                oldSignal = options?.signal;
+                finishOld = () => {
+                    options?.onProgress?.(100);
+                    resolve(fakeResult);
+                };
+            });
+        const fast = async (_files: readonly SourceFile[], options?: AnalyzeAsyncOptions) => {
+            options?.onProgress?.(100);
+            return newResult;
+        };
+
+        const old = runAnalysis(project, undefined, store, { analyzeProject: slow });
+        await runAnalysis(project, undefined, store, { analyzeProject: fast });
+        finishOld();
+        await old;
+
+        expect(oldSignal?.aborted).toBe(true);
+        expect(store.get(analysisAtom).result).toBe(newResult);
+        expect(states.map(state => [state.status, state.progress])).toEqual([
+            ['running', 0],
+            ['running', 0],
+            ['running', 100],
+            ['done', undefined],
+        ]);
+    });
+
+    it('drops the error of an aborted analysis', async () => {
+        const store = createStore();
+        let failOld: () => void = () => {};
+        const failing = () =>
+            new Promise<AnalysisResult>((_resolve, reject) => {
+                failOld = () => reject(new Error('Analysis aborted'));
+            });
+
+        const old = runAnalysis(project, undefined, store, { analyzeProject: failing });
+        await runAnalysis(project, undefined, store, { analyzeProject: async () => fakeResult });
+        failOld();
+        await old;
+
+        expect(store.get(analysisAtom).status).toBe('done');
+        expect(store.get(viewModeAtom)).toBe('graph');
+    });
+
     it('analyses the mini fixture with the real core', async () => {
         const store = createStore();
 

@@ -27,9 +27,28 @@ export type AnalysisResult = {
 export type AnalyzeAsyncOptions = {
     /** Called with the cumulated progress in percent (0..100), like the legacy progress bar. */
     onProgress?: (percent: number) => void;
+    /** An AbortSignal: once aborted, the analysis stops at the next file and rejects. */
+    signal?: { readonly aborted: boolean };
 };
 
-const yieldToHost = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+/**
+ * Work between two yields, about one frame: the page can draw the progress bar and handle input
+ * without waiting after every file. The legacy app waited with `setTimeout(0)` after every file
+ * (data.service.ts:51,224), which browsers stretch to at least 4 ms once timeouts nest.
+ */
+const yieldBudgetMs = 16;
+
+/** A message to itself runs after the waiting tasks of the page, without the 4 ms of a timeout. */
+const yieldToHost = () =>
+    new Promise<void>(resolve => {
+        const { port1, port2 } = new MessageChannel();
+        port1.addEventListener('message', () => {
+            port1.close();
+            resolve();
+        });
+        port1.start();
+        port2.postMessage(undefined);
+    });
 
 /** Keeps files with components or a default export pointing to a file (data.service.ts:59-66). */
 const filterFileMap = (fileMap: FileMap): FileMap =>
@@ -107,8 +126,9 @@ export const analyzeProject = (files: readonly SourceFile[]): AnalysisResult => 
 };
 
 /**
- * Same result as `analyzeProject`, but yields to the host after every file and reports the
- * cumulated progress (2 calls per component file, the last one ≈ 100). Rejects on syntax errors.
+ * Same result as `analyzeProject`, but yields to the host before the first file and then about
+ * once per frame, and reports the cumulated progress (2 calls per component file, the last one
+ * ≈ 100). Rejects on syntax errors and when `signal` is aborted.
  */
 export const analyzeProjectAsync = async (
     files: readonly SourceFile[],
@@ -116,9 +136,16 @@ export const analyzeProjectAsync = async (
 ): Promise<AnalysisResult> => {
     const steps = pipeline(files);
     let progress = 0;
+    let yieldedAt = Number.NEGATIVE_INFINITY;
     let step = steps.next();
     while (!step.done) {
-        await yieldToHost();
+        if (Date.now() - yieldedAt >= yieldBudgetMs) {
+            await yieldToHost();
+            yieldedAt = Date.now();
+        }
+        if (options.signal?.aborted) {
+            throw new Error('Analysis aborted');
+        }
         progress += step.value;
         options.onProgress?.(progress);
         step = steps.next();

@@ -100,6 +100,19 @@ describe('analyzeProjectAsync', () => {
         expect(progress.at(-1)).toBeCloseTo(100, 9);
     });
 
+    it('stops at the next file and rejects when its signal is aborted', async () => {
+        const controller = new AbortController();
+        const progress: number[] = [];
+        const analysis = analyzeProjectAsync([...nonComponentFiles, app, child], {
+            signal: controller.signal,
+            onProgress: p => progress.push(p),
+        });
+        controller.abort();
+
+        await expect(analysis).rejects.toThrow('Analysis aborted');
+        expect(progress).toEqual([]);
+    });
+
     it('rejects on a syntax error', async () => {
         await expect(
             analyzeProjectAsync([{ path: '/p/src/Broken.js', code: 'const = ;' }])
