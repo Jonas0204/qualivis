@@ -1,5 +1,5 @@
+import { Progress } from 'common-components';
 import { useAtomValue } from 'jotai';
-import { Progress } from '../../../../common-components';
 import { GraphPage } from '../features/graph/GraphPage';
 import { UploadView } from '../features/upload/UploadView';
 import { analysisProgressAtom } from '../state/analysisAtoms';

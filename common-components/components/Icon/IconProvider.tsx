@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useMemo } from 'react';
+import { type ReactNode, useContext } from 'react';
 import { type IconSet, IconSetContext } from './iconSet';
 
 export type IconProviderProps = { icons: IconSet; children: ReactNode };
@@ -9,6 +9,5 @@ export type IconProviderProps = { icons: IconSet; children: ReactNode };
  */
 export const IconProvider = ({ icons, children }: IconProviderProps) => {
     const outer = useContext(IconSetContext);
-    const merged = useMemo(() => ({ ...outer, ...icons }), [outer, icons]);
-    return <IconSetContext value={merged}>{children}</IconSetContext>;
+    return <IconSetContext value={{ ...outer, ...icons }}>{children}</IconSetContext>;
 };

@@ -10,8 +10,8 @@ is yours to change), but without Tailwind or Radix.
 ## Use
 
 ```tsx
-import '../../common-components/theme.css'; // once, globally
-import { Button, Dialog, Field, Input } from '../../common-components';
+import 'common-components/theme.css'; // once, globally
+import { Button, Dialog, Field, Input } from 'common-components'; // alias in apps/web
 
 <Field label="App folder">{props => <Input {...props} />}</Field>
 ```

@@ -1,5 +1,5 @@
 import type { VisualIcon } from '@qualivis/core';
-import { Alert } from '../../../../../common-components';
+import { Alert } from 'common-components';
 
 const variantOf = { warn: 'warning', error: 'danger' } as const;
 

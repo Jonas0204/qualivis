@@ -15,8 +15,12 @@ export default defineConfig({
         }),
     ],
     resolve: {
-        // Patched legacy deps still require('path'); give them the same POSIX module (ADR-005).
-        alias: { path: fileURLToPath(import.meta.resolve('path-browserify')), ...reactAlias },
+        alias: {
+            // Patched legacy deps still require('path'); give them the same POSIX module (ADR-005).
+            path: fileURLToPath(import.meta.resolve('path-browserify')),
+            'common-components': fileURLToPath(new URL('../../common-components', import.meta.url)),
+            ...reactAlias,
+        },
     },
     optimizeDeps: {
         // Babel reads process.env flags when it loads. The build replaces process.env with {}, but

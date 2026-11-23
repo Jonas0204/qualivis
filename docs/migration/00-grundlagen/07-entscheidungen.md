@@ -104,12 +104,13 @@ kleine Hooks auf (Beispiel `useMediaQuery`). Der React Compiler 1.0 ist stabil u
 beim Bauen. `@vitejs/plugin-react` 6 bietet ihn über Babel (stabil) oder Oxc (experimentell) an.
 **Entscheidung (Nutzer, 22.11.2026):** Babel-Weg: `babel-plugin-react-compiler` 1.0.0 über
 `@rolldown/plugin-babel` 0.2.4 und `@babel/core` 7.29.13 (Babel 7 wie ADR-004), eingebunden mit
-`reactCompilerPreset()` in `vite.config.ts` und `vitest.config.ts`. `packages/core` ist
+`reactCompilerPreset()` in `vite.config.ts`, das `vitest.config.ts` übernimmt. `packages/core` ist
 ausgenommen (keine Komponenten).
 **Folgen:** Neuer Code schreibt kein `useCallback`/`useMemo`/`React.memo` nur zur Stabilität.
 Bestehende Stellen werden beim nächsten Anfassen entfernt, sofern Tests und Verhalten gleich
 bleiben. Komponenten und Hooks müssen die Rules of React einhalten, sonst überspringt der Compiler
-sie still. Bauen und Tests laufen etwas langsamer (Babel-Durchlauf).
+sie still; `reactCompiler.test.ts` prüft das für App und `common-components/`. Übersprungen werden
+`Tooltip` und `Popover` (sie geben ihrem Auslöser eine Ref), dort bleibt `useCallback`. Bauen und Tests laufen etwas langsamer (Babel-Durchlauf).
 
 ### ADR-021 Graph-Ansicht: imperative Szene, React nur für Struktur
 **Kontext:** GraphView vereinte Modell, Layout, Kamera, Interaktion und Zeichnen (391 Zeilen) und

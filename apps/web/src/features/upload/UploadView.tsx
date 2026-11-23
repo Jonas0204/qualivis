@@ -1,7 +1,7 @@
 import { findAppCandidates, type ProjectFiles, type WorkspacePackage } from '@qualivis/core';
+import { Icon } from 'common-components';
 import { useAtomValue, useStore } from 'jotai';
 import { type ChangeEvent, type CSSProperties, type FocusEvent, useState } from 'react';
-import { Icon } from '../../../../../common-components';
 import { errorText } from '../../lib/errorText';
 import { useMediaQuery } from '../../lib/useMediaQuery';
 import { analysisErrorAtom } from '../../state/analysisAtoms';

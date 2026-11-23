@@ -10,7 +10,7 @@
         {
             "name": "web",
             "runtimeExecutable": "pnpm",
-            "runtimeArgs": ["--filter", "@qualivis/web", "preview", "--port", "4173"],
+            "runtimeArgs": ["start"],
             "port": 4173
         },
         {

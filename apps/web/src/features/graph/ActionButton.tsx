@@ -1,4 +1,4 @@
-import { Button, Icon, Tooltip } from '../../../../../common-components';
+import { Button, Icon, Tooltip } from 'common-components';
 
 type ActionButtonProps = { tooltip: string; icon: string; onClick: () => void };
 

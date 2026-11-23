@@ -1,7 +1,7 @@
 import { qualityMetrics, type View } from '@qualivis/core';
+import { Select, type SelectOption, Toggle, Tooltip } from 'common-components';
 import { useAtom } from 'jotai';
 import type { CSSProperties } from 'react';
-import { Select, type SelectOption, Toggle, Tooltip } from '../../../../../common-components';
 import { componentIdAtom, fullScreenAtom } from '../../state/viewAtoms';
 import { ActionButton } from './ActionButton';
 import { StopButton } from './StopButton';

@@ -1,6 +1,6 @@
 import type { View } from '@qualivis/core';
+import { Icon, IconProvider } from 'common-components';
 import type { CSSProperties } from 'react';
-import { Icon, IconProvider } from '../../../../../common-components';
 import { type GraphIconName, graphIcons } from './icons/graphIcons';
 
 type LegendProps = { view: View };

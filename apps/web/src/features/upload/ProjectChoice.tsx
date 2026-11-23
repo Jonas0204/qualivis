@@ -1,6 +1,6 @@
 import type { WorkspacePackage } from '@qualivis/core';
+import { Button, Card, Field, Select } from 'common-components';
 import { useState } from 'react';
-import { Button, Card, Field, Select } from '../../../../../common-components';
 import styles from './ProjectChoice.module.css';
 
 type ProjectChoiceProps = {

@@ -1,4 +1,4 @@
-import type { IconSet } from '../../../../../../common-components';
+import type { IconSet } from 'common-components';
 import { NodeShape } from '../canvas/NodeShape';
 import { FunctionIcon } from './FunctionIcon';
 import { LinkIcon } from './LinkIcon';

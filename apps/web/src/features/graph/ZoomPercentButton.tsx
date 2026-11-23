@@ -1,5 +1,5 @@
+import { Button, Tooltip } from 'common-components';
 import { useSyncExternalStore } from 'react';
-import { Button, Tooltip } from '../../../../../common-components';
 import { countEvent } from '../../lib/perfStats';
 import type { Store } from './scene/store';
 

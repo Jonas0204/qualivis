@@ -1,5 +1,5 @@
+import { Button } from 'common-components';
 import { useSetAtom } from 'jotai';
-import { Button } from '../../../../common-components';
 import { viewModeAtom } from '../state/viewAtoms';
 import styles from './Toolbar.module.css';
 

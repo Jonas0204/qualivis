@@ -1,6 +1,6 @@
 import { metricRows } from '@qualivis/core';
+import { Accordion } from 'common-components';
 import { useAtomValue } from 'jotai';
-import { Accordion } from '../../../../../common-components';
 import { selectionAtom } from '../../state/selectionAtoms';
 import { MetricExplanation } from './MetricExplanation';
 import { MetricSummary } from './MetricSummary';

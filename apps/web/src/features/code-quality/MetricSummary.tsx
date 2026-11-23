@@ -1,5 +1,5 @@
 import type { MetricRow } from '@qualivis/core';
-import { Meter, type MeterVariant } from '../../../../../common-components';
+import { Meter, type MeterVariant } from 'common-components';
 import styles from './MetricSummary.module.css';
 
 const variantOf: Record<MetricRow['level'], MeterVariant> = {
