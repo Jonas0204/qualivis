@@ -1,14 +1,12 @@
-import { metricRows } from '@qualivis/core';
 import { Accordion } from 'common-components';
 import { useAtomValue } from 'jotai';
-import { selectionAtom } from '../../state/selectionAtoms';
+import { selectedMetricRowsAtom } from '../../state/selectionAtoms';
 import { MetricExplanation } from './MetricExplanation';
 import { MetricSummary } from './MetricSummary';
 
-/** The metrics of a report; a click on one opens its explanation (ADR-011 A23). */
+/** The metrics of the selected node; a click on one opens its explanation (ADR-011 A23). */
 export const MetricList = () => {
-    const selectedNode = useAtomValue(selectionAtom)?.[0];
-    const rows = selectedNode ? metricRows(selectedNode) : [];
+    const rows = useAtomValue(selectedMetricRowsAtom);
     return rows.length === 0 ? null : (
         <Accordion
             items={rows.map(row => ({

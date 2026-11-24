@@ -1,11 +1,11 @@
 // Copied from legacy/angular/src/app/interfaces.ts (Settings) and
-// legacy/angular/src/app/services/settings.service.ts:9-19 (defaults).
+// legacy/angular/src/app/services/settings.service.ts:9-19 (defaults); `flowLayout` was `colaLayout` there.
 export type Settings = {
     text?: boolean;
     fade?: boolean;
     highlightIndirectNodes?: boolean;
     fullScreen?: boolean;
-    colaLayout?: boolean;
+    flowLayout?: boolean;
     nodeSizesBasedOnMetrics?: boolean;
     autoZoom?: boolean;
     currentSizeMetricErrorHighlighting?: boolean;
@@ -17,7 +17,7 @@ export const defaultSettings: Required<Settings> = {
     fade: true,
     highlightIndirectNodes: true,
     fullScreen: false,
-    colaLayout: true,
+    flowLayout: true,
     nodeSizesBasedOnMetrics: true,
     autoZoom: true,
     currentSizeMetricErrorHighlighting: false,

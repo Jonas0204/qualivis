@@ -5,7 +5,7 @@ import { renderWithState } from '../../test/renderWithState';
 import { initial } from '../../test/TestProvider';
 import { App } from '../App';
 
-const running: AnalysisState = { ...initialAnalysisState, status: 'running', progress: 40 };
+const running: AnalysisState = { ...initialAnalysisState, progress: 40 };
 
 describe('App', () => {
     it('shows the progress bar in the graph view while the analysis runs', () => {

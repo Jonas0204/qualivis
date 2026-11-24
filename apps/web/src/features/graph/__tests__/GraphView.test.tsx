@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../lib/perfStats';
 import { analysisAtom } from '../../../state/analysisAtoms';
 import { selectionAtom } from '../../../state/selectionAtoms';
-import { componentIdAtom, fullScreenAtom } from '../../../state/viewAtoms';
+import { componentIdAtom, fullScreenAtom, showResultAtom } from '../../../state/viewAtoms';
 import { doneAnalysis } from '../../../test/doneAnalysis';
 import { fakeLayout } from '../../../test/fakeLayout';
 import { loadFixture } from '../../../test/fixtures';
@@ -348,7 +348,7 @@ describe('GraphView', () => {
         // Another engine keeps the zoom it has, not the saved one.
         pan(svg() as Element, 10, 0);
         const [old, current] = layout.engines.slice(-2);
-        rerender({ ...defaultSettings, colaLayout: false });
+        rerender({ ...defaultSettings, flowLayout: false });
         expect(layout.last().method).toBe('force');
         expect(zoom()).toEqual({ ...fitted, x: 77.5 });
         // The old engine stops; the new one goes on with the same node objects.
@@ -414,7 +414,7 @@ describe('GraphView', () => {
         });
         expect(store.get(selectionAtom)).toBeNull();
 
-        act(() => store.set(analysisAtom, doneAnalysis(result)));
+        act(() => store.set(showResultAtom, result));
 
         expect(store.get(selectionAtom)?.map(node => node.id)).toContain(appId);
     });

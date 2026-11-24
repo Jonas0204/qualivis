@@ -9,7 +9,7 @@ Funktion aufgerufen wurde, oder spiegeln den Code nur wider.
 | Gut | Schlecht |
 |---|---|
 | „Knoten mit `sloc.physical = 170` (Schwelle 200) bekommt `warn = true` und Icon `warning/warn`“ | „`getNodeIcons` wurde einmal aufgerufen“ |
-| „Klick auf ‚Save‘ speichert `colaLayout: false` in `localStorage['qualivis.settings']`“ | „`setState` wurde mit X aufgerufen“ |
+| „Klick auf ‚Save‘ speichert `flowLayout: false` in `localStorage['qualivis.settings']`“ | „`setState` wurde mit X aufgerufen“ |
 | „Nach Doppelklick auf ‚App‘ zeigt der Graph 11 Knoten und die URL enthält `?id=`“ | Snapshot der ganzen Seite |
 
 Ein Test pro beobachtbarem Verhalten, nicht pro Codepfad. Offensichtlichen Programmfluss
@@ -69,7 +69,7 @@ Regeln:
    andere Startwerte brauchen einen neuen Store, kein erneutes Rendern.
 3. Geprüft wird, was der Nutzer sieht (Rollen, Texte, Attribute), und mit `store.get(…)` der
    gespeicherte Zustand, nicht interne Funktionsaufrufe.
-4. Reine Atom-Logik (abgeleitete Atome, Schreib-Atome, `runAnalysis(files, store)`) braucht kein
+4. Reine Atom-Logik (abgeleitete Atome, Schreib-Atome, `runAnalysis(project, appDir, store)`) braucht kein
    React: `const store = createStore(); store.set(…); expect(store.get(…))…`.
 5. `atomWithStorage` schreibt beim Hydrieren in `localStorage`. Deshalb leert `src/test/setup.ts` ab
    P07-S01 nach jedem Test auch `localStorage`.

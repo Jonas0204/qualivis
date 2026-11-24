@@ -12,7 +12,6 @@ import { useGraphModel } from './model/useGraphModel';
 import type { CameraMeasure } from './scene/camera';
 import type { LabelMeasure } from './scene/labels';
 import { useFitOnFullScreen, useGraphScene } from './scene/useGraphScene';
-import { useSelectComponentFile } from './useSelectComponentFile';
 import './graph.css';
 
 /** The settings of the graph; full screen is an atom of its own until the settings come (P07). */
@@ -57,7 +56,6 @@ export const GraphView = ({
         shown,
     });
     useFitOnFullScreen(scene);
-    useSelectComponentFile(viewGraph);
     // G15: cluster colours; the legacy app kept them on when the view changed.
     const [showCluster, setShowCluster] = useState(false);
 

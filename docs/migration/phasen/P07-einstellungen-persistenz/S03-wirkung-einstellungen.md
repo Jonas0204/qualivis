@@ -13,7 +13,7 @@ Vollbild-Wechsel → nur „Zoom to fit“).
 
 | Einstellung | Wirkung | Prüfbar durch |
 |---|---|---|
-| `colaLayout` | Fluss-Layout: d3-force mit Fluss-Regeln (an) / reines Kraft-Layout (aus) | Komponententest mit Engine-Spion |
+| `flowLayout` | Fluss-Layout: d3-force mit Fluss-Regeln (an) / reines Kraft-Layout (aus) | Komponententest mit Engine-Spion |
 | `hideOverlappingLabels` | Label-Kollision an/aus | `scene/__tests__/labels.test.ts`, GraphView-Test (G18) |
 | `fade` | Ausblenden bei Klick/Strg+Hover an/aus | `scene/__tests__/fade.test.ts`, GraphView-Test (G1, G6) |
 | `highlightIndirectNodes` | Indirekte Knoten bleiben sichtbar + `#fafafa`-Füllung | Test |
@@ -30,7 +30,7 @@ Vollbild-Wechsel → nur „Zoom to fit“).
 2. `GraphView` bekommt die Einstellungen bisher als Prop `settings` (Standard `defaultSettings`)
    und reicht sie an `GraphCanvas` (Darstellung) und über `useGraphScene` an die Szene weiter
    (`scene.configure`, Layout-Schlüssel `layoutKey`). Die Prop durch `settingsAtom` ersetzen und
-   fehlende Wirkungen nachziehen. Offen seit vor dem Umbau: Wechselt `colaLayout` bei einer ruhend
+   fehlende Wirkungen nachziehen. Offen seit vor dem Umbau: Wechselt `flowLayout` bei einer ruhend
    wiederhergestellten Ansicht, bekommt die neue Engine `restore: { running: false }`, endet sofort
    und legt nicht neu aus; `restore` nur für ein neu gezeigtes Modell übergeben (`GraphScene.startRun`).
 3. Je Zeile der Tabelle ein Verhaltenstest (jsdom, Fake-Engine; Einstellung per

@@ -75,7 +75,6 @@ describe('UploadView', () => {
             initialValues: [
                 initial(analysisAtom, {
                     ...initialAnalysisState,
-                    status: 'error',
                     error: 'Analysis failed: Unexpected token (3:4)',
                 }),
             ],

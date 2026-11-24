@@ -12,9 +12,9 @@ export type LayoutOptions = Omit<ForceLayoutOptions, 'flow' | 'gridCollide'> & {
 /** The layout method; the graph knows only this key, so a new method changes only `layout/`. */
 export type LayoutKey = 'force' | 'flow';
 
-/** The method of the settings: "Vertical flow layout" (`colaLayout`) adds the flow rules. */
-export const layoutKey = ({ colaLayout }: Required<Pick<Settings, 'colaLayout'>>): LayoutKey =>
-    colaLayout ? 'flow' : 'force';
+/** The method of the settings: "Vertical flow layout" (`flowLayout`) adds the flow rules. */
+export const layoutKey = ({ flowLayout }: Required<Pick<Settings, 'flowLayout'>>): LayoutKey =>
+    flowLayout ? 'flow' : 'force';
 
 export type LayoutFactory = (method: LayoutKey, options: LayoutOptions) => LayoutEngine;
 

@@ -1,4 +1,4 @@
-import { buildViewModel, graphSettings, type VisualIcon } from '@qualivis/core';
+import { buildViewModel, graphSettings, metricRows, type VisualIcon } from '@qualivis/core';
 import { atom } from 'jotai';
 import { analysisResultAtom } from './analysisAtoms';
 import {
@@ -11,6 +11,15 @@ import {
 
 /** The selected nodes; null when nothing is selected, as in the legacy app. */
 export const selectionAtom = atom<NodeSelection[] | null>(null);
+
+/** The node the code quality panel shows: the first selected one. */
+export const selectedNodeAtom = atom(get => get(selectionAtom)?.[0]);
+
+/** The metric bars of that node. */
+export const selectedMetricRowsAtom = atom(get => {
+    const node = get(selectedNodeAtom);
+    return node ? metricRows(node) : [];
+});
 
 /** Ids of the selected nodes. */
 export const selectedIdsAtom = atom<ReadonlySet<string>>(

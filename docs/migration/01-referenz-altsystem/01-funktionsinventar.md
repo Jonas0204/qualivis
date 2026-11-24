@@ -118,7 +118,7 @@ Dialog „Settings“, 480 px breit. Schalter (Label links, Schalter rechts), in
 
 | Label (exakt) | Schlüssel | Standard |
 |---|---|---|
-| Vertical flow layout | `colaLayout` | `true` |
+| Vertical flow layout | `colaLayout` (neu: `flowLayout`) | `true` |
 | Hide overlapping labels | `hideOverlappingLabels` | `true` |
 | Fade out disconnected nodes on selection | `fade` | `true` |
 | Show indirect connected nodes (eingerückt 16 px) | `highlightIndirectNodes` | `true` |

@@ -33,12 +33,13 @@ e2e/ (@qualivis/e2e, Playwright, separat installierbar) · tools/ (Node-Skripte 
    `{ path: string; code: string }`.)
 2. `apps/web` importiert aus `core` **nur** über `@qualivis/core` (Paket-Einstieg), nie über
    tiefe Pfade wie `@qualivis/core/src/legacy/...`.
-3. Innerhalb von `apps/web`: `ui/` kennt keine Fachbegriffe (keine Imports aus `features/` oder
-   `state/`), damit die Bausteine wiederverwendbar bleiben. Features dürfen andere Features nutzen,
-   wenn ein größeres Feature ein kleineres braucht (wie eine Komponente eine andere) – aber **ohne
-   Zyklen** (A importiert B und B importiert A ist verboten). Was mehrere Features ohne fachliche
-   Zuordnung brauchen, gehört nach `lib/` oder `ui/`. (Die Bachelorarbeit fordert keine strengere
-   Trennung; Ziel ist Modularität ohne Übertreibung.)
+3. Die Bausteine in `common-components/` kennen keine Fachbegriffe (keine Imports aus `apps/` oder
+   `packages/`) und bleiben so wiederverwendbar. Innerhalb von `apps/web`: Features dürfen andere
+   Features nutzen, wenn ein größeres Feature ein kleineres braucht (wie eine Komponente eine
+   andere) – aber **ohne Zyklen** (A importiert B und B importiert A ist verboten). Was mehrere
+   Features ohne fachliche Zuordnung brauchen, gehört nach `lib/`, UI-Bausteine nach
+   `common-components/`. (Die Bachelorarbeit fordert keine strengere Trennung; Ziel ist Modularität
+   ohne Übertreibung.)
 4. Regel 1 und 2 erzwingen TypeScript und pnpm: `core` hat `lib` ohne `dom` und kein React als
    Abhängigkeit (pnpm legt nur deklarierte Pakete in `node_modules`), und `exports` in
    `packages/core/package.json` gibt nur den Paket-Einstieg frei – tiefe Importe lösen nicht auf.
@@ -54,7 +55,7 @@ e2e/ (@qualivis/e2e, Playwright, separat installierbar) · tools/ (Node-Skripte 
   `06-teststrategie.md` §2); reine Atom-Tests nutzen `createStore()` + `store.set(...)`
   → keine globalen Singletons im Test.
 - Aktionen mit mehreren Schritten (z. B. Analyse starten) sind normale Funktionen, die den `store`
-  bekommen (`runAnalysis(files, store)`), oder Schreib-Atome – beides testbar ohne React.
+  bekommen (`runAnalysis(project, appDir, store)`), oder Schreib-Atome – beides testbar ohne React.
 
 ## 4. Persistenz
 

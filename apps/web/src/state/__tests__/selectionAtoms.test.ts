@@ -4,7 +4,14 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
 import { analysisAtom } from '../analysisAtoms';
-import { deselectAtom, selectFileAtom, selectionAtom, selectNodeAtom } from '../selectionAtoms';
+import {
+    deselectAtom,
+    selectedMetricRowsAtom,
+    selectedNodeAtom,
+    selectFileAtom,
+    selectionAtom,
+    selectNodeAtom,
+} from '../selectionAtoms';
 
 let mini: AnalysisResult;
 
@@ -86,6 +93,24 @@ describe('selectionAtom', () => {
         const selection = store.get(selectionAtom);
         expect(selection?.map(each => each.id)).toEqual(['/mini/src/components/Header.js#Header']);
         expect(selection?.[0]?.icons?.map(icon => icon.icon)).toContain('device_hub');
+    });
+
+    it('shows the first selected node and its metrics', () => {
+        const store = createStore();
+        expect(store.get(selectedNodeAtom)).toBeUndefined();
+        expect(store.get(selectedMetricRowsAtom)).toEqual([]);
+
+        const report = {
+            cyclomatic: 3,
+            paramCount: 0,
+            sloc: { physical: 34 },
+            halstead: { difficulty: 34, bugs: 0.4 },
+        };
+        store.set(selectionAtom, [{ id: 'a', type: 'innerFunction', report }, { id: 'b' }]);
+
+        expect(store.get(selectedNodeAtom)?.id).toBe('a');
+        const rows = store.get(selectedMetricRowsAtom);
+        expect(rows.find(({ id }) => id === 'sloc.physical')?.value).toBe(34);
     });
 
     it('clears the selection to null', () => {

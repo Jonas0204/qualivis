@@ -4,7 +4,7 @@ import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
 import type { StateStore } from '../../state/StateProvider';
 import { deselectAtom } from '../../state/selectionAtoms';
-import { componentIdAtom, viewModeAtom } from '../../state/viewAtoms';
+import { componentIdAtom, showResultAtom, viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {
     /** The old way: all source files to the legacy core. */
@@ -39,12 +39,7 @@ export const runAnalysis = async (
     const controller = new AbortController();
     running.set(store, controller);
     const { signal } = controller;
-    store.set(analysisAtom, {
-        status: 'running',
-        progress: 0,
-        result: undefined,
-        error: undefined,
-    });
+    store.set(analysisAtom, { progress: 0, result: undefined, error: undefined });
     // The legacy app navigates to /graph right away and shows the progress bar there.
     store.set(viewModeAtom, 'graph');
     store.set(componentIdAtom, undefined);
@@ -68,13 +63,12 @@ export const runAnalysis = async (
             return;
         }
         recordDuration('analysis', performance.now() - startedAt);
-        store.set(analysisAtom, { status: 'done', progress: undefined, result, error: undefined });
+        store.set(showResultAtom, result);
     } catch (error) {
         if (signal.aborted) {
             return;
         }
         store.set(analysisAtom, {
-            status: 'error',
             progress: undefined,
             result: undefined,
             error: `Analysis failed: ${errorText(error)}`,

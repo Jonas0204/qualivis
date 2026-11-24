@@ -3,7 +3,7 @@ import { useStore } from 'jotai';
 import { useEffect } from 'react';
 import { type PerfSnapshot, perfSnapshot, resetPerfStats } from '../lib/perfStats';
 import { round } from '../lib/round';
-import { analysisAtom } from '../state/analysisAtoms';
+import { analysisAtom, analysisStatus } from '../state/analysisAtoms';
 import type { StateStore } from '../state/StateProvider';
 import { viewGraphAtom } from '../state/viewAtoms';
 
@@ -165,7 +165,7 @@ const createDebugConsole = (store: StateStore): DebugConsole & { dispose: () => 
                     cores: navigator.hardwareConcurrency,
                     usedHeapMb: heap && round(heap.usedJSHeapSize / 2 ** 20),
                 },
-                analysis: { status: analysis.status, ...graphSizes(analysis.result) },
+                analysis: { status: analysisStatus(analysis), ...graphSizes(analysis.result) },
                 view: viewGraph
                     ? {
                           view: viewGraph.view,

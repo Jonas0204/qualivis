@@ -4,7 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
 import { analysisAtom } from '../analysisAtoms';
-import { componentIdAtom, fullScreenAtom, viewGraphAtom, viewModeAtom } from '../viewAtoms';
+import { selectionAtom, selectNodeAtom } from '../selectionAtoms';
+import {
+    componentIdAtom,
+    fullScreenAtom,
+    showResultAtom,
+    viewGraphAtom,
+    viewModeAtom,
+} from '../viewAtoms';
 
 describe('viewAtoms', () => {
     it('starts on the upload view with no component selected and not in full screen', () => {
@@ -20,6 +27,60 @@ describe('viewAtoms', () => {
         store.set(componentIdAtom, 'src/App.js');
         expect(store.get(viewModeAtom)).toBe('graph');
         expect(store.get(componentIdAtom)).toBe('src/App.js');
+    });
+});
+
+describe('the selection of a component view (N10)', () => {
+    const app = '/mini/src/App.js#App';
+    const result = analyzeProject(loadFixture('mini'));
+
+    const storeWithResult = () => {
+        const store = createStore();
+        store.set(showResultAtom, result);
+        return store;
+    };
+    const selectedIds = (store: ReturnType<typeof createStore>) =>
+        store.get(selectionAtom)?.map(({ id }) => id);
+
+    it('is the file of the component, set together with the view', () => {
+        const store = storeWithResult();
+        const seen: unknown[] = [];
+        store.sub(viewGraphAtom, () => seen.push(selectedIds(store)));
+
+        store.set(componentIdAtom, app);
+
+        expect(seen).toEqual([[app]]);
+    });
+
+    it('is the file of the component when the result comes later', () => {
+        const store = createStore();
+        store.set(componentIdAtom, app);
+        expect(selectedIds(store)).toBeUndefined();
+
+        store.set(showResultAtom, result);
+
+        expect(selectedIds(store)).toEqual([app]);
+    });
+
+    it('stays when the view is left or set again', () => {
+        const store = storeWithResult();
+        store.set(componentIdAtom, app);
+        store.set(selectNodeAtom, { id: 'render' });
+
+        store.set(componentIdAtom, app);
+        expect(selectedIds(store)).toEqual(['render']);
+
+        store.set(componentIdAtom, undefined);
+        expect(selectedIds(store)).toEqual(['render']);
+    });
+
+    it('stays for an unknown component, which shows the app view', () => {
+        const store = storeWithResult();
+        store.set(selectNodeAtom, { id: 'a' });
+
+        store.set(componentIdAtom, '/mini/src/Nope.js#Nope');
+
+        expect(selectedIds(store)).toEqual(['a']);
     });
 });
 

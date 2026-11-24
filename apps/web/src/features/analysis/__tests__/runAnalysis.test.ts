@@ -8,7 +8,7 @@ import {
 } from '@qualivis/core';
 import { createStore } from 'jotai';
 import { describe, expect, it, vi } from 'vitest';
-import { type AnalysisState, analysisAtom } from '../../../state/analysisAtoms';
+import { type AnalysisState, analysisAtom, analysisStatus } from '../../../state/analysisAtoms';
 import { selectionAtom, selectNodeAtom } from '../../../state/selectionAtoms';
 import { componentIdAtom, viewModeAtom } from '../../../state/viewAtoms';
 import { loadFixture } from '../../../test/fixtures';
@@ -44,7 +44,7 @@ describe('runAnalysis', () => {
 
         await runAnalysis(project, undefined, store, { analyzeProject });
 
-        expect(states.map(state => [state.status, state.progress])).toEqual([
+        expect(states.map(state => [analysisStatus(state), state.progress])).toEqual([
             ['running', 0],
             ['running', 50],
             ['running', 100],
@@ -85,7 +85,7 @@ describe('runAnalysis', () => {
             expect.anything()
         );
         expect(analyzeProject).not.toHaveBeenCalled();
-        expect(states.map(state => [state.status, state.progress])).toEqual([
+        expect(states.map(state => [analysisStatus(state), state.progress])).toEqual([
             ['running', 0],
             ['running', 100],
             ['done', undefined],
@@ -99,7 +99,6 @@ describe('runAnalysis', () => {
         await runAnalysis(project, undefined, store, { analyzeProject });
 
         expect(store.get(analysisAtom)).toEqual({
-            status: 'error',
             progress: undefined,
             result: undefined,
             error: 'Analysis failed: Unexpected token (3:4)',
@@ -133,7 +132,7 @@ describe('runAnalysis', () => {
 
         expect(oldSignal?.aborted).toBe(true);
         expect(store.get(analysisAtom).result).toBe(newResult);
-        expect(states.map(state => [state.status, state.progress])).toEqual([
+        expect(states.map(state => [analysisStatus(state), state.progress])).toEqual([
             ['running', 0],
             ['running', 0],
             ['running', 100],
@@ -154,8 +153,21 @@ describe('runAnalysis', () => {
         failOld();
         await old;
 
-        expect(store.get(analysisAtom).status).toBe('done');
+        expect(analysisStatus(store.get(analysisAtom))).toBe('done');
         expect(store.get(viewModeAtom)).toBe('graph');
+    });
+
+    it('selects the file of a component view opened during the analysis (N10)', async () => {
+        const store = createStore();
+        const mini = loadFixture('mini');
+
+        // The back button of the browser, while the analysis runs.
+        const running = runAnalysis({ sources: mini, configs: [] }, undefined, store);
+        store.set(componentIdAtom, '/mini/src/App.js#App');
+        expect(store.get(selectionAtom)).toBeNull();
+        await running;
+
+        expect(store.get(selectionAtom)?.map(node => node.id)).toContain('/mini/src/App.js#App');
     });
 
     it('analyses the mini fixture with the real core', async () => {
@@ -163,9 +175,9 @@ describe('runAnalysis', () => {
 
         await runAnalysis({ sources: loadFixture('mini'), configs: [] }, undefined, store);
 
-        const { status, result } = store.get(analysisAtom);
-        expect(status).toBe('done');
-        expect(result?.appGraph.nodes).toHaveLength(8);
+        const state = store.get(analysisAtom);
+        expect(analysisStatus(state)).toBe('done');
+        expect(state.result?.appGraph.nodes).toHaveLength(8);
     });
 
     it('analyses app web-a of the monorepo fixture with the real core', async () => {

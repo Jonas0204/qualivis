@@ -6,7 +6,7 @@ import type { Shown } from '../model/graphModel';
 import { GraphScene, type SceneEnv, type SceneOptions } from './GraphScene';
 
 type GraphSceneInput = SceneEnv & {
-    options: SceneOptions & { colaLayout: boolean };
+    options: SceneOptions & { flowLayout: boolean };
     /** Undefined without a graph. */
     shown: Shown | undefined;
 };

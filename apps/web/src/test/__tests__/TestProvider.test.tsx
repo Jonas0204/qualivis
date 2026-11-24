@@ -41,7 +41,7 @@ describe('TestProvider', () => {
     });
 
     it('works with hooks and derived atoms', () => {
-        const running = { ...initialAnalysisState, status: 'running' as const, progress: 50 };
+        const running = { ...initialAnalysisState, progress: 50 };
         const { result, store } = renderHookWithState(() => useAtomValue(analysisProgressAtom), {
             initialValues: [initial(analysisAtom, running)],
         });

@@ -33,7 +33,7 @@ describe('reactMethods', () => {
 describe('defaultSettings', () => {
     it('matches the legacy defaults', () => {
         expect(defaultSettings).toEqual({
-            colaLayout: true,
+            flowLayout: true,
             hideOverlappingLabels: true,
             fade: true,
             highlightIndirectNodes: true,
