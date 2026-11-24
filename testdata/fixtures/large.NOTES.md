@@ -45,4 +45,4 @@ byte.
 ## Expected analysis
 
 `analyzeProject` over the folder as `/large/<path>`: 1,500 nodes (1,428 function and 72 class
-components) and 6,532 links in the app graph, no console errors. It takes about 30 s in Node.
+components) and 6,532 links in the app graph, no console errors. It takes about 4 s in Node.

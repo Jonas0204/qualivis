@@ -32,6 +32,10 @@ sollen auf Windows und macOS dasselbe liefern.
 `path-browserify` 1.0.1 ist Nodes `path.posix`, als npm-Paket für Browser verpackt (MIT, keine
 Abhängigkeiten). Dieselbe Implementierung läuft in Node (Tests, CLI) und im Browser – kein kopierter
 Code im Repo. Der alte Browser-Build nutzte das vergleichbare Polyfill `path@0.12.7`.
+Die projektweiten Werte rechnet seit 24.11.2026 `analysis/basicMetrics/projectMetrics.ts` mit
+demselben Pfad-Modul: gleiches Ergebnis, aber ohne die n² Pfadvergleiche und n³ Schritte der
+Bibliothek. Einziger Unterschied: Im Report steht `settings.skipCalculation: true` statt `false`,
+weil die Bibliothek diese Werte überspringt; G1 erwartet das.
 **Folgen:** Ergebnisse sind betriebssystemunabhängig. Der Spike nutzte eine wortgleiche Portierung
 von Nodes POSIX-Code; dass `path-browserify` dasselbe liefert, bestätigt G1.
 

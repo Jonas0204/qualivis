@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'vitest';
-import { analyzeProject } from '../../src/index';
+import { analyzeProject, type EscomplexReport } from '../../src/index';
 import { expectGoldenEqual } from './compare';
 import { loadFixture, readGolden, repoRoot } from './loadFixture';
 
@@ -20,11 +20,10 @@ describe.each(fixtures)('G1 analysis golden master: %s', fixture => {
     writeFileSync(join(out, 'appgraph.json'), JSON.stringify(result.appGraph, null, 2));
 
     it('reproduces the escomplex report', () => {
-        expectGoldenEqual(
-            result.report,
-            readGolden(fixture, 'legacy-report.json'),
-            `${fixture} report`
-        );
+        const golden = readGolden(fixture, 'legacy-report.json') as EscomplexReport;
+        // The library skips the project metrics, the core calculates them itself (ADR-005).
+        const settings = { ...(golden.settings as object), skipCalculation: true };
+        expectGoldenEqual(result.report, { ...golden, settings }, `${fixture} report`);
     });
     it('reproduces the file map (components, component graphs, per-node reports)', () => {
         const golden = readGolden(fixture, 'legacy-filemap.json');

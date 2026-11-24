@@ -1,0 +1,111 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`project metrics > are empty or 0 without modules 1`] = `
+{
+  "adjacencyList": [],
+  "changeCost": 0,
+  "coreSize": 0,
+  "errors": [],
+  "firstOrderDensity": 0,
+  "moduleAverage": {
+    "maintainability": 0,
+    "methodAverage": {
+      "cyclomatic": 0,
+      "cyclomaticDensity": 0,
+      "halstead": {
+        "bugs": 0,
+        "difficulty": 0,
+        "effort": 0,
+        "length": 0,
+        "operands": {
+          "distinct": 0,
+          "total": 0,
+        },
+        "operators": {
+          "distinct": 0,
+          "total": 0,
+        },
+        "time": 0,
+        "vocabulary": 0,
+        "volume": 0,
+      },
+      "paramCount": 0,
+      "sloc": {
+        "logical": 0,
+        "physical": 0,
+      },
+    },
+  },
+  "modules": [],
+  "visibilityList": [],
+}
+`;
+
+exports[`project metrics > contain the averages of the modules 1`] = `
+{
+  "maintainability": 159.01,
+  "methodAverage": {
+    "cyclomatic": 1.333,
+    "cyclomaticDensity": 133.333,
+    "halstead": {
+      "bugs": 0.002,
+      "difficulty": 0.5,
+      "effort": 5.503,
+      "length": 2.667,
+      "operands": {
+        "distinct": 1.667,
+        "total": 1.667,
+      },
+      "operators": {
+        "distinct": 1,
+        "total": 1,
+      },
+      "time": 0.306,
+      "vocabulary": 2.667,
+      "volume": 5.837,
+    },
+    "paramCount": 1,
+    "sloc": {
+      "logical": 0.667,
+      "physical": 1.333,
+    },
+  },
+}
+`;
+
+exports[`project metrics > cover the medium fixture 1`] = `
+{
+  "changeCost": 4.02,
+  "coreSize": 20.93,
+  "firstOrderDensity": 0.537,
+  "moduleAverage": {
+    "maintainability": 129.023,
+    "methodAverage": {
+      "cyclomatic": 1.359,
+      "cyclomaticDensity": 56.782,
+      "halstead": {
+        "bugs": 0.019,
+        "difficulty": 2.704,
+        "effort": 313.563,
+        "length": 14.466,
+        "operands": {
+          "distinct": 5.851,
+          "total": 7.44,
+        },
+        "operators": {
+          "distinct": 4.097,
+          "total": 7.026,
+        },
+        "time": 17.42,
+        "vocabulary": 9.948,
+        "volume": 56.655,
+      },
+      "paramCount": 1.303,
+      "sloc": {
+        "logical": 4.153,
+        "physical": 9.606,
+      },
+    },
+  },
+}
+`;

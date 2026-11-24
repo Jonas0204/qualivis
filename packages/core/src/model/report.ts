@@ -12,10 +12,11 @@ export type MetricReport = {
     [key: string]: unknown;
 };
 
-/** Full escomplex project report (only `modules` is used by the app). */
+/** Full escomplex project report (the app only uses `modules`, without `dependencies`). */
 export type EscomplexReport = {
     modules: Array<{
         srcPath: string;
+        dependencies: Array<{ path: string }>;
         methods: MetricReport[];
         classes: Array<MetricReport & { name: string; methods: MetricReport[] }>;
         [key: string]: unknown;

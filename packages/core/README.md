@@ -42,8 +42,10 @@ thresholds and settings are exported as well (`qualityMetrics`, `defaultSettings
 The analysis is the one of the legacy Angular app "Component Graph", copied 1:1 to
 [src/legacy](src/legacy/README.md). The golden test G1 (`pnpm test:parity`) proves that report,
 file map and app graph are identical to the legacy build for the test projects in
-`testdata/fixtures/`. Babel 7.29 parses the code, typhonjs-escomplex-project 0.1 computes the
-metrics; two of its old dependencies are patched (`patches/`).
+`testdata/fixtures/` (except `settings.skipCalculation` of the report). Babel 7.29 parses the code,
+typhonjs-escomplex-project 0.1 computes the metrics of the files (those of the whole project:
+`src/analysis/basicMetrics/projectMetrics.ts`); two of its old dependencies are patched
+(`patches/`).
 
 ## License
 
