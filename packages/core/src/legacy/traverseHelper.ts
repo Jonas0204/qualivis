@@ -1,6 +1,7 @@
 import type { NodePath } from '@babel/traverse';
 import _babelTraverse from '@babel/traverse';
 import * as t from '@babel/types';
+import { findByPathStart } from '../analysis/findByPathStart';
 import { cjsDefault } from '../analysis/interop';
 import type { AstWithPath, Import } from '../model/fileMap';
 import type { Graph, Link } from '../model/graph';
@@ -574,11 +575,12 @@ export function getComponentFileFromImportPath(
 
   const filePath = importPath.includes('.') ? importPath : importPath + '.';
 
-  let file = asts.find(componentFile => componentFile.srcPath.startsWith(filePath));
+  // ADR-011 A30: keeps what it found
+  let file = findByPathStart(asts, filePath, componentFile => componentFile.srcPath);
 
   if (!file) {
     const indexPath = importPath + '/index.';
-    file = asts.find(componentFile => componentFile.srcPath.startsWith(indexPath));
+    file = findByPathStart(asts, indexPath, componentFile => componentFile.srcPath);
   }
 
   return file;

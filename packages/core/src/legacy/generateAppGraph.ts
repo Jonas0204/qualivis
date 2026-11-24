@@ -1,3 +1,4 @@
+import { findByPathStart } from '../analysis/findByPathStart';
 import type { FileMap, Import } from '../model/fileMap';
 import type { FileWithPath } from '../model/files';
 import type { Graph, Node } from '../model/graph';
@@ -11,6 +12,7 @@ export function generateAppGraph(
 ): Graph | undefined {
   const nodes: Node[] = [];
   const links = [];
+  const fileNames = Object.keys(fileMap);
 
   for (const [fileName, file] of Object.entries(fileMap)) {
     if (!file.components) {
@@ -57,7 +59,8 @@ export function generateAppGraph(
           return;
         }
 
-        if (!Object.keys(fileMap).find(name => name.startsWith(dependency.source))) {
+        // ADR-011 A30: keeps what it found
+        if (!findByPathStart(fileNames, dependency.source, name => name)) {
           // console.warn('Dependency not found:', dependency);
           return;
         }
@@ -130,11 +133,12 @@ function getCompleteFilePath(importPath: string, fileName: string, componentFile
   const hasExtension = importPath.includes('.');
   const filePath = hasExtension ? importPath : importPath + '.';
 
-  let file = componentFiles.find(componentFile => componentFile.path.startsWith(filePath));
+  // ADR-011 A30: keeps what it found
+  let file = findByPathStart(componentFiles, filePath, componentFile => componentFile.path);
 
   if (!file && !hasExtension) {
     const indexPath = importPath + '/index.';
-    file = componentFiles.find(componentFile => componentFile.path.startsWith(indexPath));
+    file = findByPathStart(componentFiles, indexPath, componentFile => componentFile.path);
   }
 
   if (!file && importPath.startsWith('/')) {

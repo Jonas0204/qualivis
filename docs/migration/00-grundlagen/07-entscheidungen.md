@@ -47,7 +47,7 @@ Drop in beliebiger Reihenfolge. Reihenfolge beeinflusst Layout und Cluster.
 auf Strings). Der Legacy-Capture füttert dieselbe Reihenfolge.
 **Folgen:** Gleiche Eingabe → gleiches Ergebnis, unabhängig von Browser und Betriebssystem.
 
-### ADR-011 Bewusste Abweichungen vom Altsystem (UI; im Kern nur A26)
+### ADR-011 Bewusste Abweichungen vom Altsystem (UI; im Kern nur A26 und A30)
 | # | Altsystem | Neu | Grund |
 |---|---|---|---|
 | A1 | Deep-Link `?id=` geht beim Neuladen verloren (N4) | Deep-Link funktioniert | offensichtlicher Fehler |
@@ -79,6 +79,7 @@ auf Strings). Der Legacy-Capture füttert dieselbe Reihenfolge.
 | A27 | Lässt sich eine Datei nicht lesen, passiert sichtbar nichts; ein Upload ohne Quelldatei zeigt eine leere Graph-Seite | Die Upload-Ansicht zeigt eine Meldung, es startet keine Analyse | Bedienbarkeit (Nutzerentscheidung 23.11.2026) |
 | A28 | Nach dem Laden eines neuen Projekts zeigt das Code-Quality-Panel weiter den Knoten des alten | Eine neue Analyse leert die Auswahl | Fehler des Altsystems (Nutzerentscheidung 23.11.2026) |
 | A29 | Der Dateifilter (U7) liest auch `.git`. Ein Branch namens `fix.ts` liegt dort als Datei `.git/refs/heads/fix.ts` und gilt als Quellcode; beginnt sein Commit-Hash mit einer Ziffer, bricht meist die ganze Analyse ab | Der Upload überspringt Pfade mit einem Ordner `.git` und betritt ihn beim Hineinziehen nicht; der Filter im Kern bleibt unverändert | Fehler beim Einlesen, nicht Teil der Berechnung; spart außerdem das Auflisten von oft tausenden Dateien (Nutzerentscheidung 23.11.2026) |
+| A30 | Jeder Import sucht seine Datei in der ganzen Dateiliste, auch wenn viele Dateien dasselbe importieren | Jede Antwort wird gemerkt (`analysis/findByPathStart.ts`); Ergebnis und Meldungen bleiben gleich. Ausnahme von R5 in `legacy/traverseHelper.ts` und `generateAppGraph.ts` | `large` 3,7 s → 2,5 s (Nutzerentscheidung 24.11.2026) |
 
 Die Golden-Tests sind von A8, A9 und A11 nicht betroffen (sie nutzen Standardeinstellungen und Klicks
 im Graph).

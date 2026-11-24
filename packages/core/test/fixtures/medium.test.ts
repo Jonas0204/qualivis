@@ -3,7 +3,7 @@ import { analyzeProject } from '../../src/index';
 import { loadFixture } from '../golden/loadFixture';
 
 // The numbers of testdata/fixtures/medium.NOTES.md, which come from the plan of the generator, not
-// from the analysis. `large` would take about 4 s.
+// from the analysis. `large` would take about 3 s.
 describe('analysis of a project with several hundred components', () => {
     beforeEach(() => {
         vi.spyOn(console, 'error').mockImplementation(() => {});

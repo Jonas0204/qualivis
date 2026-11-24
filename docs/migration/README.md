@@ -117,7 +117,7 @@ Anmeldung macht **der Nutzer selbst** (`gh auth login`); der Assistent fasst kei
   (oder der Nutzer führt ihn aus). Blockiert der Hook des Nutzers einen Befehl: melden, nie umgehen
   (kein anderes Werkzeug, kein Skript).
 - **R5 – Kern unverändert.** Code in `packages/core/src/legacy/` bekommt keine Logikänderungen. Erlaubt:
-  Importpfade, Typen, `!`, Casts, dokumentierte Anpassungen (bisher eine: ADR-011 A26). Golden G1/G2 muss immer grün sein.
+  Importpfade, Typen, `!`, Casts, dokumentierte Anpassungen (bisher zwei: ADR-011 A26 und A30). Golden G1/G2 muss immer grün sein.
 - **R7 – Keine neuen Abhängigkeiten** außerhalb des Catalogs ohne Zustimmung (Paket, Zweck, Version,
   Lizenz, Abhängigkeiten, Alternativen nennen). Keine `minimumReleaseAgeExclude`-Einträge.
 - **R8 – Tests prüfen Verhalten** (`06-teststrategie.md` §1). Tests nicht abschwächen oder löschen.
