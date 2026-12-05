@@ -43,7 +43,7 @@ Grundlagen und `STATUS.md`.
 | P05.5 | eingeschoben (ohne Meilenstein): **erledigt**; Karten entfernt |
 | P06 | **erledigt** (M3): Panels, Auswahl, Drill-down, URL; Karten entfernt |
 | [P07-einstellungen-persistenz](phasen/P07-einstellungen-persistenz/README.md) | Einstellungen, Persistenz, Hinweise (M4) |
-| [P08-haertung](phasen/P08-haertung/README.md) | Typen, Worker, A11y, Sicherheit, Performance (M5) |
+| [P08-haertung](phasen/P08-haertung/README.md) | Typen, Code-Splitting, A11y, Sicherheit, Performance (M5) |
 | [P09-e2e-paritaet](phasen/P09-e2e-paritaet/README.md) | Playwright, automatisierte Parität (M6) |
 | [P10-core-paket-cli](phasen/P10-core-paket-cli/README.md) | Paket-Build (privat), CLI, Eigenprüfung (M7) |
 | [P11-abschluss](phasen/P11-abschluss/README.md) | Doku, Babel 8 (M8) |

@@ -190,8 +190,9 @@ weil der Browser dort die Bilder drosselt; sie ist bei sichtbarem Fenster nachzu
 
 ### A7. Offen
 
-- Vor dem Graph steht die Seite bei 1.500 Dateien einmal etwa 20 s; vermutlich die Analyse im
-  Haupt-Thread (P08-S04), nicht geprüft.
+- Vor dem Graph stand die Seite bei 1.500 Dateien einmal etwa 20 s; vermutlich die Projektwerte von
+  escomplex. Seit deren Ersatz (ADR-005) dauert der längste Block der Analyse in Node etwa 0,75 s; im
+  Browser nicht nachgemessen.
 - ADR-011-Eintrag für die Abweichung der gebündelten Kanten.
 - Die Layout-Positionen großer Graphen sind wegen der anderen Paar-Reihenfolge der
   Gitter-Kollision nicht ziffergleich zu d3; die Regel ist dieselbe.

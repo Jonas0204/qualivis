@@ -37,17 +37,17 @@ Erkenntnisse aus `STATUS.md` (Abweichungen, offene Punkte) einarbeiten, mit dem 
 - Zusätzlich gezielte Unit-Tests für `isReturningJSX`, `getAbsolutePath`, `getMaxJSXNesting`,
   `mergeAliasesWithOriginals`, `extractFileTree` mit kleinen ASTs.
 
-## S04 – Analyse im Web Worker, Code-Splitting (M)
-- `features/analysis/analysis.worker.ts` (`new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' })`),
-  Nachrichten `{ type: 'analyze', files }` → `{ type: 'progress', percent }` / `{ type: 'done', result }` /
-  `{ type: 'error', message }`. `runAnalysis` nutzt den Worker, Fallback ohne Worker (Tests/jsdom).
-  Der Monorepo-Weg (P05.5, `analyzeWorkspaceAsync` mit `ProjectFiles` und `appDir`) läuft ebenfalls
-  im Worker, samt Auswahl und Umschreiben; Messwerte von `qualivis.info()` als Ausgangswert (RI14).
-- Kern nur im Worker laden → Haupt-Bundle deutlich kleiner (Spike: 1,72 MB gesamt). Ziel: Haupt-Chunk
-  < 300 KB gzip (Ausgangswert nach P04: ein Chunk, 1,31 MB, gzip 329,7 kB; Vite warnt ab 500 kB).
-  Ergebnis messen und notieren.
-- **Abnahme:** UI bleibt während der Analyse von `realworld` bedienbar (Fortschrittsbalken animiert),
-  Ergebnis identisch (G1 über Worker-Pfad im E2E-Test).
+## S04 – Code-Splitting (M)
+- Kein Web Worker für die Analyse (Nutzerentscheidung 24.11.2026): `large` braucht in Node etwa 2,5 s,
+  längster Block ohne Pause etwa 0,75 s; der Fortschrittsbalken läuft im Haupt-Thread mit. Das Layout
+  großer Graphen rechnet weiter ein Worker (S09).
+- Die Analyse (Parser, traverse, escomplex) erst beim Analysieren laden (`import()`) → Haupt-Bundle
+  deutlich kleiner. Die Oberfläche importiert Konstanten und Regeln statisch aus `@qualivis/core`;
+  dafür braucht die Analyse einen eigenen Einstieg des Pakets (`03-architektur.md` §2, Regel 2).
+  Ziel: Haupt-Chunk < 300 KB gzip (Ausgangswert nach P04: ein Chunk, 1,31 MB, gzip 329,7 kB; Vite
+  warnt ab 500 kB). Ergebnis messen und notieren.
+- **Abnahme:** Ergebnis identisch (G1); der Fortschrittsbalken bewegt sich während der Analyse von
+  `realworld`.
 
 ## S05 – Fehlerbehandlung (S)
 - Kern: Option `onFileError?: (path, error) => 'skip' | 'throw'` (Standard `'throw'` = Altverhalten),
@@ -147,8 +147,9 @@ Erkenntnisse aus `STATUS.md` (Abweichungen, offene Punkte) einarbeiten, mit dem 
   - Schritt noch schneller: Nach der Gitter-Kollision braucht die Abstoßung (Barnes-Hut von d3)
     den größten Teil der Schrittzeit. Sie selbst zu schreiben wären etwa 100 Zeilen für etwa
     doppelte Geschwindigkeit. Angehen, wenn 2.000+ Knoten es brauchen.
-  - Vor dem Graph steht die Seite bei 1.500 Dateien einmal etwa 20 s (ein langes Bild);
-    vermutlich die Analyse im Haupt-Thread (S04), nicht geprüft.
+  - Vor dem Graph stand die Seite bei 1.500 Dateien einmal etwa 20 s (ein langes Bild);
+    vermutlich die Projektwerte von escomplex. Seit deren Ersatz (ADR-005) dauert der längste
+    Block der Analyse in Node etwa 0,75 s; im Browser nicht nachgemessen.
   - Das Layout (`forceLayout.ts`) startet eine wiederhergestellte, noch laufende Ansicht mit
     alpha 1 neu statt mit dem alten Wert; seit dem Ersatz von WebCola gilt das auch für das
     Fluss-Layout.
