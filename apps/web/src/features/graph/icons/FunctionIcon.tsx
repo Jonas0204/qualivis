@@ -9,7 +9,7 @@ type FunctionIconProps = {
 
 /**
  * An inner function as symbol. In the component view, JSX functions are nodes; the others keep the
- * preview colours of the app view, as in the legacy legend, in node size.
+ * preview colours of the app view, in node size.
  */
 export const FunctionIcon = ({ special, returnsJSX, component }: FunctionIconProps) =>
     component && returnsJSX ? (

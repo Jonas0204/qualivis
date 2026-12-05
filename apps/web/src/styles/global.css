@@ -1,4 +1,4 @@
-/* Same base rules as legacy src/styles.scss, plus the app background and text colour. */
+/* Base rules, the app background and the text colour. */
 html,
 body {
     height: 100%;
@@ -11,9 +11,9 @@ body {
     color: var(--colorText);
 }
 
-/* Not `inherit` as in the legacy app: every element would depend on the style of its parent, and
+/* Not `inherit`: every element would depend on the style of its parent, and
    when the layout moves a node of the graph, the browser would compute the style of all its
-   children again, in every frame (P08-S09: 480 ms instead of 3 ms with 700 nodes). */
+   children again, in every frame (480 ms instead of 3 ms with 700 nodes). */
 *,
 *::before,
 *::after {

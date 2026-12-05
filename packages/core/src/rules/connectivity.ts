@@ -1,8 +1,7 @@
-// Port of the fading rules of GraphComponent.createFading (legacy graph.component.ts:733-804) and of
-// removeNode (1050-1056).
+// Which nodes and links stay visible when fading to a node, and the graph without removed nodes.
 import type { Graph } from '../model/graph';
 
-/** The ends of a link; the legacy app compared the node objects, the ids are unique in a graph. */
+/** The ends of a link; the ids are unique in a graph. */
 export type LinkEnds = { source: { id: string }; target: { id: string } };
 
 /** Ids of the nodes connected to a node, each once. */
@@ -40,8 +39,7 @@ const reachedFrom = (
 /**
  * Nodes linked to `nodeId`: sources of its incoming links, targets of its outgoing links and, with
  * `indirect`, every node reached from the outgoing ones along outgoing links (breadth-first,
- * without `nodeId` and without the outgoing nodes). The legacy lists could hold a node twice; only
- * membership counts, so here each id is listed once.
+ * without `nodeId` and without the outgoing nodes). Each id is listed once.
  */
 export const connectedNodes = (
     nodeId: string,
@@ -78,7 +76,7 @@ export const isLinkHighlighted = (
     link.target.id === focusId ||
     (outgoingAndIndirect.has(link.source.id) && outgoingAndIndirect.has(link.target.id));
 
-/** The graph without the nodes and their links (Ctrl+click, legacy removeNode). */
+/** The graph without the nodes and their links (Ctrl+click). */
 export const withoutNodes = (graph: Graph, nodeIds: readonly string[]): Graph => {
     if (nodeIds.length === 0) {
         return graph;

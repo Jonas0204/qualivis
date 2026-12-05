@@ -1,4 +1,3 @@
-// Port of GraphComponent.generateCluster (legacy graph.component.ts:323-368).
 import { jLouvain } from 'jlouvain';
 import type { Node } from '../model/graph';
 
@@ -15,8 +14,8 @@ const louvainId = (id: string): string => (id === 'constructor' ? '_constructor'
 
 /**
  * Louvain clusters of the functions in a component view: `clusters[node.id]` is the cluster
- * number or undefined. `hasCluster` is computed per call (ADR-011 A4; the legacy app never reset
- * it, quirk V3). Without any link jLouvain finds nothing, and there are no clusters.
+ * number or undefined. `hasCluster` is computed per call. Without any link jLouvain finds
+ * nothing, and there are no clusters.
  */
 export const computeClusters = (
     nodes: readonly ClusterNode[],

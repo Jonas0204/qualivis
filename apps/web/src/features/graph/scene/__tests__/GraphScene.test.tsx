@@ -83,7 +83,7 @@ describe('GraphScene with a large graph', () => {
         expect(layout.last().options).toMatchObject({ width: 400, height: 300 });
     });
 
-    it('draws only what is in sight while the layout runs, and everything at the end (P08-S09)', () => {
+    it('draws only what is in sight while the layout runs, and everything at the end', () => {
         const { layout, shown, lines } = drawLarge();
         const allLines = lines().split('M').length;
 

@@ -9,7 +9,7 @@ import {
     type SelectableNode,
 } from './selection';
 
-/** The selected nodes; null when nothing is selected, as in the legacy app. */
+/** The selected nodes; null when nothing is selected. */
 export const selectionAtom = atom<NodeSelection[] | null>(null);
 
 /** The node the code quality panel shows: the first selected one. */
@@ -27,7 +27,7 @@ export const selectedIdsAtom = atom<ReadonlySet<string>>(
 );
 
 /**
- * Icons of the nodes of the app graph by id, for a file selected in the file tree (ADR-011 A9).
+ * Icons of the nodes of the app graph by id, for the components of a selected file.
  * The icons do not depend on the size metric, so the default one is enough.
  */
 const appIconsAtom = atom(get => {
@@ -48,7 +48,7 @@ const appIconsAtom = atom(get => {
 });
 
 /**
- * Selects one node (legacy DataService.selectNode): a node of the graph, or the function of a
+ * Selects one node: a node of the graph, or the function of a
  * preview circle.
  */
 export const selectNodeAtom = atom(null, (get, set, node: SelectableNode) => {
@@ -59,7 +59,7 @@ export const selectNodeAtom = atom(null, (get, set, node: SelectableNode) => {
     set(selectionAtom, [createNodeSelection(node)]);
 });
 
-/** Selects all components of a file (legacy DataService.selectFile). */
+/** Selects all components of a file. */
 export const selectFileAtom = atom(null, (get, set, fileName: string) => {
     const result = get(analysisResultAtom);
     set(
@@ -70,7 +70,7 @@ export const selectFileAtom = atom(null, (get, set, fileName: string) => {
     );
 });
 
-/** Clears the selection (legacy DataService.deselectNodes sets null). */
+/** Clears the selection (null). */
 export const deselectAtom = atom(null, (_get, set) => {
     set(selectionAtom, null);
 });

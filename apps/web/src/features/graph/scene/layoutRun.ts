@@ -26,7 +26,7 @@ export type RunContext = {
 /**
  * One layout run of a shown graph, from `start` to `stop`: the engine and the fading. A new graph
  * or another engine is a new run. It bundles the ticks of the engine into one write per animation
- * frame, so that a layout frame renders nothing (P08-S09), and records the times for
+ * frame, so that a layout frame renders nothing, and records the times for
  * qualivis.info().
  */
 export class LayoutRun {
@@ -136,7 +136,7 @@ export class LayoutRun {
         this.context.links.write(area);
     }
 
-    /** While a large graph is laid out, only what is in sight is drawn (P08-S09). */
+    /** While a large graph is laid out, only what is in sight is drawn. */
     private area(): Rect | undefined {
         const { running, sight } = this.context;
         return running.get() && runsInWorker(this.shown.model.nodes) ? sight() : undefined;

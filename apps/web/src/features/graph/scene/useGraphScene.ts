@@ -40,8 +40,8 @@ export const useGraphScene = ({ options, shown, ...env }: GraphSceneInput): Grap
 };
 
 /**
- * G13: switching full screen fits the graph in, also without "Auto zoom" (legacy settings
- * subscription, graph.component.ts:90-93). After the commit, when the area has its new size.
+ * Switching full screen fits the graph in, also without "Auto zoom". After the commit, when the
+ * area has its new size.
  */
 export const useFitOnFullScreen = (scene: Pick<GraphScene, 'zoomToFit'>): void => {
     const fullScreen = useAtomValue(fullScreenAtom);

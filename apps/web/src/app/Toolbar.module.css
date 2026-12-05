@@ -1,4 +1,4 @@
-/* Top bar of the app (legacy app.component: sticky toolbar with the title) */
+/* Top bar of the app: sticky toolbar with the title */
 .toolbar {
     position: sticky;
     top: 0;

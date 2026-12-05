@@ -13,8 +13,8 @@ export type WorkspaceChoice = { appDir: string };
 
 /**
  * Analyses one app of a monorepo: the files the app reaches (selectAppFiles), with
- * every resolvable import rewritten to a relative path with extension, through the unchanged
- * legacy core. The file map then gets the original code back; the lines are the same, so the
+ * every resolvable import rewritten to a relative path with extension, through the analysis.
+ * The file map then gets the original code back; the lines are the same, so the
  * source ranges still fit. onProgress covers the analysis only.
  */
 export const analyzeWorkspaceAsync = async (

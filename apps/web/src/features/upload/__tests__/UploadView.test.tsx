@@ -104,7 +104,7 @@ describe('UploadView', () => {
         expect(queryByRole('combobox', { name: 'App folder' })).toBeNull();
     });
 
-    it('logs and shows a read error and analyses nothing (ADR-011 A27)', async () => {
+    it('logs and shows a read error and analyses nothing', async () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
         const { user, input, findByRole, queryByRole } = drawUpload();
 
@@ -125,7 +125,7 @@ describe('UploadView', () => {
         expect(queryByRole('alert')).toBeNull();
     });
 
-    it('says so when the upload has no source files and analyses nothing (ADR-011 A27)', async () => {
+    it('says so when the upload has no source files and analyses nothing', async () => {
         const { user, input, findByRole } = drawUpload();
 
         await user.upload(input, [fileWithRelativePath('my-app/README.md', '# App')]);

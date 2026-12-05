@@ -2,9 +2,9 @@
 // here that nothing uses (includeEntryExports in knip.json).
 export type { AnalysisResult, AnalyzeAsyncOptions, SourceFile } from './analysis/analyzeProject';
 export { analyzeProject, analyzeProjectAsync } from './analysis/analyzeProject';
+export { findReport } from './analysis/findReport';
 export { hasSingleComponent } from './analysis/hasSingleComponent';
-export { findReport } from './legacy/findReport';
-export { isComponentFile } from './legacy/isComponentFile';
+export { isComponentFile } from './analysis/isComponentFile';
 export * from './model/clusterColors';
 export type * from './model/fileMap';
 export * from './model/files';

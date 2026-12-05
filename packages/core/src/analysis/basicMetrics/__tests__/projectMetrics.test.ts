@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { loadFixture } from '../../../../test/golden/loadFixture';
-import { isComponentFile } from '../../../legacy/isComponentFile';
-import { parse } from '../../../legacy/parser';
+import { loadFixture } from '../../../../test/loadFixture';
 import { analyzeModules } from '../../escomplex';
+import { isComponentFile } from '../../isComponentFile';
+import { parse } from '../../parser';
 import { stripTypeWrappers } from '../../stripTypeWrappers';
 import type { ProjectReport } from '../projectMetrics';
 

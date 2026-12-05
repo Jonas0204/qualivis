@@ -180,7 +180,7 @@ describe('labelFontSize and linkStrokeWidth', () => {
 });
 
 describe('nextZoomStyle', () => {
-    it('keeps the smaller sizes when zooming out again (V5)', () => {
+    it('keeps the smaller sizes when zooming out again', () => {
         const zoomedIn = nextZoomStyle({}, 4);
         expect(zoomedIn).toEqual({ labelFontSize: 5, linkStrokeWidth: 0.4 });
 

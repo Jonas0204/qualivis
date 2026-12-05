@@ -59,7 +59,7 @@ describe('isExcludedFolder', () => {
 });
 
 describe('findPythonFolders', () => {
-    it('finds a python folder with a Python project below it (ADR-011 A19)', () => {
+    it('finds a python folder with a Python project below it', () => {
         const paths = [
             '/repo/python/server/main.py',
             '/repo/python/server/app/assets/FileLoaderWorker-1a2b3c4d.js',

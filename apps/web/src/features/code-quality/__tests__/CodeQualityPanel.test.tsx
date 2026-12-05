@@ -89,11 +89,11 @@ describe('CodeQualityPanel', () => {
         expect(lines?.getAttribute('aria-valuemax')).toBe('60');
         expect(fillWidth(lines)).toBe(`${(34 / 60) * 100}%`);
         expect(lines?.parentElement?.getAttribute('data-level')).toBe('ok');
-        // The description of the metric (the legacy tooltip of the name) opens its explanation.
+        // The description of the metric opens its explanation.
         expect(
             getByRole('region', { name: 'About Lines of Code' }).querySelector('p')?.textContent
         ).toBe('The number of lines of code including comments.');
-        // The value as the report has it; value/threshold (the legacy tooltip) is the meter text.
+        // The value as the report has it; value/threshold is the meter text.
         expect(getByText('34.286')).toBeTruthy();
         // render has its own thresholds: difficulty 22.5, so 34.286 is over it.
         expect(meters[2]?.getAttribute('aria-valuetext')).toBe('34.286/22.5');
@@ -113,7 +113,7 @@ describe('CodeQualityPanel', () => {
         );
     });
 
-    it('explains a metric with its formula and thresholds on a click on its name (ADR-011 A23)', () => {
+    it('explains a metric with its formula and thresholds on a click on its name', () => {
         const { getByRole, getByText } = drawPanel([renderFunction]);
         const toggle = getByText('Halstead Difficulty').closest('summary');
         const item = toggle?.closest('details');
@@ -169,7 +169,7 @@ describe('CodeQualityPanel', () => {
         expect(getByRole('heading').textContent).toBe('Code Quality A (aggregate)');
     });
 
-    it('shows a file selected in the file tree with the icons of its node (ADR-011 A9)', () => {
+    it('shows a file selected in the file tree with the icons of its node', () => {
         const { getByText, store } = drawPanel(null);
 
         act(() => store.set(selectFileAtom, '/mini/src/components/Header.js'));

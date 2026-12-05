@@ -16,7 +16,7 @@ describe('App', () => {
         expect(getByRole('progressbar').getAttribute('aria-valuenow')).toBe('40');
     });
 
-    it('shows no progress bar in the upload view, like the legacy app', () => {
+    it('shows no progress bar in the upload view', () => {
         const { getByText, queryByRole } = renderWithState(<App />, {
             initialValues: [initial(analysisAtom, running), initial(viewModeAtom, 'upload')],
         });

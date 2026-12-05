@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { loadFixture } from '../../../test/golden/loadFixture';
+import { loadFixture } from '../../../test/loadFixture';
 import { type AnalysisResult, analyzeProjectAsync } from '../../analysis/analyzeProject';
-import { isComponentFile } from '../../legacy/isComponentFile';
+import { isComponentFile } from '../../analysis/isComponentFile';
 import type { Graph } from '../../model/graph';
 import { analyzeWorkspaceAsync } from '../analyzeWorkspace';
 import type { ProjectFiles } from '../projectFiles';
@@ -68,7 +68,7 @@ describe('analyzeWorkspaceAsync in the monorepo fixture', () => {
 });
 
 describe('analyzeProjectAsync with the whole monorepo fixture (old way)', () => {
-    it('gives the "Whole project" expectation of monorepo.NOTES.md (K4, K12)', async () => {
+    it('gives the "Whole project" expectation of monorepo.NOTES.md', async () => {
         const { appGraph }: AnalysisResult = await analyzeProjectAsync(project.sources);
         expect(nodeNames(appGraph)).toEqual([
             'Button',

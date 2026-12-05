@@ -56,7 +56,7 @@ describe('runAnalysis', () => {
         expect(store.get(selectionAtom)).toBeNull();
     });
 
-    it('analyses all source files the old way without an app folder', async () => {
+    it('analyses all source files without an app folder', async () => {
         const analyzeProject = vi.fn(async () => fakeResult);
         const analyzeWorkspace = vi.fn(async () => fakeResult);
 
@@ -157,7 +157,7 @@ describe('runAnalysis', () => {
         expect(store.get(viewModeAtom)).toBe('graph');
     });
 
-    it('selects the file of a component view opened during the analysis (N10)', async () => {
+    it('selects the file of a component view opened during the analysis', async () => {
         const store = createStore();
         const mini = loadFixture('mini');
 

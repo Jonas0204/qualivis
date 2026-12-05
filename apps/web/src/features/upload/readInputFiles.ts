@@ -2,8 +2,8 @@ import type { ProjectFiles } from '@qualivis/core';
 import { toProjectFiles, uploadFileFilter } from './toProjectFiles';
 
 /**
- * Reads the source and config files of a folder selection; paths are `'/' + webkitRelativePath`
- * like the legacy app. Other files are not read. The browser lists the files of excluded folders
+ * Reads the source and config files of a folder selection; paths are `'/' + webkitRelativePath`.
+ * Other files are not read. The browser lists the files of excluded folders
  * anyway; that cannot be prevented here (RI15).
  */
 export const readInputFiles = async (files: FileList | File[]): Promise<ProjectFiles> => {

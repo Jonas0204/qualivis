@@ -127,7 +127,6 @@ describe('GraphCanvas', () => {
                 circle => circle.style.fill
             );
 
-        // Cluster 0 as captured from the legacy app (testdata/golden/mini/legacy-cluster-colors.json).
         expect(fills(draw({ shown: clustered, showCluster: true }))).toEqual([
             'var(--qv-node-fill, rgb(224, 199, 246))',
             'var(--qv-node-fill, var(--qv-graph-component-fill))',

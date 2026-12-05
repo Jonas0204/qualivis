@@ -1,4 +1,4 @@
-/* legacy graph-view.component.scss (:host, .container): graph and side column side by side */
+/* Graph and side column side by side */
 .page {
     display: flex;
     height: 100%;

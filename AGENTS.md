@@ -5,18 +5,18 @@ u. a.). Sie sagt, was du lesen musst und was nicht. Alles Weitere erreichst du �
 
 ## Projekt in drei Sätzen
 
-Qualivis ist der React-Neubau der Angular-App „Component Graph“; das Original liegt unverändert in
-`legacy/angular/`. Gearbeitet wird nur nach dem Migrationsplan in `docs/migration/`: Phasen P01–P11
-(dazu die eingeschobene P05.5) mit nummerierten Schritt-Karten. Analyse-Ergebnisse und Aussehen
-müssen gleich bleiben; der Beweis sind Golden-Daten aus dem alten Build.
+Qualivis zeigt Struktur und Code-Qualität von React-Anwendungen als Graph, ganz im Browser:
+Analyse-Kern `@qualivis/core`, Oberfläche in React 19. Gearbeitet wird nach der Roadmap in
+`docs/roadmap/` (Phasen P07–P11 mit nummerierten Schritt-Karten); der Nutzer darf jederzeit neu
+entscheiden. Snapshots der Testprojekte zeigen jede Änderung am Ergebnis.
 
 ## Leseweg pro Aufgabe (sonst nichts)
 
 1. Diese Datei.
-2. `docs/migration/README.md`, nur Abschnitt „Regeln für die Umsetzung“ (R1–R10).
-3. `docs/migration/STATUS.md`, Tabelle „Schritte“: der Schritt, den der Nutzer nennt, sonst die erste
+2. `docs/README.md`, nur Abschnitt „Regeln für die Umsetzung“ (R1–R8).
+3. `docs/STATUS.md`, Tabelle „Schritte“: der Schritt, den der Nutzer nennt, sonst die erste
    Zeile mit ☐.
-4. Phasen-README `docs/migration/phasen/Pnn-*/README.md` und die Schritt-Karte `Syy-*.md`.
+4. Phasen-README `docs/roadmap/Pnn-*/README.md` und die Schritt-Karte `Syy-*.md`.
 5. Nur die Abschnitte, auf die die Karte unter „Kontext“ verweist (Abkürzungen: Tabelle unten).
    Große Dateien nicht ganz lesen: Überschriften suchen (`grep -n '^#' <datei>`), dann nur den
    Abschnitt lesen.
@@ -24,32 +24,32 @@ müssen gleich bleiben; der Beweis sind Golden-Daten aus dem alten Build.
 
 | Wenn der Schritt … | dann lesen |
 |---|---|
-| Code in `packages/` oder `apps/` schreibt | `docs/migration/00-grundlagen/05-konventionen.md` §1–§7 |
-| Tests schreibt | `docs/migration/00-grundlagen/06-teststrategie.md` §1–§2 |
-| Goldens oder Parität berührt | `testdata/golden/README.md` |
-| Ordner, Pakete oder Importe zwischen Paketen anlegt | `00-grundlagen/03-architektur.md` §2 |
-| Zustand (Jotai) anfasst | `03-architektur.md` §3, `06-teststrategie.md` §2 |
+| Code in `packages/` oder `apps/` schreibt | `docs/grundlagen/05-konventionen.md` §1–§7 |
+| Tests schreibt oder Snapshots ändert | `docs/grundlagen/06-teststrategie.md` §1–§3 |
+| Ordner, Pakete oder Importe zwischen Paketen anlegt | `docs/grundlagen/03-architektur.md` §2 |
+| die Graph-Ansicht anfasst | `03-architektur.md` §3 |
+| Zustand (Jotai) anfasst | `03-architektur.md` §4, `06-teststrategie.md` §2 |
 | UI-Bausteine (Button, Feld, Auswahl, Dialog, Tooltip …) braucht oder baut | `common-components/README.md` |
 
 Richtwert: Die Punkte 1–5 sind zusammen etwa 3.000–5.000 Wörter. Mehr zu lesen kostet Kontext und
 Genauigkeit.
 
-**Nicht lesen:** `pnpm-lock.yaml`, `legacy/angular/yarn.lock`, `legacy/angular/**` außer den Zeilen,
-die die Karte nennt.
-`testdata/golden/**` sind große JSON-Dateien: nie ganz lesen, gezielt suchen oder mit
-`tools/golden/diff-json.mjs` vergleichen.
+**Nicht lesen:** `pnpm-lock.yaml`. `testdata/snapshots/**` sind große JSON-Dateien: nie ganz lesen,
+gezielt suchen oder den Diff ansehen.
 
-## Harte Regeln (Kurzfassung; maßgeblich sind README R1–R10)
+## Harte Regeln (Kurzfassung; maßgeblich sind README R1–R8)
 
 - Änderungen direkt im Arbeitsverzeichnis machen und **uncommittet** lassen. Am Ende melden:
-  Ergebnis, Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag aus der Karte.
+  Ergebnis, Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag (aus der Karte, falls sie
+  einen hat).
 - **Kein** Commit, Push oder Pull Request ohne Anweisung bzw. Nachfrage beim Nutzer. Nie mergen,
   nie Force-Push, keine History-Umschreibung, keine Änderung an Git-Config oder Remotes.
 - **Keine** Installation (`pnpm install`/`pnpm add`) ohne Nachfrage: Befehl, Pakete mit Version
   und Zweck nennen, Zustimmung abwarten.
-- `packages/core/src/legacy/`: keine Logikänderung (R5). Tests nie abschwächen, um grün zu werden (R8).
+- Tests nie abschwächen, um grün zu werden (R6). Ändert sich ein Snapshot, die Änderung erklären
+  und erst nach Prüfung mit `pnpm test:update` übernehmen.
 - Ein Schritt nach dem anderen, nichts auf Vorrat (R1). Bei Widerspruch, Unklarheit oder
-  unerklärlichem Fehler: stoppen, Befund melden, fragen (R9).
+  unerklärlichem Fehler: stoppen, Befund melden, fragen (R7).
 - **Das Repository ist öffentlich.** Keine personenbezogenen Daten (Klarnamen, private
   E-Mail-Adressen, lokale Pfade mit Benutzernamen), keine Secrets, keine Hinweise auf KI, keine
   Session-Links in Dateien, Commits oder PRs.
@@ -60,34 +60,18 @@ die die Karte nennt.
   lokale `CLAUDE.md`.
 - Workflow-Dateien (`.github/workflows/`) nur ändern, wenn die Karte es verlangt, und erst nach
   Nachfrage.
-- Fertig ist ein Schritt nach der Definition of Done (`00-grundlagen/01-ziele-und-scope.md` §5):
-  Akzeptanzkriterien erfüllt, `pnpm check` grün, `STATUS.md` aktualisiert.
+- Fertig ist ein Schritt, wenn die Akzeptanzkriterien erfüllt sind, `pnpm check` grün ist und
+  `STATUS.md` aktualisiert ist.
 
 ## Abkürzungen in den Karten → Datei
 
-Alle Plan-Dateien liegen unter `docs/migration/`.
+Alle Doku-Dateien liegen unter `docs/`.
 
 | In der Karte | Datei |
 |---|---|
-| Funktionsinventar, IDs `U`, `N`, `G`, `F`, `Q`, `S`, `P` + Zahl | `01-referenz-altsystem/01-funktionsinventar.md` |
-| Analyse-Kern §n, Eigenheiten K1–K12 und V1–V6 | `01-referenz-altsystem/02-analyse-kern.md` |
-| Architektur §n, Konventionen §n, Teststrategie §n | `00-grundlagen/03-architektur.md`, `05-konventionen.md`, `06-teststrategie.md` |
-| M0–M8 (Meilensteine) | `00-grundlagen/01-ziele-und-scope.md` §4 |
-| ADR-nnn, ADR-011 A1–A30 (Korrekturen) | `00-grundlagen/07-entscheidungen.md` |
-| O2, O5, O14, O16–O19 (Nutzerentscheidungen ohne ADR), RI1–RI17 (Risiken) | `00-grundlagen/08-risiken-und-offene-punkte.md` |
-| R1–R10 (Regeln) | `README.md`, Abschnitt „Regeln für die Umsetzung“ |
-| Goldens `legacy-*.json` | `testdata/golden/<fixture>/` (Fixtures `mini`, `realworld`) |
-
-**Altcode-Pfade** (nach „Altcode“ oder „Altsystem“, meist unter „Kontext“) sind in den Karten
-gekürzt. Die Zeilenangaben gelten unverändert, denn die Dateien wurden nur verschoben (Stand Commit
-`a071f27`). Pfade unter „Dateien“ sind dagegen neue Dateien im jeweiligen Paket.
-
-- `app.component.*` → direkt in `legacy/angular/src/app/`
-- `xyz.component.ts|html|scss` → `legacy/angular/src/app/components/xyz/`
-- `xyz.service.ts` → `legacy/angular/src/app/services/`
-- `helper/…`, `components/…`, `directives/…`, `constants/…`, `services/…`, `interfaces.ts`,
-  `types.ts` → unter `legacy/angular/src/app/`
-- `src/index.html`, `src/styles.scss`, `src/assets/…` → unter `legacy/angular/`
+| Architektur §n, Konventionen §n, Teststrategie §n | `grundlagen/03-architektur.md`, `05-konventionen.md`, `06-teststrategie.md` |
+| O2, O14, O16–O19 (Entscheidungen und offene Fragen des Nutzers), RI1–RI17 (Risiken) | `grundlagen/07-risiken-und-offene-punkte.md` |
+| R1–R8 (Regeln) | `README.md`, Abschnitt „Regeln für die Umsetzung“ |
 
 ## Befehle
 
@@ -95,24 +79,22 @@ gekürzt. Die Zeilenangaben gelten unverändert, denn die Dateien wurden nur ver
 |---|---|
 | `pnpm check` | Lint (Biome), Typprüfung, ungenutzter Code (knip), alle Tests; vor jeder Übergabe grün |
 | `pnpm format` | formatieren und automatisch behebbare Lint-Fehler beheben |
-| `pnpm test:parity` | nur die Golden-Tests von Kern und Web |
+| `pnpm test:snapshots` | nur die Snapshot-Tests der Testprojekte |
+| `pnpm test:update` | Snapshot-Dateien der Testprojekte nach einer gewollten Änderung neu schreiben, danach den Diff prüfen |
 | `pnpm dev`, `pnpm build` | App starten bzw. bauen |
 | `pnpm start` | App bauen und den fertigen Build lokal starten (schneller als `pnpm dev`, z. B. für Vorführungen) |
 | `pnpm showcase` | Showcase der Basis-UI-Komponenten starten (http://127.0.0.1:5174), mit Umschalter für Hell- und Dunkelmodus |
-| `pnpm legacy:extract`, `pnpm legacy:serve` | alten Build entpacken und lokal starten, nur für Golden-Erfassung (`tools/legacy/README.md`) |
-| `node tools/golden/diff-json.mjs <erwartet.json> <ist.json> [n]` | zeigt die ersten n (Standard 60) Pfade, an denen zwei JSON-Dateien abweichen; Exit 0 gleich, 1 verschieden, 2 Aufruffehler |
 
 ## Wo liegt was
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/migration/` | Plan, `STATUS.md`, Entscheidungen (ADRs) |
+| `docs/` | Grundlagen, Roadmap, `STATUS.md` |
 | `packages/core/` | Analyse-Kern `@qualivis/core` |
 | `apps/web/` | React-App |
 | `common-components/` | Basis-UI-Komponenten mit Hell-/Dunkelmodus und Showcase (kein Paket, siehe unten) |
-| `tools/` | Hilfsprogramme mit Tests: Node-Versionsprüfung, Legacy-Server, Capture-Skript, JSON-Diff, Generator für die Testprojekte `large` und `medium` |
-| `testdata/fixtures/`, `testdata/golden/` | Testprojekte und Referenzdaten aus dem alten Build |
-| `legacy/angular/` | Altsystem, nur lesen |
+| `tools/` | Hilfsprogramme mit Tests: Node-Versionsprüfung, Generator für die Testprojekte `large` und `medium` |
+| `testdata/fixtures/`, `testdata/snapshots/` | Testprojekte und ihre Snapshots |
 
 ## Basis-UI-Komponenten
 
@@ -134,8 +116,8 @@ sind Hinweise und werden vor der Weitergabe selbst geprüft.
 
 ## Pflege der Doku
 
-- Regeln ändern: README R1–R10 und die Kurzfassung oben gemeinsam anpassen.
+- Regeln ändern: README R1–R8 und die Kurzfassung oben gemeinsam anpassen.
 - Neue Kurzverweise in Karten nur, wenn sie in der Abkürzungstabelle stehen.
-- Umgesetztes (Karten, ADRs, Vorlagen, Code-Snippets) wird vor dem PR der Phase entfernt, nach
-  Zustimmung des Nutzers. Es bleibt in der Git-Historie; IDs werden
-  nicht neu vergeben. Am Ende bleiben die Grundlagen und `STATUS.md`.
+- Die Doku beschreibt den heutigen Stand und das Vorhaben, keine Geschichte: Umgesetzte Karten
+  werden vor dem PR der Phase entfernt (nach Zustimmung des Nutzers), überholte Abschnitte
+  gestrichen statt als „entfallen“ markiert. IDs werden nicht neu vergeben.

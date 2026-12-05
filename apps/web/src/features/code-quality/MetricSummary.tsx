@@ -9,12 +9,12 @@ const variantOf: Record<MetricRow['level'], MeterVariant> = {
 };
 
 /**
- * One metric in one line (legacy quality-metric component): name and value over a bar that fills
+ * One metric in one line: name and value over a bar that fills
  * to value / threshold, at most 100 %, green, from 80 % yellow, from 100 % red.
  */
 export const MetricSummary = ({ row }: { row: MetricRow }) => {
     const hasValue = row.value !== undefined && row.value !== null;
-    // Like Angular's interpolation: no text for a value the report lacks.
+    // No text for a value the report lacks.
     const value = hasValue ? String(row.value) : '';
     return (
         <div className={styles.summary} data-level={row.level}>

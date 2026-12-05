@@ -3,12 +3,12 @@ import { useContext } from 'react';
 import { arrowMarker } from '../scene/linkPaths';
 import { GraphDefsContext } from './graphDefsContext';
 
-/** Line of the hatch pattern: twice the circle stroke (legacy createSVG, graph.component.ts:504-506). */
+/** Line of the hatch pattern: twice the circle stroke. */
 const hatchStrokeWidth = Math.max(graphSettings.circleStrokeWidth * 2, 1);
 
 /**
- * Arrow marker of the legend links (LinkIcon) and hatch pattern of class components (legacy
- * graph.component.html:7-26). The ids come from GraphDefsContext.
+ * Arrow marker of the legend links (LinkIcon) and hatch pattern of class components. The
+ * ids come from GraphDefsContext.
  */
 export const GraphDefs = () => {
     const ids = useContext(GraphDefsContext);

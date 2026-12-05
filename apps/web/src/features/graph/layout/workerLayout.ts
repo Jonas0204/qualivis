@@ -31,7 +31,7 @@ const startLayoutWorker = (): LayoutWorker => {
 
 /**
  * The layout engine for large graphs: the simulation runs in a web worker (layoutHost.ts), so its
- * ticks do not wait for the frames of the page and the page stays responsive (P08-S09). The worker
+ * ticks do not wait for the frames of the page and the page stays responsive. The worker
  * sends positions; they go into the nodes here, and the listeners hear of them like of the ticks
  * of the engine on the main thread (forceLayout.ts). Dragging and halting are messages to the
  * worker, so their effect shows a moment later.
@@ -113,7 +113,7 @@ export const createWorkerLayout = (
                 flow,
                 atRest,
             });
-            // A layout restored at rest ends at once (ADR-011 A22), as on the main thread.
+            // A layout restored at rest ends at once, as on the main thread.
             if (atRest) {
                 notify('end');
             }

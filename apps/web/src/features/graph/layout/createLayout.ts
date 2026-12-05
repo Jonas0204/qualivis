@@ -19,7 +19,7 @@ export const layoutKey = ({ flowLayout }: Required<Pick<Settings, 'flowLayout'>>
 export type LayoutFactory = (method: LayoutKey, options: LayoutOptions) => LayoutEngine;
 
 /**
- * The engine of the method (graph.component.ts:571-613): the force layout, with the flow rules and
+ * The engine of the method: the force layout, with the flow rules and
  * the React method order for `flow`. A large graph is laid out in a web worker, where the browser
  * has them (not in the tests).
  */

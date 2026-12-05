@@ -1,7 +1,7 @@
 import { defineProject, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config.ts';
 
-// The plugins and aliases of the app: tests run the compiled components (ADR-020).
+// The plugins and aliases of the app: tests run the compiled components.
 export default mergeConfig(
     viteConfig,
     defineProject({

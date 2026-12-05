@@ -1,0 +1,2459 @@
+{
+  "app": {
+    "hasCluster": false,
+    "nodes": [
+      {
+        "id": "/realworld/src/components/App.js#App",
+        "width": 48.961549778946534,
+        "height": 48.961549778946534,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "componentWillReceiveProps",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.3153181105799137e-15,
+            "cy": -21.480774889473267
+          },
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.8767642428339535,
+            "cy": -20.350277722937975
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 13.029703341420918,
+            "cy": -17.077778564168987
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/ArticleActions.js#ArticleActions",
+        "width": 40.70232471249818,
+        "height": 40.70232471249818,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "del#14",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 1.0624522720533248e-15,
+            "cy": -17.35116235624909
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
+        "width": 37.12489154112443,
+        "height": 37.12489154112443,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/Comment.js#Comment",
+        "width": 41.17496892263898,
+        "height": 41.17496892263898,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+        "width": 42.98858567652461,
+        "height": 42.98858567652461,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/CommentInput.js#CommentInput",
+        "width": 48.225434710991614,
+        "height": 48.225434710991614,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.2927810865355356e-15,
+            "cy": -21.112717355495807
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 6.87245388423081,
+            "cy": -19.962870829171205
+          },
+          {
+            "id": "setBody",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 12.996328881807624,
+            "cy": -16.638577755593982
+          },
+          {
+            "id": "createComment",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 17.704584717900364,
+            "cy": -11.501935232809421
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/CommentList.js#CommentList",
+        "width": 34.80628379144039,
+        "height": 34.80628379144039,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/DeleteButton.js#DeleteButton",
+        "width": 33.544100476116796,
+        "height": 33.544100476116796,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "del#12",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 8.43294862086738e-16,
+            "cy": -13.772050238058398
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Article/index.js#Article",
+        "width": 57.70193722368317,
+        "height": 57.70193722368317,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "error",
+            "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.5829152982675245e-15,
+            "cy": -25.850968611841584
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.914769135529618,
+            "cy": -24.909005318814835
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 13.32561450686886,
+            "cy": -22.151762371981714
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/ArticleList.js#ArticleList",
+        "width": 42.54598585844434,
+        "height": 42.54598585844434,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/ArticlePreview.js#ArticlePreview",
+        "width": 52.09846559899868,
+        "height": 52.09846559899868,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "handleClick#27",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 1.4113584585354527e-15,
+            "cy": -23.04923279949934
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Editor.js#Editor",
+        "width": 74.55518052848385,
+        "height": 74.55518052848385,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "error",
+            "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 2.0988970599794174e-15,
+            "cy": -34.27759026424192
+          },
+          {
+            "id": "componentWillReceiveProps",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.951446932604291,
+            "cy": -33.56531811060993
+          },
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 13.613998290031008,
+            "cy": -31.458103008323395
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 19.710764724606932,
+            "cy": -28.043518828678465
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 24.988370376181432,
+            "cy": -23.463472468201097
+          },
+          {
+            "id": "watchForEnter",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 29.227482933790462,
+            "cy": -17.90830633192988
+          },
+          {
+            "id": "removeTagHandler",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 32.25192887953966,
+            "cy": -11.608887882668524
+          },
+          {
+            "id": "submitForm",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 33.9360150937718,
+            "cy": -4.827015007076835
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Header.js#LoggedOutView",
+        "width": 40.70232471249818,
+        "height": 40.70232471249818,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Header.js#LoggedInView",
+        "width": 45.107266900175006,
+        "height": 45.107266900175006,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Header.js#Header",
+        "width": 35.409489393833255,
+        "height": 35.409489393833255,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 9.004059262678982e-16,
+            "cy": -14.704744696916627
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/Banner.js#Banner",
+        "width": 33.544100476116796,
+        "height": 33.544100476116796,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/MainView.js#YourFeedTab",
+        "width": 35.99615936929358,
+        "height": 35.99615936929358,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "clickHandler#9",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 9.183675139579818e-16,
+            "cy": -14.99807968464679
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/MainView.js#GlobalFeedTab",
+        "width": 34.18506017616129,
+        "height": 34.18506017616129,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "clickHandler#28",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 8.629185932127864e-16,
+            "cy": -14.092530088080643
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/MainView.js#TagFilterTab",
+        "width": 32.19456736586892,
+        "height": 32.19456736586892,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/MainView.js#MainView",
+        "width": 40.22116233420989,
+        "height": 40.22116233420989,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/Tags.js#Tags",
+        "width": 42.09641467760257,
+        "height": 42.09641467760257,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Home/index.js#Home",
+        "width": 46.703535245865034,
+        "height": 46.703535245865034,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "warn",
+            "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.2461863538207523e-15,
+            "cy": -20.351767622932517
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.862795187467141,
+            "cy": -19.159762200839605
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 12.921680933185725,
+            "cy": -15.723377729953217
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/ListErrors.js#ListErrors",
+        "width": 37.66908109081279,
+        "height": 37.66908109081279,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 9.695859697450462e-16,
+            "cy": -15.834540545406394
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/ListPagination.js#ListPagination",
+        "width": 48.225434710991614,
+        "height": 48.225434710991614,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "setPage#21",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 1.2927810865355356e-15,
+            "cy": -21.112717355495807
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Login.js#Login",
+        "width": 56.52058505622813,
+        "height": 56.52058505622813,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "error",
+            "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.5467468195040346e-15,
+            "cy": -25.260292528114064
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.910752011570388,
+            "cy": -24.29658176041377
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 13.294196897220163,
+            "cy": -21.478982924334126
+          },
+          {
+            "id": "changeEmail",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 18.663262342606544,
+            "cy": -17.022485639204973
+          },
+          {
+            "id": "changePassword",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 22.608275642914457,
+            "cy": -11.267131447706475
+          },
+          {
+            "id": "submitForm",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 24.82822272303005,
+            "cy": -4.652067822109832
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Profile.js#EditProfileSettings",
+        "width": 31.480774889473267,
+        "height": 31.480774889473267,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Profile.js#FollowUserButton",
+        "width": 42.09641467760257,
+        "height": 42.09641467760257,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "handleClick#38",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 1.105133967390538e-15,
+            "cy": -18.048207338801284
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Profile.js#Profile",
+        "width": 62.13830046250071,
+        "height": 62.13830046250071,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "warn",
+            "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.7187397492743468e-15,
+            "cy": -28.069150231250354
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.927667454587033,
+            "cy": -27.200820177765916
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 13.426714747765217,
+            "cy": -24.6495542715613
+          },
+          {
+            "id": "renderTabs",
+            "class": "function innerFunction jsx",
+            "hidden": false,
+            "cx": 19.095040780128947,
+            "cy": -20.573201314081246
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
+        "width": 43.42452872043851,
+        "height": 43.42452872043851,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "device_hub",
+            "class": "warn",
+            "text": "Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)"
+          }
+        ],
+        "previews": [
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.1457957326770803e-15,
+            "cy": -18.712264360219255
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.837874657319854,
+            "cy": -17.418160283379947
+          },
+          {
+            "id": "renderTabs",
+            "class": "function innerFunction jsx",
+            "hidden": false,
+            "cx": 12.7299608947448,
+            "cy": -13.71484353191825
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Register.js#Register",
+        "width": 59.97366250648702,
+        "height": 59.97366250648702,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "error",
+            "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.6524668256707209e-15,
+            "cy": -26.98683125324351
+          },
+          {
+            "id": "componentWillUnmount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.921769162780254,
+            "cy": -26.084059744376926
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 13.380440162425234,
+            "cy": -23.436144780035782
+          },
+          {
+            "id": "changeEmail",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 18.9438982308907,
+            "cy": -19.220244038739384
+          },
+          {
+            "id": "changePassword",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 23.239922458811378,
+            "cy": -13.718420652519558
+          },
+          {
+            "id": "changeUsername",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 25.981089084725753,
+            "cy": -7.298771887282469
+          },
+          {
+            "id": "submitForm",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 26.98400146545557,
+            "cy": -0.3908017442798374
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Settings.js#SettingsForm",
+        "width": 68.11516379806011,
+        "height": 68.11516379806011,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "warning",
+            "class": "warn",
+            "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+          }
+        ],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.9017284130951965e-15,
+            "cy": -31.057581899030055
+          },
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.940884083889932,
+            "cy": -30.27205842933319
+          },
+          {
+            "id": "componentWillReceiveProps",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 13.530663734339656,
+            "cy": -27.955223703687025
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 19.435995126167416,
+            "cy": -24.224274743953757
+          },
+          {
+            "id": "updateState",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 24.35815723082056,
+            "cy": -19.26794150223587
+          },
+          {
+            "id": "submitForm",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 28.04816261151616,
+            "cy": -13.33693996135943
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/realworld/src/components/Settings.js#Settings",
+        "width": 42.09641467760257,
+        "height": 42.09641467760257,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 1.105133967390538e-15,
+            "cy": -18.048207338801284
+          }
+        ],
+        "dots": null
+      }
+    ],
+    "links": [
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Header.js#Header",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Home/index.js#Home",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Login.js#Login",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Register.js#Register",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Editor.js#Editor",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Article/index.js#Article",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Settings.js#Settings",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
+        false
+      ],
+      [
+        "/realworld/src/components/App.js#App",
+        "/realworld/src/components/Profile.js#Profile",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
+        "/realworld/src/components/Article/ArticleActions.js#ArticleActions",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/Comment.js#Comment",
+        "/realworld/src/components/Article/DeleteButton.js#DeleteButton",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+        "/realworld/src/components/Article/CommentInput.js#CommentInput",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+        "/realworld/src/components/Article/CommentList.js#CommentList",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/CommentList.js#CommentList",
+        "/realworld/src/components/Article/Comment.js#Comment",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/index.js#Article",
+        "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
+        false
+      ],
+      [
+        "/realworld/src/components/Article/index.js#Article",
+        "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+        false
+      ],
+      [
+        "/realworld/src/components/ArticleList.js#ArticleList",
+        "/realworld/src/components/ArticlePreview.js#ArticlePreview",
+        false
+      ],
+      [
+        "/realworld/src/components/ArticleList.js#ArticleList",
+        "/realworld/src/components/ListPagination.js#ListPagination",
+        false
+      ],
+      [
+        "/realworld/src/components/Editor.js#Editor",
+        "/realworld/src/components/ListErrors.js#ListErrors",
+        false
+      ],
+      [
+        "/realworld/src/components/Header.js#Header",
+        "/realworld/src/components/Header.js#LoggedOutView",
+        false
+      ],
+      [
+        "/realworld/src/components/Header.js#Header",
+        "/realworld/src/components/Header.js#LoggedInView",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/MainView.js#MainView",
+        "/realworld/src/components/Home/MainView.js#YourFeedTab",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/MainView.js#MainView",
+        "/realworld/src/components/Home/MainView.js#GlobalFeedTab",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/MainView.js#MainView",
+        "/realworld/src/components/Home/MainView.js#TagFilterTab",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/MainView.js#MainView",
+        "/realworld/src/components/ArticleList.js#ArticleList",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/index.js#Home",
+        "/realworld/src/components/Home/Banner.js#Banner",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/index.js#Home",
+        "/realworld/src/components/Home/MainView.js#MainView",
+        false
+      ],
+      [
+        "/realworld/src/components/Home/index.js#Home",
+        "/realworld/src/components/Home/Tags.js#Tags",
+        false
+      ],
+      [
+        "/realworld/src/components/Login.js#Login",
+        "/realworld/src/components/ListErrors.js#ListErrors",
+        false
+      ],
+      [
+        "/realworld/src/components/Profile.js#Profile",
+        "/realworld/src/components/Profile.js#EditProfileSettings",
+        false
+      ],
+      [
+        "/realworld/src/components/Profile.js#Profile",
+        "/realworld/src/components/Profile.js#FollowUserButton",
+        false
+      ],
+      [
+        "/realworld/src/components/Profile.js#Profile",
+        "/realworld/src/components/ArticleList.js#ArticleList",
+        false
+      ],
+      [
+        "/realworld/src/components/Profile.js#Profile",
+        "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
+        true
+      ],
+      [
+        "/realworld/src/components/Register.js#Register",
+        "/realworld/src/components/ListErrors.js#ListErrors",
+        false
+      ],
+      [
+        "/realworld/src/components/Settings.js#Settings",
+        "/realworld/src/components/ListErrors.js#ListErrors",
+        false
+      ],
+      [
+        "/realworld/src/components/Settings.js#Settings",
+        "/realworld/src/components/Settings.js#SettingsForm",
+        false
+      ]
+    ]
+  },
+  "components": {
+    "/realworld/src/components/App.js#App": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "App",
+          "width": 34.961549778946534,
+          "height": 34.961549778946534,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "width": 29.854106607209232,
+          "height": 29.854106607209232,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillMount",
+          "width": 31.915382432114615,
+          "height": 31.915382432114615,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "render",
+          "width": 49.61447826143744,
+          "height": 49.61447826143744,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "App",
+          "componentWillReceiveProps",
+          false
+        ],
+        [
+          "App",
+          "componentWillMount",
+          false
+        ],
+        [
+          "App",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Article/ArticleActions.js#ArticleActions": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ArticleActions#12",
+          "width": 26.702324712498182,
+          "height": 26.702324712498182,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "del#14",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "ArticleActions#12",
+          "del#14",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ArticleMeta#5",
+          "width": 23.12489154112443,
+          "height": 23.12489154112443,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Article/Comment.js#Comment": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Comment#5",
+          "width": 27.17496892263898,
+          "height": 27.17496892263898,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Article/CommentContainer.js#CommentContainer": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "CommentContainer#6",
+          "width": 28.988585676524604,
+          "height": 28.988585676524604,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Article/CommentInput.js#CommentInput": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "CommentInput",
+          "width": 34.225434710991614,
+          "height": 34.225434710991614,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "constructor",
+          "width": 47.873073648171925,
+          "height": 47.873073648171925,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "setBody",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "createComment",
+          "width": 29.854106607209232,
+          "height": 29.854106607209232,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 46.06588659617807,
+          "height": 46.06588659617807,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "CommentInput",
+          "constructor",
+          false
+        ],
+        [
+          "CommentInput",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "createComment",
+          false
+        ],
+        [
+          "render",
+          "setBody",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Article/CommentList.js#CommentList": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "CommentList#4",
+          "width": 20.806283791440396,
+          "height": 20.806283791440396,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Article/DeleteButton.js#DeleteButton": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "DeleteButton#11",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "del#12",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "DeleteButton#11",
+          "del#12",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Article/index.js#Article": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Article",
+          "width": 43.70193722368317,
+          "height": 43.70193722368317,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "componentWillMount",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 72.54463075632825,
+          "height": 72.54463075632825,
+          "warn": false,
+          "error": true,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Article",
+          "componentWillMount",
+          false
+        ],
+        [
+          "Article",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Article",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/ArticleList.js#ArticleList": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ArticleList#5",
+          "width": 28.54598585844434,
+          "height": 28.54598585844434,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/ArticlePreview.js#ArticlePreview": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ArticlePreview#21",
+          "width": 38.09846559899868,
+          "height": 38.09846559899868,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "handleClick#27",
+          "width": 31.915382432114615,
+          "height": 31.915382432114615,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "ArticlePreview#21",
+          "handleClick#27",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Editor.js#Editor": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Editor",
+          "width": 60.555180528483845,
+          "height": 60.555180528483845,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "constructor",
+          "width": 69.55796338302048,
+          "height": 69.55796338302048,
+          "warn": true,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This function almost exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        },
+        {
+          "id": "watchForEnter",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "removeTagHandler",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "submitForm",
+          "width": 45.1351666838205,
+          "height": 45.1351666838205,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "width": 33.851375012865375,
+          "height": 33.851375012865375,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillMount",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 83.4288689716309,
+          "height": 83.4288689716309,
+          "warn": false,
+          "error": true,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Editor",
+          "constructor",
+          false
+        ],
+        [
+          "Editor",
+          "componentWillReceiveProps",
+          false
+        ],
+        [
+          "Editor",
+          "componentWillMount",
+          false
+        ],
+        [
+          "Editor",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Editor",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "watchForEnter",
+          false
+        ],
+        [
+          "render",
+          "removeTagHandler",
+          false
+        ],
+        [
+          "render",
+          "submitForm",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Header.js#LoggedOutView": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "LoggedOutView#4",
+          "width": 26.702324712498182,
+          "height": 26.702324712498182,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Header.js#LoggedInView": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "LoggedInView#33",
+          "width": 31.10726690017501,
+          "height": 31.10726690017501,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Header.js#Header": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Header",
+          "width": 21.409489393833255,
+          "height": 21.409489393833255,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 36.85270927694245,
+          "height": 36.85270927694245,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "Header",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Home/Banner.js#Banner": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Banner#3",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Home/MainView.js#YourFeedTab": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "YourFeedTab#7",
+          "width": 21.996159369293583,
+          "height": 21.996159369293583,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "clickHandler#9",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "YourFeedTab#7",
+          "clickHandler#9",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Home/MainView.js#GlobalFeedTab": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "GlobalFeedTab#27",
+          "width": 20.185060176161283,
+          "height": 20.185060176161283,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "clickHandler#28",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "GlobalFeedTab#27",
+          "clickHandler#28",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Home/MainView.js#TagFilterTab": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "TagFilterTab#44",
+          "width": 18.19456736586892,
+          "height": 18.19456736586892,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Home/MainView.js#MainView": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "MainView#68",
+          "width": 26.221162334209897,
+          "height": 26.221162334209897,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Home/Tags.js#Tags": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Tags#4",
+          "width": 28.096414677602564,
+          "height": 28.096414677602564,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Home/index.js#Home": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Home",
+          "width": 32.703535245865034,
+          "height": 32.703535245865034,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "componentWillMount",
+          "width": 31.915382432114615,
+          "height": 31.915382432114615,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 47.873073648171925,
+          "height": 47.873073648171925,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "Home",
+          "componentWillMount",
+          false
+        ],
+        [
+          "Home",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Home",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/ListErrors.js#ListErrors": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ListErrors",
+          "width": 23.66908109081279,
+          "height": 23.66908109081279,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 41.20258154914023,
+          "height": 41.20258154914023,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "ListErrors",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/ListPagination.js#ListPagination": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ListPagination#11",
+          "width": 34.225434710991614,
+          "height": 34.225434710991614,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "setPage#21",
+          "width": 29.854106607209232,
+          "height": 29.854106607209232,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "ListPagination#11",
+          "setPage#21",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Login.js#Login": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Login",
+          "width": 42.52058505622813,
+          "height": 42.52058505622813,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "constructor",
+          "width": 33.851375012865375,
+          "height": 33.851375012865375,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "changeEmail",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "changePassword",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "submitForm",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 68.32675169625924,
+          "height": 68.32675169625924,
+          "warn": true,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This function almost exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Login",
+          "constructor",
+          false
+        ],
+        [
+          "Login",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Login",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "submitForm",
+          false
+        ],
+        [
+          "render",
+          "changeEmail",
+          false
+        ],
+        [
+          "render",
+          "changePassword",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Profile.js#EditProfileSettings": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "EditProfileSettings#13",
+          "width": 17.480774889473267,
+          "height": 17.480774889473267,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/realworld/src/components/Profile.js#FollowUserButton": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "FollowUserButton#26",
+          "width": 28.096414677602564,
+          "height": 28.096414677602564,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "handleClick#38",
+          "width": 31.915382432114615,
+          "height": 31.915382432114615,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "FollowUserButton#26",
+          "handleClick#38",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Profile.js#Profile": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Profile",
+          "width": 48.13830046250071,
+          "height": 48.13830046250071,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "componentWillMount",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "renderTabs",
+          "width": 51.708829458264105,
+          "height": 51.708829458264105,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "Functions returning JSX should be components (except for the render function in class components)"
+            }
+          ]
+        },
+        {
+          "id": "render",
+          "width": 68.94510594435215,
+          "height": 68.94510594435215,
+          "warn": true,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This function almost exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Profile",
+          "componentWillMount",
+          false
+        ],
+        [
+          "Profile",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Profile",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "renderTabs",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/ProfileFavorites.js#ProfileFavorites": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "ProfileFavorites",
+          "width": 29.42452872043851,
+          "height": 29.42452872043851,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillMount",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "renderTabs",
+          "width": 51.708829458264105,
+          "height": 51.708829458264105,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "Functions returning JSX should be components (except for the render function in class components)"
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "ProfileFavorites",
+          "componentWillMount",
+          false
+        ],
+        [
+          "ProfileFavorites",
+          "componentWillUnmount",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Register.js#Register": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Register",
+          "width": 45.97366250648702,
+          "height": 45.97366250648702,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This component exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "constructor",
+          "width": 35.682482323055424,
+          "height": 35.682482323055424,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "changeEmail",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "changePassword",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "changeUsername",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "submitForm",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillUnmount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 74.84820637019111,
+          "height": 74.84820637019111,
+          "warn": false,
+          "error": true,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Register",
+          "constructor",
+          false
+        ],
+        [
+          "Register",
+          "componentWillUnmount",
+          false
+        ],
+        [
+          "Register",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "submitForm",
+          false
+        ],
+        [
+          "render",
+          "changeUsername",
+          false
+        ],
+        [
+          "render",
+          "changeEmail",
+          false
+        ],
+        [
+          "render",
+          "changePassword",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Settings.js#SettingsForm": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "SettingsForm",
+          "width": 54.1151637980601,
+          "height": 54.1151637980601,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "warn",
+              "text": "This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components."
+            }
+          ]
+        },
+        {
+          "id": "constructor",
+          "width": 59.708213214418464,
+          "height": 59.708213214418464,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "updateState",
+          "width": 25.2313252202016,
+          "height": 25.2313252202016,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "submitForm",
+          "width": 35.682482323055424,
+          "height": 35.682482323055424,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "componentWillMount",
+          "width": 35.682482323055424,
+          "height": 35.682482323055424,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "width": 35.682482323055424,
+          "height": 35.682482323055424,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "render",
+          "width": 72.54463075632825,
+          "height": 72.54463075632825,
+          "warn": false,
+          "error": true,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "SettingsForm",
+          "constructor",
+          false
+        ],
+        [
+          "SettingsForm",
+          "componentWillMount",
+          false
+        ],
+        [
+          "SettingsForm",
+          "componentWillReceiveProps",
+          false
+        ],
+        [
+          "SettingsForm",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "submitForm",
+          false
+        ],
+        [
+          "render",
+          "updateState",
+          false
+        ]
+      ]
+    },
+    "/realworld/src/components/Settings.js#Settings": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Settings",
+          "width": 28.096414677602564,
+          "height": 28.096414677602564,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 49.61447826143744,
+          "height": 49.61447826143744,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "Settings",
+          "render",
+          false
+        ]
+      ]
+    }
+  }
+}

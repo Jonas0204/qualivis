@@ -67,7 +67,7 @@ const compile = (file: string) => {
 };
 
 describe('React Compiler', () => {
-    // ADR-020, ADR-021: a component or hook it skips runs without memoization, silently.
+    // A component or hook it skips runs without memoization, silently.
     it('compiles every component and hook of the app and of common-components', () => {
         const results = [...sources(src), ...sources(join(commonComponents, 'components'))].map(
             compile

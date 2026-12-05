@@ -6,8 +6,8 @@ import { metricExplanations, thresholdKinds } from './metricExplanations';
 const formatNumber = (value: number) => String(Math.round(value * 1000) / 1000);
 
 /**
- * What a metric measures, its formula and thresholds (ADR-011 A23). Starts with the short
- * description of the metric, which the legacy app showed as the tooltip of its name.
+ * What a metric measures, its formula and thresholds. Starts with the short description of the
+ * metric.
  */
 export const MetricExplanation = ({ row }: { row: MetricRow }) => {
     const explanation = metricExplanations[row.id];

@@ -1,4 +1,4 @@
-import { nestedStringAccess } from '../legacy/nestedStringAccess';
+import { nestedStringAccess } from '../analysis/nestedStringAccess';
 import type { Node } from '../model/graph';
 import { qualityMetrics } from '../model/qualityMetrics';
 import { resolveThreshold, type ThresholdLevel, thresholdLevel } from './thresholds';
@@ -17,10 +17,9 @@ export type MetricRow = {
 };
 
 /**
- * The metric bars of the code quality panel for a selection (legacy code-quality and
- * quality-metric components): one row per metric with a threshold for the node, in the order of
- * `qualityMetrics`, on the aggregate report of a class component. A falsy threshold hides the row
- * (`*ngIf="threshold"`). Without a report there are no rows.
+ * The metric bars of the code quality panel for a selection: one row per metric with a threshold
+ * for the node, in the order of `qualityMetrics`, on the aggregate report of a class component.
+ * Known quirk: a falsy threshold (0) hides the row. Without a report there are no rows.
  */
 export const metricRows = (
     selection: Pick<Node, 'id' | 'label' | 'type' | 'report'>

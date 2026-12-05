@@ -6,7 +6,7 @@ import { reactAlias } from './reactAlias.ts';
 
 export default defineConfig({
     base: './',
-    // React Compiler memoizes components and hooks automatically (ADR-020). The core has none.
+    // React Compiler memoizes components and hooks automatically. The core has none.
     plugins: [
         react(),
         babel({
@@ -16,7 +16,7 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            // Patched legacy deps still require('path'); give them the same POSIX module (ADR-005).
+            // Patched escomplex packages still require('path'); give them the same POSIX module.
             path: fileURLToPath(import.meta.resolve('path-browserify')),
             'common-components': fileURLToPath(new URL('../../common-components', import.meta.url)),
             ...reactAlias,

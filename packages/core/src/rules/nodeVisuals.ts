@@ -1,4 +1,3 @@
-// Port of GraphComponent.generateNodeSizes (legacy graph.component.ts:245-315).
 import type { Node } from '../model/graph';
 import { graphSettings } from '../model/graphSettings';
 import { sizeConstant } from '../model/qualityMetrics';
@@ -25,17 +24,14 @@ const fixedSize = graphSettings.circleRadius * 2;
 
 /**
  * Size, warning level and icons of a graph node; the node itself stays unchanged.
- * Port of GraphComponent.generateNodeSizes (quirk V2 preserved; V1 corrected by ADR-011 A8, the
- * size for a metric without threshold by A11).
  */
 export const computeNodeVisual = (node: Node, options: VisualOptions): NodeVisual => {
     const report: MetricReport | undefined = node.report?.aggregate || node.report;
 
     if (!report) {
         console.error('Report not found:', node.id);
-        // Legacy quirk V2: without a report the node is 20 wide and keeps its own fields, which are
-        // undefined on a fresh node copy, so it gets no icons
-        // With fixed sizes the legacy app returned 48 before it looked at the report; A8 keeps that.
+        // Without a report the node is 20 wide (48 with fixed sizes) and keeps its own fields, which
+        // are undefined on a fresh node copy, so it gets no icons.
         const size = options.nodeSizesBasedOnMetrics ? 20 : fixedSize;
         return {
             width: size,
@@ -50,8 +46,8 @@ export const computeNodeVisual = (node: Node, options: VisualOptions): NodeVisua
     const threshold = resolveThreshold(options.sizeMetric, node);
 
     if (threshold === undefined) {
-        // ADR-011 A11: a component-only size metric has no threshold for functions. The legacy size was
-        // NaN; here the node gets the fixed size and no warning level.
+        // A component-only size metric has no threshold for functions: the node gets the fixed size
+        // and no warning level.
         return { width: fixedSize, height: fixedSize, warn: false, error: false, icons };
     }
 
@@ -61,7 +57,7 @@ export const computeNodeVisual = (node: Node, options: VisualOptions): NodeVisua
     const error = level === 'error';
 
     if (!options.nodeSizesBasedOnMetrics) {
-        // ADR-011 A8 corrects legacy quirk V1: the size is fixed, icons and levels are computed anyway.
+        // The size is fixed, icons and levels are computed anyway.
         return { width: fixedSize, height: fixedSize, warn, error, icons };
     }
 

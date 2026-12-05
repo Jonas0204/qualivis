@@ -1,5 +1,5 @@
 // The core runs without DOM/Node libs. Only these host globals are used:
-// console.* (legacy logging) and MessageChannel (yielding in analyzeProjectAsync).
+// console.* (logging) and MessageChannel (yielding in analyzeProjectAsync).
 declare const console: {
     error(...data: unknown[]): void;
     warn(...data: unknown[]): void;

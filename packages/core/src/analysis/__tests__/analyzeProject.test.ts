@@ -64,7 +64,6 @@ describe('analyzeProject', () => {
         ]);
     });
 
-    // ADR-011 A26: the legacy app stopped the whole analysis at these.
     describe('a component without a name', () => {
         const importer: SourceFile = {
             path: '/p/src/App.js',
@@ -123,7 +122,7 @@ describe('analyzeProject', () => {
         expect(analyzeProject([...files].reverse())).toEqual(analyzeProject(files));
     });
 
-    it('throws on a syntax error like the legacy app and logs the file path', () => {
+    it('throws on a syntax error and logs the file path', () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         try {
@@ -142,7 +141,7 @@ describe('analyzeProject', () => {
 });
 
 describe('analyzeProjectAsync', () => {
-    it('gives the same result as the sync variant and reports the progress like the legacy app', async () => {
+    it('gives the same result as the sync variant and reports the progress', async () => {
         const files = [...nonComponentFiles, app, child];
         const progress: number[] = [];
         const result = await analyzeProjectAsync(files, { onProgress: p => progress.push(p) });

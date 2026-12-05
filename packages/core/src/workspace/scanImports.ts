@@ -1,5 +1,5 @@
 import type { SourceFile } from '../analysis/analyzeProject';
-import { parse } from '../legacy/parser';
+import { parse } from '../analysis/parser';
 
 export type ImportReference = {
     specifier: string;

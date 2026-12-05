@@ -7,7 +7,7 @@ const jiggle = 1e-6;
 /**
  * The collision force of d3 (forceCollide with strength 1 and one iteration) for large graphs: the
  * same rule for every pair of overlapping circles, but the pairs come from a grid instead of a
- * quadtree, which is about three times as fast (P08-S09). A cell is as wide as the largest circle,
+ * quadtree, which is about three times as fast. A cell is as wide as the largest circle,
  * so two overlapping circles always lie in the same cell or in neighbouring ones. The order of the
  * pairs differs from d3, so the positions are not the same to the last digit.
  */

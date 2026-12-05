@@ -60,7 +60,7 @@ const byId = <T extends { id: string }>(nodes: readonly T[], id: string): T | un
     nodes.find(node => node.id === id);
 
 describe('buildViewModel', () => {
-    // The legacy app logs missing link ends; keep the test output clean.
+    // Missing link ends are logged; keep the test output clean.
     beforeEach(() => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
@@ -138,7 +138,7 @@ describe('buildViewModel', () => {
         expect(computeClusters).not.toHaveBeenCalled();
     });
 
-    it('leaves out a link with a missing end and logs it like the legacy app', () => {
+    it('leaves out a link with a missing end and logs it', () => {
         const graph = appGraph();
         graph.links.push(
             { source: '/p/App.js#App', target: 'missing' },

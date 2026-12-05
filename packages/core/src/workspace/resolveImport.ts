@@ -61,8 +61,8 @@ const bestPattern = (
  * Order: relative to the importing file; tsconfig `paths`; workspace package name (with a
  * subpath `<dir>/<sub>`, then `<dir>/src/<sub>`; without one the entry fields, then
  * `<dir>/src/index`, then `<dir>/index`). A step that finds no file hands over to the next. Files
- * match exactly, with one of the known endings added, never by prefix (unlike K12). No barrels
- * (O16), no `exports` tables.
+ * match exactly, with one of the known endings added, never by prefix. No barrels, no `exports`
+ * tables.
  */
 export const createImportResolver = (project: ProjectFiles): ImportResolver => {
     const sources = new Set(project.sources.map(file => file.path));

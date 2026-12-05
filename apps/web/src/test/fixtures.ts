@@ -2,8 +2,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import type { SourceFile } from '@qualivis/core';
 
-// Copy of packages/core/test/golden/loadFixture.ts: the web app may only import the core's
-// public entry, not its test files.
+// Copy of packages/core/test/loadFixture.ts: the web app may only import the core's public entry,
+// not its test files.
 
 const repoRoot = resolve(import.meta.dirname, '../../../..');
 
@@ -28,12 +28,9 @@ export const loadFixture = (fixture: string): SourceFile[] => {
     );
 };
 
-/** A golden file of the legacy build, `testdata/golden/<fixture>/<file>`. */
-export const readGolden = (fixture: string, file: string): unknown =>
-    JSON.parse(readFileSync(join(repoRoot, 'testdata', 'golden', fixture, file), 'utf8'));
+/** Path of a snapshot file, `testdata/snapshots/<fixture>/<file>`. */
+export const snapshotPath = (fixture: string, file: string): string =>
+    join(repoRoot, 'testdata', 'snapshots', fixture, file);
 
-/** Names of the golden files of a fixture that start with `prefix`, sorted. */
-export const goldenFiles = (fixture: string, prefix: string): string[] =>
-    readdirSync(join(repoRoot, 'testdata', 'golden', fixture))
-        .filter(file => file.startsWith(prefix))
-        .sort();
+/** A value as the text of a snapshot file. */
+export const toSnapshotJson = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;

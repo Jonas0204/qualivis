@@ -4,7 +4,7 @@ import { defaultSettings } from '../settings';
 import { reactMethods } from '../specialMethods';
 
 describe('qualityMetrics', () => {
-    it('lists the seven metrics in the legacy order (drives icon and panel order)', () => {
+    it('lists the seven metrics in their order (drives icon and panel order)', () => {
         expect(Object.keys(qualityMetrics)).toEqual([
             'sloc.physical',
             'sloc.jsx',
@@ -31,7 +31,7 @@ describe('reactMethods', () => {
 });
 
 describe('defaultSettings', () => {
-    it('matches the legacy defaults', () => {
+    it('has the default settings', () => {
         expect(defaultSettings).toEqual({
             flowLayout: true,
             hideOverlappingLabels: true,

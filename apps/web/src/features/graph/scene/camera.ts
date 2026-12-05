@@ -48,7 +48,7 @@ type Animation = {
 
 /**
  * Pan and zoom of the graph, without React: the transform, the label size and link width set by
- * zooming (V5), the zoom level of the "{n}%" button and the animations of wheel and zoom to fit.
+ * zooming, the zoom level of the "{n}%" button and the animations of wheel and zoom to fit.
  * It writes the zoom group itself, so that neither pans nor animations render anything.
  */
 export class Camera {
@@ -128,7 +128,7 @@ export class Camera {
         });
     }
 
-    /** Shows `transform` at once: panning, or the zoom of a view shown before (ADR-011 A22). */
+    /** Shows `transform` at once: panning, or the zoom of a view shown before. */
     moveTo(transform: ZoomTransform): void {
         this.stopAnimation();
         this.apply(transform);
@@ -136,7 +136,7 @@ export class Camera {
     }
 
     /**
-     * New sizes for a new layout run: the legacy restart drew new labels and links with the
+     * New sizes for a new layout run: a restart draws new labels and links with the
      * default sizes; a restored view gets the sizes it had.
      */
     resetStyle(style: ZoomStyle): void {
@@ -148,10 +148,10 @@ export class Camera {
     }
 
     /**
-     * The wheel transition of the legacy CSS (addTransition, graph.component.ts:512-520, 667):
+     * The wheel transition:
      * the transform is set at once, what is on screen eases from where it is, also in the middle
      * of a transition. Animated here instead of with CSS: Chrome draws a CSS transform transition
-     * of a large SVG group as a scaled layer, and large graphs flickered (P08-S09).
+     * of a large SVG group as a scaled layer, and large graphs flickered.
      */
     private wheelTo(transform: ZoomTransform): void {
         this.animation?.cancel();

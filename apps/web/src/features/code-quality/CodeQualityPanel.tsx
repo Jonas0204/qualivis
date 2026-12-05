@@ -6,7 +6,7 @@ import { IconDescription } from './IconDescription';
 import { MetricList } from './MetricList';
 
 /**
- * The side column with the metrics and hints of the selected node. Full screen (G13) hides it and
+ * The side column with the metrics and hints of the selected node. Full screen hides it and
  * keeps it mounted.
  */
 export const CodeQualityPanel = () => {
@@ -17,7 +17,7 @@ export const CodeQualityPanel = () => {
         <aside className={styles.panel} aria-label="Code quality" hidden={fullScreen}>
             <h2 className={styles.header}>
                 Code Quality
-                {/* Like the legacy template, the name only with a report. */}
+                {/* The name only with a report. */}
                 {selectedNode?.report && (
                     <span className={styles.name}>
                         {' '}

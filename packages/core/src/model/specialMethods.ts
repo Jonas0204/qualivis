@@ -1,4 +1,3 @@
-// Copied from legacy/angular/src/app/constants/special-methods.ts.
 // Marks special react methods, e.g. lifecycle methods.
 // The array order defines the order on the x-axis in the graph.
 export const reactMethods = [

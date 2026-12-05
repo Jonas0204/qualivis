@@ -54,7 +54,7 @@ const forceNoDrift = (nodes: readonly LayoutNode[]) => () => {
 };
 
 /**
- * The d3 force simulation with the legacy parameters (graph.component.ts:587-611).
+ * The d3 force simulation with its parameters.
  * It starts running at once.
  */
 export const createForceSimulation = ({
@@ -65,7 +65,7 @@ export const createForceSimulation = ({
     flow,
     gridCollide = false,
 }: ForceSolverOptions): Simulation<LayoutNode, LayoutLink> => {
-    // The flow layout takes half the legacy minimum: about as compact as WebCola was.
+    // Half of minChargeForce: weaker repulsion, so the flow layout is more compact.
     const charge = flow
         ? graphSettings.minChargeForce / 2
         : Math.min(-4000 + nodes.length * 200, graphSettings.minChargeForce);
@@ -90,17 +90,16 @@ export const createForceSimulation = ({
 };
 
 /**
- * Whether a dragged node is free again when the pointer lets go: unless Shift pinned it. Legacy
- * behaviour: in the flow layout (WebCola there) Shift did not pin the node.
+ * Whether a dragged node is free again when the pointer lets go: unless Shift pinned it. Known
+ * quirk: in the flow layout Shift does not pin the node.
  */
 export const freedAfterDrag = (pin: boolean, flow: ForceSolverOptions['flow']): boolean =>
     !pin || flow !== undefined;
 
 /**
- * The legacy force layout with the legacy dragging (graph.component.ts:1091-1120), and with `flow` the setting "Vertical
- * flow layout" (on by default). The legacy app took WebCola for that (graph.component.ts:571-584),
- * which needs seconds to start a large graph and seldom comes to rest; here the flow rules correct
- * the positions after every tick. "At rest" is d3's alpha below its minimum.
+ * The force layout with dragging, and with `flow` the setting "Vertical flow layout" (on by
+ * default): the flow rules correct the positions after every tick. "At rest" is d3's alpha below
+ * its minimum.
  */
 export const createForceSolver = (options: ForceSolverOptions): LayoutSolver => {
     const simulation = createForceSimulation(options).stop();
@@ -116,7 +115,7 @@ export const createForceSolver = (options: ForceSolverOptions): LayoutSolver => 
             applyRules?.();
         },
         atRest: () => simulation.alpha() < simulation.alphaMin(),
-        // The legacy drag handler has no start event: the simulation reheats on the first move.
+        // There is no start event: the simulation reheats on the first move.
         hold: (node, x, y) => {
             if (!holding) {
                 simulation.alphaTarget(graphSettings.dragAlphaTarget);

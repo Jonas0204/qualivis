@@ -11,7 +11,7 @@ const showOrClear = (
     viewGraph ? { type: 'show', viewGraph, nodeSizesBasedOnMetrics, saved } : { type: 'clear' };
 
 /**
- * The model of the graph view (graphModel) for the current graph. The saved views (ADR-011 A22)
+ * The model of the graph view (graphModel) for the current graph. The saved views
  * live as long as the graph view; a new analysis brings new graphs, which have none.
  */
 export const useGraphModel = (

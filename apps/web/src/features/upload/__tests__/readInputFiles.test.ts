@@ -18,7 +18,7 @@ describe('readInputFiles', () => {
         });
     });
 
-    it('reads only component files as sources, like the legacy app', async () => {
+    it('reads only component files as sources', async () => {
         const files = [
             fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),
             unreadableFile('my-app/README.md'),
@@ -56,7 +56,7 @@ describe('readInputFiles', () => {
         });
     });
 
-    it('skips files in .venv folders (ADR-011 A18)', async () => {
+    it('skips files in .venv folders', async () => {
         const files = [
             fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),
             unreadableFile('my-app/.venv/lib/python3.13/site-packages/playwright/types.d.ts'),
@@ -70,7 +70,7 @@ describe('readInputFiles', () => {
         });
     });
 
-    it('skips files in .git folders (ADR-011 A29)', async () => {
+    it('skips files in .git folders', async () => {
         const files = [
             fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),
             unreadableFile('my-app/.git/refs/heads/fix.ts'),
@@ -83,7 +83,7 @@ describe('readInputFiles', () => {
         });
     });
 
-    it('skips files in __tests__ folders (ADR-011 A19)', async () => {
+    it('skips files in __tests__ folders', async () => {
         const files = [
             fileWithRelativePath('my-app/src/App.js', 'const App = 1;'),
             unreadableFile('my-app/src/components/__tests__/SliderTest.tsx'),
@@ -96,7 +96,7 @@ describe('readInputFiles', () => {
         });
     });
 
-    it('skips a python folder with a Python project and everything in it (ADR-011 A19)', async () => {
+    it('skips a python folder with a Python project and everything in it', async () => {
         const files = [
             fileWithRelativePath('repo/web/src/App.tsx', 'const App = 1;'),
             unreadableFile('repo/python/server/main.py'),

@@ -4,7 +4,7 @@ import { Toolbar } from './Toolbar';
 
 type AppShellProps = { children: ReactNode };
 
-/** Page layout like the legacy app component: sticky toolbar above the content area. */
+/** Page layout: sticky toolbar above the content area. */
 export const AppShell = ({ children }: AppShellProps) => (
     <div className={styles.shell}>
         <Toolbar />

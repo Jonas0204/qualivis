@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { analyzeProject } from '../../src/index';
-import { loadFixture } from '../golden/loadFixture';
+import { loadFixture } from '../loadFixture';
 
 // The numbers of testdata/fixtures/medium.NOTES.md, which come from the plan of the generator, not
 // from the analysis. `large` would take about 3 s.

@@ -36,7 +36,7 @@ describe('metricValue', () => {
         expect(metricValue(report, 'cyclomatic')).toBe(3);
     });
 
-    it('throws like the legacy code when an intermediate object is missing', () => {
+    it('throws when an intermediate object is missing', () => {
         expect(() => metricValue(report, 'foo.bar')).toThrow(TypeError);
     });
 });
@@ -50,7 +50,7 @@ describe('thresholdLevel', () => {
         expect(thresholdLevel(79.9, 100)).toBe('ok');
     });
 
-    it('is ok for NaN, like the comparisons of the legacy code', () => {
+    it('is ok for NaN', () => {
         expect(thresholdLevel(Number.NaN, 100)).toBe('ok');
     });
 });

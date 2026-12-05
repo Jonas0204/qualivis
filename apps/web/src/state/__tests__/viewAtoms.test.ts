@@ -30,7 +30,7 @@ describe('viewAtoms', () => {
     });
 });
 
-describe('the selection of a component view (N10)', () => {
+describe('the selection of a component view', () => {
     const app = '/mini/src/App.js#App';
     const result = analyzeProject(loadFixture('mini'));
 

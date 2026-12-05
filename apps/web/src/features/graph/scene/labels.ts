@@ -11,7 +11,7 @@ export type LabelMeasure = (label: SVGTSpanElement) => Rect;
 
 const browserLabelMeasure: LabelMeasure = label => label.getBoundingClientRect();
 
-/** Wait of the legacy debouncedHideOverlappingLabels (graph.component.ts:72). */
+/** Wait before overlapping labels are hidden. */
 const wait = 250;
 
 const noIds: ReadonlySet<string> = new Set();
@@ -23,7 +23,7 @@ const sameIds = (a: ReadonlySet<string>, b: ReadonlySet<string>) =>
 export type DrawnNodes = { layer: SVGGElement; nodes: readonly VisualNode[] };
 
 /**
- * Overlapping labels (G18): 250 ms after the last call of `schedule` it hides the earlier of
+ * Overlapping labels: 250 ms after the last call of `schedule` it hides the earlier of
  * two overlapping labels; the node then shows its label as tooltip (GraphNode).
  */
 export class LabelScheduler {
@@ -53,7 +53,7 @@ export class LabelScheduler {
         }
     }
 
-    /** A new layout run shows every label, as the legacy restartGraph drew new ones. */
+    /** A new layout run shows every label. */
     reset(): void {
         this.measureSoon.cancel();
         this.hidden.set(noIds);
@@ -75,7 +75,7 @@ export class LabelScheduler {
                 labels.push({ id: node.id, label });
             }
         });
-        // As in the legacy app, every label is shown before it is measured, so a label hidden at
+        // Every label is shown before it is measured, so a label hidden at
         // the last zoom level can come back. Afterwards each label gets the display React gave it,
         // until React draws the new result.
         const displays = labels.map(({ label }) => label.style.display);

@@ -7,7 +7,7 @@ import type { StateStore } from '../../state/stateStore';
 import { componentIdAtom, showResultAtom, viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {
-    /** The old way: all source files to the legacy core. */
+    /** Without an app folder: all source files to the analysis. */
     analyzeProject: typeof analyzeProjectAsync;
     /** One app of a monorepo and the files it reaches. */
     analyzeWorkspace: typeof analyzeWorkspaceAsync;
@@ -23,7 +23,7 @@ const running = new WeakMap<StateStore, AbortController>();
 
 /**
  * Analyses the upload and keeps the store up to date: progress while running, then the result or
- * an error message (ADR-011 A5: the legacy app stopped silently). With an app folder only that
+ * an error message. With an app folder only that
  * app and what it uses, else all source files as before. A new analysis aborts the running one,
  * whose progress, result and error are dropped (the title leads back to the upload while an
  * analysis runs). Never rejects.
@@ -40,10 +40,10 @@ export const runAnalysis = async (
     running.set(store, controller);
     const { signal } = controller;
     store.set(analysisAtom, { progress: 0, result: undefined, error: undefined });
-    // The legacy app navigates to /graph right away and shows the progress bar there.
+    // Go to the graph right away and show the progress bar there.
     store.set(viewModeAtom, 'graph');
     store.set(componentIdAtom, undefined);
-    // The legacy app kept the nodes selected in the project before (ADR-011 A28).
+    // Nothing stays selected from the project before.
     store.set(deselectAtom);
 
     const options = {

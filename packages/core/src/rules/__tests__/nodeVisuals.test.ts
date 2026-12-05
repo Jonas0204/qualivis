@@ -87,7 +87,7 @@ describe('computeNodeVisual', () => {
         expect(computeNodeVisual(node, componentView)).toMatchObject({ error: true });
     });
 
-    it('keeps legacy quirk V2: a node without a report is 20 wide and has no icons', () => {
+    it('makes a node without a report 20 wide, without icons', () => {
         expect(computeNodeVisual(component(undefined), appView)).toEqual({
             width: 20,
             height: 20,
@@ -97,13 +97,13 @@ describe('computeNodeVisual', () => {
         });
     });
 
-    it('logs a missing report like the legacy app', () => {
+    it('logs a missing report', () => {
         computeNodeVisual(component(undefined), appView);
         expect(console.error).toHaveBeenCalledWith('Report not found:', 'App');
     });
 
-    it('gives the fixed size 48 when the size metric has no threshold for the node (ADR-011 A11)', () => {
-        // sloc.jsx only has a threshold for components (legacy: size NaN)
+    it('gives the fixed size 48 when the size metric has no threshold for the node', () => {
+        // sloc.jsx only has a threshold for components
         const fn: Node = { id: 'handleClick', type: 'innerFunction', report: report(10) };
         expect(computeNodeVisual(fn, { ...componentView, sizeMetric: 'sloc.jsx' })).toEqual({
             width: 48,
@@ -114,7 +114,7 @@ describe('computeNodeVisual', () => {
         });
     });
 
-    describe('with fixed node sizes (ADR-011 A8)', () => {
+    describe('with fixed node sizes', () => {
         const fixed: VisualOptions = { ...appView, nodeSizesBasedOnMetrics: false };
 
         it('makes every node 48 wide but still computes levels and icons', () => {
@@ -135,7 +135,7 @@ describe('computeNodeVisual', () => {
             });
         });
 
-        it('keeps the size 48 for a node without a report, without icons (V2)', () => {
+        it('keeps the size 48 for a node without a report, without icons', () => {
             expect(computeNodeVisual(component(undefined), fixed)).toEqual({
                 width: 48,
                 height: 48,

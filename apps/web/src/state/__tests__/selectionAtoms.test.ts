@@ -30,7 +30,7 @@ describe('selectionAtom', () => {
         expect(createStore().get(selectionAtom)).toBeNull();
     });
 
-    it('selects a graph node with the fields of the legacy selectNode', () => {
+    it('selects a graph node with its fields', () => {
         const store = storeWithMini();
         const icons = [
             { icon: 'warning', class: 'warn' as const, description: { text: 'Too long' } },

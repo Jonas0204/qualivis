@@ -2,7 +2,7 @@
 
 Generated test project (no external source, no license file) for performance work on large graphs
 (P08). It is the admin app of an online shop as it grows over years: one package, about 75,000
-lines in 1,640 files. The legacy app was not run on it, so there are no goldens.
+lines in 1,640 files. It has no snapshots (too large).
 
 The files come from `tools/fixtures/generate-fixture.mjs` (preset `large`) with a fixed seed. Do
 not edit them by hand: change the generator, delete the folder and run

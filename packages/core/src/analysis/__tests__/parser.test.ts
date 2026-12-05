@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parse } from '../../legacy/parser';
+import { parse } from '../parser';
 
 /** The types of the two branches of `const x = condition ? … : …`. */
 const branches = (code: string) => {

@@ -1,4 +1,3 @@
-// Copied from legacy/angular/src/app/interfaces.ts (fields unchanged, `interface` → `type`).
 import type { NodeKind, NodeType } from './types';
 
 /** Same shape as d3-force's SimulationNodeDatum (kept local to stay dependency-free). */
@@ -27,7 +26,7 @@ export type Node = SimulationNodeDatum & {
     returnsJSX?: boolean;
     isUsingThis?: boolean;
     componentId?: string;
-    // biome-ignore lint/suspicious/noExplicitAny: legacy field type kept 1:1; typed in P08-S01
+    // biome-ignore lint/suspicious/noExplicitAny: escomplex report, not typed yet
     report?: any;
     extends?: boolean;
     warn?: boolean;

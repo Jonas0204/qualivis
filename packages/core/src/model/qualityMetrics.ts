@@ -1,6 +1,5 @@
-// Copied from legacy/angular/src/app/constants/quality-metrics.ts (type from interfaces.ts).
 // The key order defines the order of icons and of the metrics in the code quality panel.
-// The commented-out metrics document what the legacy app deliberately left out.
+// The commented-out metrics are left out on purpose.
 
 export type QualityMetrics = {
     [qualityMetric: string]: {

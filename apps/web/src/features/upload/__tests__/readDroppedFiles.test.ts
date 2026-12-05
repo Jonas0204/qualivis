@@ -37,13 +37,12 @@ describe('readDroppedFiles', () => {
         expect(configs).toEqual([]);
     });
 
-    it('reads only component files as sources, like the legacy app', async () => {
+    it('reads only component files as sources', async () => {
         const folder = fakeDirectoryEntry('/my-app', [
             unreadableFileEntry('/my-app/README.md'),
             fakeDirectoryEntry('/my-app/src', [
                 fakeFileEntry('/my-app/src/App.js', 'const App = 1;'),
                 unreadableFileEntry('/my-app/src/App.test.js'),
-                // ADR-011 A19
                 unreadableFileEntry('/my-app/src/App.spec.js'),
                 unreadableFileEntry('/my-app/src/App.stories.js'),
                 unreadableDirectoryEntry('/my-app/src/__mocks__'),
@@ -109,7 +108,7 @@ describe('readDroppedFiles', () => {
         });
     });
 
-    it('does not enter .venv folders and skips files in them (ADR-011 A18)', async () => {
+    it('does not enter .venv folders and skips files in them', async () => {
         const folder = fakeDirectoryEntry('/my-app', [
             unreadableDirectoryEntry('/my-app/.venv'),
             fakeFileEntry('/my-app/App.js', 'const App = 1;'),
@@ -130,7 +129,7 @@ describe('readDroppedFiles', () => {
         });
     });
 
-    it('does not enter .git folders and skips files in them (ADR-011 A29)', async () => {
+    it('does not enter .git folders and skips files in them', async () => {
         const folder = fakeDirectoryEntry('/my-app', [
             unreadableDirectoryEntry('/my-app/.git'),
             fakeFileEntry('/my-app/App.js', 'const App = 1;'),
@@ -148,7 +147,7 @@ describe('readDroppedFiles', () => {
         });
     });
 
-    it('does not enter __tests__ folders and skips files in them (ADR-011 A19)', async () => {
+    it('does not enter __tests__ folders and skips files in them', async () => {
         const folder = fakeDirectoryEntry('/my-app', [
             unreadableDirectoryEntry('/my-app/src/__tests__'),
             fakeFileEntry('/my-app/App.js', 'const App = 1;'),
@@ -166,7 +165,7 @@ describe('readDroppedFiles', () => {
         });
     });
 
-    it('reads nothing in a python folder with a Python project (ADR-011 A19)', async () => {
+    it('reads nothing in a python folder with a Python project', async () => {
         const folder = fakeDirectoryEntry('/repo', [
             fakeDirectoryEntry('/repo/python', [
                 fakeDirectoryEntry('/repo/python/server', [
@@ -204,7 +203,7 @@ describe('readDroppedFiles', () => {
         });
     });
 
-    it('keeps reading a folder until the reader returns no more entries (ADR-011 A7)', async () => {
+    it('keeps reading a folder until the reader returns no more entries', async () => {
         const children = Array.from({ length: 250 }, (_, index) =>
             fakeFileEntry(`/big/file${index}.js`, `// ${index}`)
         );

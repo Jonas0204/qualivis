@@ -27,7 +27,7 @@ const appIcons = () =>
     );
 
 describe('createNodeSelection', () => {
-    it('keeps the fields of the legacy NodeSelection', () => {
+    it('keeps the fields of the node', () => {
         const node = appNode('/mini/src/App.js#App');
 
         const { id, label, type, report } = node;
@@ -42,7 +42,7 @@ describe('createNodeSelection', () => {
         });
     });
 
-    it('selects the function of a preview circle without icons (Q5)', () => {
+    it('selects the function of a preview circle without icons', () => {
         const counter = appNode('/mini/src/components/Counter.tsx#Counter');
         const handleClick = counter.functions?.find(fn => fn.id === 'handleClick#11');
         if (!handleClick) {
@@ -71,7 +71,7 @@ describe('createFileSelection', () => {
         expect(selection[0]?.report).toBeDefined();
     });
 
-    it('gives the components the icons of their app graph node (correction ADR-011 A9)', () => {
+    it('gives the components the icons of their app graph node', () => {
         const fileName = '/mini/src/components/Header.js';
 
         const [header] = createFileSelection(mini.fileMap, mini.report, fileName, appIcons());

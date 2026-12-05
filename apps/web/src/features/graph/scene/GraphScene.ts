@@ -21,13 +21,9 @@ export type SceneOptions = Pick<
 
 /** What the graph does to the app state; the setters of atoms and of the model. */
 type SceneActions = {
-    /** G1, G4. */
     selectNode: (node: SelectableNode) => void;
-    /** G7. */
     deselect: () => void;
-    /** G3. */
     openComponent: (componentId: string) => void;
-    /** G5. */
     removeNode: (nodeId: string) => void;
 };
 
@@ -47,7 +43,7 @@ export type SceneEnv = {
 export type RunInput = { shown: Shown; method: LayoutKey };
 
 /**
- * Everything of the graph that is not React (ADR-021): camera, layout run, the writers of
+ * Everything of the graph that is not React: camera, layout run, the writers of
  * positions, links and fading, label collision, dragging and the events of the nodes. React draws
  * which nodes there are and how they look; the scene writes where they are and how visible.
  */
@@ -75,7 +71,7 @@ export class GraphScene {
         this.env = env;
         this.measure = env.measure ?? browserMeasure;
         this.camera = new Camera(this.measure, {
-            // G18: measure the labels again when the zoom level changes (legacy lastZoomValue);
+            // Measure the labels again when the zoom level changes;
             // panning moves all labels alike.
             onZoom: () => this.labels.schedule(),
             onLinkWidth: width => {
@@ -109,7 +105,7 @@ export class GraphScene {
         const unbindCamera = this.camera.bindSvg(svg);
         const unbindBackground = bindBackgroundEvents(svg, this.interaction);
         // The size for the area drawn while a large graph is laid out; a resize does not
-        // restart the layout, as in the legacy app.
+        // restart the layout.
         const observer = new ResizeObserver(() => {
             this.viewport = this.measure.viewport(svg);
         });
@@ -221,7 +217,7 @@ export class GraphScene {
         this.run?.engine.halt();
     }
 
-    /** Stops the run and saves its view as it is left (ADR-011 A22). */
+    /** Stops the run and saves its view as it is left. */
     private stopRun(): void {
         const { run, camera } = this;
         if (!run) {
@@ -241,7 +237,7 @@ export class GraphScene {
         });
     }
 
-    /** G17, G18: fit once per run, unless a view restored at rest keeps its zoom. */
+    /** Fit once per run, unless a view restored at rest keeps its zoom. */
     private runEnded(run: LayoutRun, first: boolean): void {
         const restoredAtRest = run.shown.restored?.running === false;
         if (first && this.options.autoZoom && !restoredAtRest) {

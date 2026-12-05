@@ -1,5 +1,3 @@
-// Copied from legacy/angular/src/app/interfaces.ts (Settings) and
-// legacy/angular/src/app/services/settings.service.ts:9-19 (defaults); `flowLayout` was `colaLayout` there.
 export type Settings = {
     text?: boolean;
     fade?: boolean;

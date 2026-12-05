@@ -1,11 +1,11 @@
-// Cluster colours (legacy helper/clusterColorScale.ts, graph.component.ts:317-321).
+// Cluster colours.
 // The colour maths repeats
 // d3.hsl(color), `l += (1 - l) * amount` and toString() of d3-color 1.4 (ISC license), because the
 // core does not depend on d3.
 import { clusterColors } from '../model/clusterColors';
 import type { View } from './nodeVisuals';
 
-/** Colour of a cluster; from index 20 on every cluster is white (legacy clusterColorScale). */
+/** Colour of a cluster; from index 20 on every cluster is white. */
 export const clusterColor = (index: number): string => clusterColors[index] ?? 'white';
 
 type Rgb = [r: number, g: number, b: number];
@@ -93,7 +93,7 @@ export const brightenColor = (color: string, amount: number): string => {
 export type ClusterPaint = { fill: string; stroke: string };
 
 /**
- * Cluster colours of a node (legacy updateGraph, graph.component.ts:228-242): the fill of the main
+ * Cluster colours of a node: the fill of the main
  * circle 75 % and the border of overlay and inner circle 15 % lighter than the cluster colour.
  * Only in the component view, with cluster colours on and for nodes with a cluster.
  */

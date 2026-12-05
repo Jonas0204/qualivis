@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readGolden } from '../../../test/golden/loadFixture';
-import type { Graph, Node } from '../../model/graph';
+import type { Node } from '../../model/graph';
 import {
     indexAngle,
     mainRadius,
@@ -9,15 +8,6 @@ import {
     previewDots,
     previewWidth,
 } from '../previewGeometry';
-
-type DomNode = {
-    id: string;
-    width: number;
-    dom: {
-        previews: { cls: string; title: string; hidden: boolean; cx: number; cy: number }[];
-        dots: { x: number; y: number }[];
-    };
-};
 
 const fn = (id: string, extra: Partial<Node> = {}): Node => ({
     id,
@@ -45,28 +35,6 @@ describe('radii', () => {
 });
 
 describe('previewCircles', () => {
-    it('matches the preview circles of App in the legacy app view (mini)', () => {
-        const dom = readGolden('mini', 'legacy-dom-app.json') as { nodes: DomNode[] };
-        const graph = readGolden('mini', 'legacy-appgraph.json') as Graph;
-        const domApp = dom.nodes.find(n => n.id === '/mini/src/App.js#App');
-        const app = graph.nodes.find(n => n.id === '/mini/src/App.js#App');
-        if (!domApp || !app?.functions) throw new Error('App not found in the golden data');
-
-        const circles = previewCircles(domApp.width, app.functions);
-
-        expect(circles).toHaveLength(10);
-        circles.forEach((circle, i) => {
-            const legacy = domApp.dom.previews[i];
-            expect(circle.id).toBe(legacy?.title);
-            expect(circle.className).toBe(legacy?.cls);
-            expect(circle.hidden).toBe(legacy?.hidden);
-            expect(Math.abs(circle.cx - (legacy?.cx ?? Number.NaN))).toBeLessThanOrEqual(1e-9);
-            expect(Math.abs(circle.cy - (legacy?.cy ?? Number.NaN))).toBeLessThanOrEqual(1e-9);
-        });
-        expect(domApp.dom.dots).toEqual([]);
-        expect(previewDots(domApp.width, app.functions)).toBeUndefined();
-    });
-
     it('builds the class from type, JSX and special', () => {
         const [circle] = previewCircles(54, [fn('render', { returnsJSX: true, special: true })]);
         expect(circle?.className).toBe('function innerFunction jsx special');

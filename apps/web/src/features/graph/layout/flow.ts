@@ -110,7 +110,7 @@ const keepCentre = (nodes: readonly LayoutNode[], axis: 'x' | 'y', rules: () => 
 /**
  * The rules of the setting "Vertical flow layout", applied to the positions after every tick:
  * every link points down by at least `gap`, and the React methods keep their order from left to
- * right, `gap` apart (core `reactConstraints`). Like WebCola's flowLayout, links inside a cycle are
+ * right, `gap` apart (core `reactConstraints`). Links inside a cycle are
  * left out. The rules hold exactly after every call; dragged nodes (fx, fy) stay where they are.
  *
  * The rules do not move the graph as a whole: the last pass only pushes targets down (and methods

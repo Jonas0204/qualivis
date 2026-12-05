@@ -26,11 +26,9 @@ export const findComponent = (fileMap: FileMap, componentId: string): Component 
 };
 
 /**
- * The graph that data.service.ts setComponentGraph (lines 93-115) shows, and its view: the component
+ * The graph to show, and its view: the component
  * graph for `componentId`, the only component's graph, or the app graph. An unknown componentId
- * shows the app graph as app view (useUrlState also removes it from the URL). The legacy app
- * showed the app graph too, but counted it as component view (graph.component.ts:120), so the
- * component view rules applied.
+ * shows the app graph as app view (useUrlState also removes it from the URL).
  */
 export const selectViewGraph = (
     { fileMap, appGraph }: AnalysisResult,

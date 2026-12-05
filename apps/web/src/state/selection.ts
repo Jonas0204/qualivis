@@ -1,5 +1,4 @@
-// Port of the selection part of the legacy DataService (data.service.ts:117-160, 198-205,
-// 231-264): the file map and the report are parameters instead of service state.
+// Selections of graph nodes and files; the file map and the report are parameters.
 import {
     type EscomplexReport,
     type FileMap,
@@ -9,7 +8,7 @@ import {
     type VisualNode,
 } from '@qualivis/core';
 
-/** A selected node: the fields the legacy NodeSelection took from the node. */
+/** A selected node: the fields it takes from the node. */
 export type NodeSelection = Pick<VisualNode, 'id' | 'label' | 'type' | 'report' | 'icons'>;
 
 /** What a click selects: a drawn node, or a function of a preview circle (raw graph node). */
@@ -17,7 +16,7 @@ export type SelectableNode = Pick<Node, 'id' | 'label' | 'type' | 'report'> & {
     icons?: VisualIcon[];
 };
 
-/** The selection of a clicked node (legacy selectNode). */
+/** The selection of a clicked node. */
 export const createNodeSelection = ({
     id,
     label,
@@ -41,8 +40,7 @@ export const isSelectionOf = (
 };
 
 /**
- * All components of a file (legacy selectFile). Correction ADR-011 A9: the legacy app gave them no
- * icons ("TODO"); here they get the icons of the node with the same id in the app graph.
+ * All components of a file, with the icons of the node with the same id in the app graph.
  */
 export const createFileSelection = (
     fileMap: FileMap,

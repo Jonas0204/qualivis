@@ -33,9 +33,9 @@ export const checkNodeGroups = (layer: SVGGElement, nodes: readonly VisualNode[]
 export type NodeHit = {
     node: VisualNode;
     group: SVGElement;
-    /** Index of the function whose preview circle was hit (G4). */
+    /** Index of the function whose preview circle was hit. */
     fn?: number;
-    /** The overlay circle, the one that selects and removes (G1, G5). */
+    /** The overlay circle, the one that selects and removes. */
     overlay: boolean;
 };
 

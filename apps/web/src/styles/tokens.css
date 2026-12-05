@@ -1,13 +1,13 @@
-/* App colours on top of the tokens of the common components (common-components/theme.css). Light
-   values: legacy build; every colour is
-   written as light-dark(light, dark), so the app follows the dark mode of the system. */
+/* App colours on top of the tokens of the common components (common-components/theme.css).
+   Every colour is written as light-dark(light, dark), so the app follows the dark mode of the
+   system. */
 :root,
 [data-color-scheme] {
     /* Warning and error icons of the graph */
     --qv-warn: #f2a60d;
     --qv-error: #f20d0d;
 
-    /* Graph (compiled color.scale values of the legacy styles): border, fill of the main
+    /* Graph: border, fill of the main
        circle, fill when selected, fill of a preview circle and of a JSX preview circle */
     --qv-graph-component: #28bd8c;
     --qv-graph-component-fill: light-dark(#c5f3e4, #1b4537);
@@ -26,7 +26,7 @@
     --qv-graph-special-preview-jsx: #4cbbd9;
     /* Fill of indirectly connected nodes while the graph is faded (createFading): the background */
     --qv-graph-indirect-fill: var(--colorBackground);
-    /* Frame of the legend (legacy #legend, graph.component.scss:167-183) */
+    /* Frame of the legend */
     --qv-legend-bg: color-mix(in oklab, var(--colorBackground) 90%, transparent);
 
     --qv-font-icons: "Material Icons";

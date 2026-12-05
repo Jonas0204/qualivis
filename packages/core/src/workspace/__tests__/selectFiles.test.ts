@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { loadFixture } from '../../../test/golden/loadFixture';
+import { loadFixture } from '../../../test/loadFixture';
 import type { SourceFile } from '../../analysis/analyzeProject';
-import { isComponentFile } from '../../legacy/isComponentFile';
+import { isComponentFile } from '../../analysis/isComponentFile';
 import type { ProjectFiles } from '../projectFiles';
 import { isConfigFile } from '../projectFiles';
 import { isTestFile, selectAppFiles } from '../selectFiles';

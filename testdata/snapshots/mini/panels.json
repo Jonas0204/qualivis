@@ -1,0 +1,1504 @@
+{
+  "app": {
+    "/mini/src/App.js#App": {
+      "header": "Code Quality App (aggregate)",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "65",
+          "valueText": "65/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "10",
+          "valueText": "10/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "3",
+          "valueText": "3/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "16",
+          "valueText": "16/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "34.286",
+          "valueText": "34.286/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.373",
+          "valueText": "0.373/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "2",
+          "valueText": "2/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/base/BaseWidget.js#BaseWidget": {
+      "header": "Code Quality BaseWidget (aggregate)",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "9",
+          "valueText": "9/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "0",
+          "valueText": "0/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "0",
+          "valueText": "0/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "2",
+          "valueText": "2/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "2.4",
+          "valueText": "2.4/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.012",
+          "valueText": "0.012/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "1",
+          "valueText": "1/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/components/Counter.tsx#Counter": {
+      "header": "Code Quality Counter",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "23",
+          "valueText": "23/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "4",
+          "valueText": "4/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "2",
+          "valueText": "2/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "1",
+          "valueText": "1/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "4.667",
+          "valueText": "4.667/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.051",
+          "valueText": "0.051/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "2",
+          "valueText": "2/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/components/Footer.js#Footer": {
+      "header": "Code Quality Footer",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "4",
+          "valueText": "4/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "1",
+          "valueText": "1/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "2",
+          "valueText": "2/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "1",
+          "valueText": "1/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "2.25",
+          "valueText": "2.25/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.005",
+          "valueText": "0.005/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "0",
+          "valueText": "0/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/components/Header.js#Header": {
+      "header": "Code Quality Header (aggregate)",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "16",
+          "valueText": "16/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "9",
+          "valueText": "9/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "6",
+          "valueText": "6/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "1",
+          "valueText": "1/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "5",
+          "valueText": "5/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.012",
+          "valueText": "0.012/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "0",
+          "valueText": "0/20",
+          "level": "ok"
+        }
+      ],
+      "icons": [
+        {
+          "class": "warn",
+          "icon": "device_hub",
+          "description": "Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)"
+        }
+      ]
+    },
+    "/mini/src/components/TodoItem.js#TodoItem": {
+      "header": "Code Quality TodoItem",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "6",
+          "valueText": "6/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "1",
+          "valueText": "1/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "2",
+          "valueText": "2/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "2",
+          "valueText": "2/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "2.667",
+          "valueText": "2.667/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.008",
+          "valueText": "0.008/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "1",
+          "valueText": "1/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/components/TodoList.jsx#TodoList": {
+      "header": "Code Quality TodoList",
+      "metrics": [
+        {
+          "name": "Lines of Code",
+          "description": "The number of lines of code including comments.",
+          "value": "13",
+          "valueText": "13/200",
+          "level": "ok"
+        },
+        {
+          "name": "Lines of JSX Code",
+          "description": "The line count of root level JSX elements.",
+          "value": "8",
+          "valueText": "8/65",
+          "level": "ok"
+        },
+        {
+          "name": "Maximum JSX nesting",
+          "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+          "value": "4",
+          "valueText": "4/8",
+          "level": "ok"
+        },
+        {
+          "name": "Cyclomatic Complexity",
+          "description": "The number of distinct paths through a block of code.",
+          "value": "1",
+          "valueText": "1/30",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Difficulty",
+          "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+          "value": "4.5",
+          "valueText": "4.5/50",
+          "level": "ok"
+        },
+        {
+          "name": "Halstead Bugs",
+          "description": "An estimate for the number of errors in the implementation.",
+          "value": "0.027",
+          "valueText": "0.027/1",
+          "level": "ok"
+        },
+        {
+          "name": "Parameter Count",
+          "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+          "value": "2",
+          "valueText": "2/20",
+          "level": "ok"
+        }
+      ],
+      "icons": []
+    },
+    "/mini/src/components/TodoList.jsx#ConnectedTodoList": {
+      "header": "Code Quality",
+      "metrics": [],
+      "icons": []
+    }
+  },
+  "components": {
+    "/mini/src/App.js#App": {
+      "App": {
+        "header": "Code Quality App (aggregate)",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "65",
+            "valueText": "65/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "10",
+            "valueText": "10/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "3",
+            "valueText": "3/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "16",
+            "valueText": "16/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "34.286",
+            "valueText": "34.286/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.373",
+            "valueText": "0.373/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "2",
+            "valueText": "2/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "constructor": {
+        "header": "Code Quality constructor",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "8",
+            "valueText": "8/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "5.063",
+            "valueText": "5.063/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.041",
+            "valueText": "0.041/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "1",
+            "valueText": "1/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "helper": {
+        "header": "Code Quality helper",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "0.5",
+            "valueText": "0.5/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.001",
+            "valueText": "0.001/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "content_cut",
+            "description": "This function has no this reference and should be extracted into a helper function."
+          }
+        ]
+      },
+      "componentDidMount": {
+        "header": "Code Quality componentDidMount",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "1.5",
+            "valueText": "1.5/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.003",
+            "valueText": "0.003/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "componentWillMount": {
+        "header": "Code Quality componentWillMount",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "1.5",
+            "valueText": "1.5/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.004",
+            "valueText": "0.004/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "report",
+            "description": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+          }
+        ]
+      },
+      "handleIncrement": {
+        "header": "Code Quality handleIncrement",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "7",
+            "valueText": "7/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "2",
+            "valueText": "2/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "8.25",
+            "valueText": "8.25/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.04",
+            "valueText": "0.04/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "loadTodos": {
+        "header": "Code Quality loadTodos",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "4",
+            "valueText": "4/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "5.786",
+            "valueText": "5.786/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.028",
+            "valueText": "0.028/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "computeTotal": {
+        "header": "Code Quality computeTotal",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "7",
+            "valueText": "7/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "3",
+            "valueText": "3/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "15.4",
+            "valueText": "15.4/15",
+            "level": "error"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.036",
+            "valueText": "0.036/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "error",
+            "icon": "warning",
+            "description": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+          },
+          {
+            "class": "warn",
+            "icon": "content_cut",
+            "description": "This function has no this reference and should be extracted into a helper function."
+          }
+        ]
+      },
+      "emptyMethod": {
+        "header": "Code Quality emptyMethod",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "1",
+            "valueText": "1/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "0",
+            "valueText": "0/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0",
+            "valueText": "0/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "delete",
+            "description": "Empty functions should be removed"
+          }
+        ]
+      },
+      "renderTitle": {
+        "header": "Code Quality renderTitle",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "1.5",
+            "valueText": "1.5/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.005",
+            "valueText": "0.005/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "content_cut",
+            "description": "Functions returning JSX should be components (except for the render function in class components)"
+          }
+        ]
+      },
+      "render": {
+        "header": "Code Quality render",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "13",
+            "valueText": "13/60",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/12",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "2.222",
+            "valueText": "2.222/22.5",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.03",
+            "valueText": "0.03/0.6",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/1",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      }
+    },
+    "/mini/src/base/BaseWidget.js#BaseWidget": {
+      "BaseWidget": {
+        "header": "Code Quality BaseWidget (aggregate)",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "9",
+            "valueText": "9/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "0",
+            "valueText": "0/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "0",
+            "valueText": "0/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "2",
+            "valueText": "2/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "2.4",
+            "valueText": "2.4/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.012",
+            "valueText": "0.012/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "1",
+            "valueText": "1/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "shouldComponentUpdate": {
+        "header": "Code Quality shouldComponentUpdate",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "2",
+            "valueText": "2/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.005",
+            "valueText": "0.005/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "1",
+            "valueText": "1/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "render": {
+        "header": "Code Quality render",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "3",
+            "valueText": "3/60",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/12",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "0.5",
+            "valueText": "0.5/22.5",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.001",
+            "valueText": "0.001/0.6",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/1",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "content_cut",
+            "description": "This function has no this reference and should be extracted into a helper function."
+          }
+        ]
+      }
+    },
+    "/mini/src/components/Counter.tsx#Counter": {
+      "Counter#8": {
+        "header": "Code Quality Counter",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "23",
+            "valueText": "23/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "4",
+            "valueText": "4/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "2",
+            "valueText": "2/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "4.667",
+            "valueText": "4.667/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.051",
+            "valueText": "0.051/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "2",
+            "valueText": "2/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "handleClick#11": {
+        "header": "Code Quality handleClick",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "4",
+            "valueText": "4/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "1",
+            "valueText": "1/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.006",
+            "valueText": "0.006/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "formatValue#16": {
+        "header": "Code Quality formatValue",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "6",
+            "valueText": "6/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "3",
+            "valueText": "3/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "4",
+            "valueText": "4/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.018",
+            "valueText": "0.018/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "1",
+            "valueText": "1/6",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "renderBadge#23": {
+        "header": "Code Quality renderBadge",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "1",
+            "valueText": "1/40",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/8",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "0",
+            "valueText": "0/15",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.001",
+            "valueText": "0.001/0.4",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/6",
+            "level": "ok"
+          }
+        ],
+        "icons": [
+          {
+            "class": "warn",
+            "icon": "content_cut",
+            "description": "Functions returning JSX should be components (except for the render function in class components)"
+          }
+        ]
+      }
+    },
+    "/mini/src/components/Footer.js#Footer": {
+      "Footer#3": {
+        "header": "Code Quality Footer",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "4",
+            "valueText": "4/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "1",
+            "valueText": "1/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "2",
+            "valueText": "2/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "2.25",
+            "valueText": "2.25/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.005",
+            "valueText": "0.005/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      }
+    },
+    "/mini/src/components/Header.js#Header": {
+      "Header": {
+        "header": "Code Quality Header (aggregate)",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "16",
+            "valueText": "16/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "9",
+            "valueText": "9/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "6",
+            "valueText": "6/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "5",
+            "valueText": "5/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.012",
+            "valueText": "0.012/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      },
+      "render": {
+        "header": "Code Quality render",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "14",
+            "valueText": "14/60",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/12",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "6",
+            "valueText": "6/22.5",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.01",
+            "valueText": "0.01/0.6",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "0",
+            "valueText": "0/1",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      }
+    },
+    "/mini/src/components/TodoItem.js#TodoItem": {
+      "TodoItem#3": {
+        "header": "Code Quality TodoItem",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "6",
+            "valueText": "6/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "1",
+            "valueText": "1/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "2",
+            "valueText": "2/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "2",
+            "valueText": "2/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "2.667",
+            "valueText": "2.667/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.008",
+            "valueText": "0.008/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "1",
+            "valueText": "1/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      }
+    },
+    "/mini/src/components/TodoList.jsx#TodoList": {
+      "TodoList#5": {
+        "header": "Code Quality TodoList",
+        "metrics": [
+          {
+            "name": "Lines of Code",
+            "description": "The number of lines of code including comments.",
+            "value": "13",
+            "valueText": "13/200",
+            "level": "ok"
+          },
+          {
+            "name": "Lines of JSX Code",
+            "description": "The line count of root level JSX elements.",
+            "value": "8",
+            "valueText": "8/65",
+            "level": "ok"
+          },
+          {
+            "name": "Maximum JSX nesting",
+            "description": "JSX nesting is counted by the number of nested JSX children or JSX elements in JSX expressions starting with 1 for the top level.",
+            "value": "4",
+            "valueText": "4/8",
+            "level": "ok"
+          },
+          {
+            "name": "Cyclomatic Complexity",
+            "description": "The number of distinct paths through a block of code.",
+            "value": "1",
+            "valueText": "1/30",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Difficulty",
+            "description": "The difficulty to write or understand the program, e.g. when doing code review.",
+            "value": "4.5",
+            "valueText": "4.5/50",
+            "level": "ok"
+          },
+          {
+            "name": "Halstead Bugs",
+            "description": "An estimate for the number of errors in the implementation.",
+            "value": "0.027",
+            "valueText": "0.027/1",
+            "level": "ok"
+          },
+          {
+            "name": "Parameter Count",
+            "description": "The number of parameters, analysed statically from the function signature. (ignoring the arguments object)",
+            "value": "2",
+            "valueText": "2/20",
+            "level": "ok"
+          }
+        ],
+        "icons": []
+      }
+    }
+  }
+}

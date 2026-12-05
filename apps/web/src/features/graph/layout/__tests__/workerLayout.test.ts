@@ -144,7 +144,7 @@ describe('createWorkerLayout', () => {
         expect(types()).toEqual(['start', 'halt']);
     });
 
-    it('keeps restored positions at rest and reports the end at once (ADR-011 A22)', () => {
+    it('keeps restored positions at rest and reports the end at once', () => {
         const options = graph({ restore: { running: false } });
         const { engine, requests, ends, types } = startLayout(options);
 
@@ -191,7 +191,7 @@ describe('createWorkerLayout', () => {
         expect(requests.at(-1)).toEqual({ type: 'dragEnd', node: 1, release: true });
     });
 
-    it('releases a dragged node even with Shift in the flow layout, like the legacy app', () => {
+    it('releases a dragged node even with Shift in the flow layout', () => {
         const options = graph({ flow: { constraints: [] } });
         const [first] = options.nodes as [LayoutNode];
         const { engine, requests } = startLayout(options);

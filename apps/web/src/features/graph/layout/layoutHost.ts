@@ -48,7 +48,7 @@ const idleMs = 4;
  * The layout inside the web worker: the same solver as on the main thread (forceSolver.ts), with
  * the grid collision, by the same clock (tickClock.ts). It ticks however long the page takes to
  * draw a frame, and sends the positions when the page has taken the last ones, so slow frames no
- * longer slow the layout down (P08-S09). Returns the handler for the messages of the page.
+ * longer slow the layout down. Returns the handler for the messages of the page.
  */
 export const createLayoutHost = ({
     post,

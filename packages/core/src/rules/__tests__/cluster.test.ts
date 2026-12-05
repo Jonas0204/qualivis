@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { readGolden } from '../../../test/golden/loadFixture';
 import type { Node } from '../../model/graph';
 import { computeClusters } from '../cluster';
 
 const fn = (id: string): Node => ({ id, type: 'innerFunction' });
 const component: Node = { id: 'App', type: 'component' };
 const link = (source: Node, target: Node) => ({ source, target });
-
-type DomGraph = {
-    hasClusterButton: boolean;
-    nodes: { id: string; type: Node['type']; cluster: number | null }[];
-    links: { source: string; target: string }[];
-};
 
 describe('computeClusters', () => {
     it('puts two separate pairs into two clusters', () => {
@@ -64,24 +57,5 @@ describe('computeClusters', () => {
             link(nodes[3], nodes[4]),
         ];
         expect(computeClusters(nodes, links)).toEqual(computeClusters(nodes, links));
-    });
-
-    it('matches the legacy clusters of the component view of App (mini)', () => {
-        const dom = readGolden('mini', 'legacy-dom-component-mini_src_App_js_App.json') as DomGraph;
-        const nodes: Node[] = dom.nodes.map(({ id, type }) => ({ id, type }));
-        const byId = new Map(nodes.map(node => [node.id, node]));
-        const links = dom.links.map(({ source, target }) => {
-            const from = byId.get(source);
-            const to = byId.get(target);
-            if (!from || !to) throw new Error(`link ${source} → ${target} not in the golden nodes`);
-            return link(from, to);
-        });
-
-        const { clusters, hasCluster } = computeClusters(nodes, links);
-
-        for (const node of dom.nodes) {
-            expect(clusters[node.id], node.id).toBe(node.cluster ?? undefined);
-        }
-        expect(hasCluster).toBe(dom.hasClusterButton);
     });
 });

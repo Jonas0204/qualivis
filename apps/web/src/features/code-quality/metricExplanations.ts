@@ -1,6 +1,6 @@
 /**
- * What a metric of the code quality panel measures and how the analysis computes it (ADR-011
- * A23). The rules follow typhonjs-escomplex 0.1 with its default settings (sloc, cyclomatic,
+ * What a metric of the code quality panel measures and how the analysis computes it. The
+ * rules follow typhonjs-escomplex 0.1 with its default settings (sloc, cyclomatic,
  * Halstead, parameters) and the JSX counting of the analysis (traverseHelper getLinesOfCode and
  * getMaxJSXNesting).
  */

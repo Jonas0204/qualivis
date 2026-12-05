@@ -9,7 +9,7 @@ let app: ViewGraph;
 let component: ViewGraph;
 
 beforeAll(() => {
-    // The legacy rules log nodes without a report (K5).
+    // The rules log nodes without a report.
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const result = analyzeProject(loadFixture('mini'));
     app = selectViewGraph(result, undefined) as ViewGraph;
@@ -44,7 +44,7 @@ describe('graphModel', () => {
         expect(app.graph.nodes.every(node => !('x' in node))).toBe(true);
     });
 
-    it('shows a view again with its positions when the nodes and their sizes fit (A22)', () => {
+    it('shows a view again with its positions when the nodes and their sizes fit', () => {
         const before = laidOut(show(initialGraphModel, app));
         const nodes = before.shown?.model.nodes ?? [];
         const saved: SavedViews = new WeakMap([
@@ -74,7 +74,7 @@ describe('graphModel', () => {
         expect(otherSizes.shown?.restored).toBeUndefined();
     });
 
-    it('resets a component-only metric for the component view and keeps it on clear (N11)', () => {
+    it('resets a component-only metric for the component view and keeps it on clear', () => {
         const jsx = graphModel(show(initialGraphModel, app), {
             type: 'sizeBy',
             metric: 'sloc.jsx',
@@ -91,7 +91,7 @@ describe('graphModel', () => {
         });
     });
 
-    it('removes nodes from this graph only and goes on from the positions (G5)', () => {
+    it('removes nodes from this graph only and goes on from the positions', () => {
         const before = laidOut(show(initialGraphModel, app));
         const [first, second] = before.shown?.model.nodes ?? [];
 

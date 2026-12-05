@@ -1,3 +1,3 @@
-/* Served locally instead of the Google CDN used by the legacy index.html. The text uses the system
+/* Served locally instead of from a CDN. The text uses the system
    font of the common components (theme.css); only the icon font is loaded. */
 @import "@fontsource/material-icons";

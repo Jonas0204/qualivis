@@ -28,7 +28,7 @@ const styles = {
     left: { ...bar, left: 8 },
     right: { ...bar, right: 8 },
     clusterToggle: { marginRight: 12 },
-    // The width of the legacy mat-select.
+    // The width of the select field.
     sizeMetric: { width: 180 },
 } satisfies Record<string, CSSProperties>;
 
@@ -39,7 +39,7 @@ const sizeMetricOptions = (view: View): SelectOption[] =>
         .map(([value, metric]) => ({ value, label: metric.name }));
 
 /**
- * Action bars above the graph (legacy graph.component.html:165-218): back and stopping the layout
+ * Action bars above the graph: back and stopping the layout
  * on the left; cluster, size metric, zoom and full screen on the right.
  */
 export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsProps) => {
@@ -50,7 +50,7 @@ export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsP
         <>
             <div style={styles.left}>
                 {componentId !== undefined && (
-                    // As in the legacy app not in a project with one component, which shows its
+                    // Not in a project with one component, which shows its
                     // graph without an id. useUrlState removes `?id=` from the URL.
                     <ActionButton
                         tooltip="Back to app graph"

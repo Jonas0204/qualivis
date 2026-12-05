@@ -1,12 +1,11 @@
-// Geometry of the main circle and the preview circles of app view nodes (legacy
-// graph.component.ts:811-857, 984-1028, 1130-1156).
+// Geometry of the main circle and the preview circles of app view nodes.
 import type { Node } from '../model/graph';
 import { graphSettings } from '../model/graphSettings';
 import type { View } from './nodeVisuals';
 
 const { previewCircleRadius, circleStrokeWidth } = graphSettings;
 
-/** Room for the preview circles around app view nodes (legacy getCirclePreviewWidth, = 14). */
+/** Room for the preview circles around app view nodes (14). */
 export const previewWidth = (previewCircleRadius + circleStrokeWidth / 2) * 4;
 
 /** Radius of the main circle without its stroke; app view nodes include the preview width. */
@@ -22,7 +21,7 @@ export const mainRadius = (width: number, view: View): number => {
 export const outerRadius = (width: number, view: View): number =>
     mainRadius(width, view) + circleStrokeWidth / 2 + previewWidth / 4;
 
-/** Angle of the preview circle with this index on a ring of this radius (legacy getCircleIndexValue). */
+/** Angle of the preview circle with this index on a ring of this radius. */
 export const indexAngle = (index: number, radius: number): number =>
     (index / radius) * (previewCircleRadius + circleStrokeWidth / 2) * 2;
 
@@ -36,7 +35,7 @@ export type PreviewCircle = {
 
 const fullCircle = Math.PI * 2;
 
-/** Class of the preview circle of a function in the legacy markup; G2 compares it. */
+/** Class of the preview circle of a function. */
 const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): string => {
     let className = `function ${fn.type}`;
     if (fn.returnsJSX) {
@@ -49,7 +48,7 @@ const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): st
 };
 
 /**
- * Preview circles of an app view node, one per function in the given order. Legacy quirk V6: the
+ * Preview circles of an app view node, one per function in the given order. The
  * radius comes from the width of the parent node. A circle is hidden when the next but one would
  * pass a full turn.
  */

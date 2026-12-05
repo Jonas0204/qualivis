@@ -11,8 +11,8 @@ export type NodeDragContext = {
 };
 
 /**
- * Drags nodes like d3-drag 1.x did in the legacy app (graph.component.ts:703-708, 1091-1120): the
- * node keeps its offset to the pointer, the engine reacts as in its legacy drag handler. The drag
+ * Drags nodes like d3-drag 1.x: the node keeps its offset to the pointer, and the engine reacts
+ * to the drag. The drag
  * starts with the first move, so a pointer down without a move stays a click.
  */
 export class NodeDrag {

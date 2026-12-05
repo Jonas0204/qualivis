@@ -1,15 +1,15 @@
-import { findReport } from '../legacy/findReport';
-import { generateAppGraph } from '../legacy/generateAppGraph';
-import { isComponentFile } from '../legacy/isComponentFile';
-import { parse } from '../legacy/parser';
-import { traverse } from '../legacy/traverse';
 import type { AstWithPath, FileMap } from '../model/fileMap';
 import type { Graph } from '../model/graph';
 import type { EscomplexReport } from '../model/report';
 import { analyzeModules } from './escomplex';
+import { findReport } from './findReport';
+import { generateAppGraph } from './generateAppGraph';
 import { hasSingleComponent } from './hasSingleComponent';
+import { isComponentFile } from './isComponentFile';
+import { parse } from './parser';
 import { sortFiles } from './sortFiles';
 import { stripTypeWrappers } from './stripTypeWrappers';
+import { traverse } from './traverse';
 
 export type SourceFile = {
     /** Absolute project path starting with '/', e.g. '/my-app/src/App.js'. */
@@ -19,13 +19,13 @@ export type SourceFile = {
 
 export type AnalysisResult = {
     fileMap: FileMap;
-    /** Empty ({ nodes: [], links: [] }) for single-component projects (legacy). */
+    /** Empty ({ nodes: [], links: [] }) for single-component projects. */
     appGraph: Graph;
     report: EscomplexReport;
 };
 
 export type AnalyzeAsyncOptions = {
-    /** Called with the cumulated progress in percent (0..100), like the legacy progress bar. */
+    /** Called with the cumulated progress in percent (0..100). */
     onProgress?: (percent: number) => void;
     /** An AbortSignal: once aborted, the analysis stops at the next file and rejects. */
     signal?: { readonly aborted: boolean };
@@ -33,8 +33,8 @@ export type AnalyzeAsyncOptions = {
 
 /**
  * Work between two yields, about one frame: the page can draw the progress bar and handle input
- * without waiting after every file. The legacy app waited with `setTimeout(0)` after every file
- * (data.service.ts:51,224), which browsers stretch to at least 4 ms once timeouts nest.
+ * without waiting after every file: `setTimeout(0)` after every file would take at least 4 ms each
+ * once timeouts nest.
  */
 const yieldBudgetMs = 16;
 
@@ -50,18 +50,17 @@ const yieldToHost = () =>
         port2.postMessage(undefined);
     });
 
-/** Keeps files with components or a default export pointing to a file (data.service.ts:59-66). */
+/** Keeps files with components or a default export pointing to a file. */
 const filterFileMap = (fileMap: FileMap): FileMap =>
     Object.fromEntries(
         Object.entries(fileMap).filter(
             ([_, file]) =>
                 (file.components && Object.keys(file.components).length > 0) ||
-                // biome-ignore lint/complexity/useOptionalChain: kept verbatim from data.service.ts:63
-                (file.defaultExport && file.defaultExport.startsWith('/'))
+                file.defaultExport?.startsWith('/')
         )
     );
 
-/** Attaches the escomplex report to every component graph node (data.service.ts:71-81). */
+/** Attaches the escomplex report to every component graph node. */
 const attachReports = (fileMap: FileMap, report: EscomplexReport): void => {
     for (const [fileName, file] of Object.entries(fileMap)) {
         for (const [componentName, component] of Object.entries(file.components || {})) {
@@ -75,7 +74,7 @@ const attachReports = (fileMap: FileMap, report: EscomplexReport): void => {
 };
 
 /**
- * The legacy pipeline (data.service.ts:28-91) as one generator, shared by the sync and the async
+ * The analysis as one generator, shared by the sync and the async
  * entry point. It yields the progress increment after each parsed and each traversed file.
  */
 const pipeline = function* (files: readonly SourceFile[]): Generator<number, AnalysisResult> {
@@ -102,14 +101,14 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Ana
         fileMap[file.path] = {
             code: file.code,
             components,
-            defaultExport: defaultExport as string, // legacy: null if there is none
+            defaultExport: defaultExport as string, // null if there is none
         };
         yield progressPercent;
     }
 
     const result = filterFileMap(fileMap);
     attachReports(result, report);
-    // Legacy quirk K1 (02-analyse-kern.md §6): never undefined, traverse always sets components.
+    // Never undefined: traverse always sets components.
     const appGraph = hasSingleComponent(result)
         ? { nodes: [], links: [] }
         : (generateAppGraph(result, componentFiles, report) as Graph);
@@ -117,8 +116,8 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Ana
 };
 
 /**
- * Analyses a project like the legacy app: file map with component graphs, app graph and
- * escomplex report. Input order does not matter (ADR-006). Throws on syntax errors and logs the
+ * Analyses a project: file map with component graphs, app graph and escomplex report. Input
+ * order does not matter. Throws on syntax errors and logs the
  * path of the file.
  */
 export const analyzeProject = (files: readonly SourceFile[]): AnalysisResult => {

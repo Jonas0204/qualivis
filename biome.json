@@ -2,15 +2,7 @@
     "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
     "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
     "files": {
-        "includes": [
-            "**",
-            "!legacy",
-            "!testdata",
-            "!.cache",
-            "!**/dist",
-            "!pnpm-lock.yaml",
-            "!**/*.md"
-        ]
+        "includes": ["**", "!testdata", "!.cache", "!**/dist", "!pnpm-lock.yaml", "!**/*.md"]
     },
     "formatter": { "indentStyle": "space", "indentWidth": 4, "lineWidth": 100 },
     "javascript": {
@@ -72,7 +64,9 @@
             "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
         },
         {
-            "includes": ["packages/core/src/legacy/**"],
+            "includes": [
+                "packages/core/src/analysis/{findReport,generateAppGraph,isComponentFile,nestedStringAccess,parser,traverse,traverseClassComponent,traverseFunctionComponent,traverseHelper}.ts"
+            ],
             "formatter": { "enabled": false },
             "linter": {
                 "rules": {
@@ -99,17 +93,6 @@
                         "noUnusedVariables": "off"
                     },
                     "nursery": { "useConsistentFunctionStyle": "off" }
-                }
-            }
-        },
-        {
-            "includes": ["tools/legacy/capture.browser.js"],
-            "linter": {
-                "rules": {
-                    "complexity": {
-                        "useOptionalChain": "off",
-                        "noExcessiveCognitiveComplexity": "off"
-                    }
                 }
             }
         }

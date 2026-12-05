@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { readGolden } from '../../../test/golden/loadFixture';
 import { brightenColor, clusterColor, clusterPaint } from '../color';
 
-type ClusterColors = { colors: { id: string; cluster: number; fill: string; stroke: string }[] };
+/** Fill and stroke of the first clusters. */
+const paints = [
+    { cluster: 0, fill: 'rgb(224, 199, 246)', stroke: 'rgb(150, 63, 226)' },
+    { cluster: 1, fill: 'rgb(218, 246, 199)', stroke: 'rgb(128, 226, 63)' },
+    { cluster: 2, fill: 'rgb(246, 199, 199)', stroke: 'rgb(226, 63, 63)' },
+    { cluster: 3, fill: 'rgb(192, 213, 245)', stroke: 'rgb(41, 114, 223)' },
+    { cluster: 4, fill: 'rgb(245, 220, 192)', stroke: 'rgb(223, 137, 41)' },
+    { cluster: 5, fill: 'rgb(179, 244, 196)', stroke: 'rgb(28, 186, 70)' },
+    { cluster: 6, fill: 'rgb(243, 210, 173)', stroke: 'rgb(164, 99, 24)' },
+];
 
 describe('clusterColor', () => {
-    it('uses the legacy palette', () => {
+    it('takes the colour from the palette', () => {
         expect(clusterColor(0)).toBe('#8321d9');
         expect(clusterColor(3)).toBe('#1d5ebf');
         expect(clusterColor(19)).toBe('#4b5573');
@@ -18,10 +26,8 @@ describe('clusterColor', () => {
 });
 
 describe('brightenColor', () => {
-    it('gives the same fill and stroke as the legacy app (mini, component view of App)', () => {
-        const { colors } = readGolden('mini', 'legacy-cluster-colors.json') as ClusterColors;
-        expect(colors.length).toBeGreaterThan(0);
-        for (const { cluster, fill, stroke } of colors) {
+    it('brightens the cluster colour to fill and stroke', () => {
+        for (const { cluster, fill, stroke } of paints) {
             const color = clusterColor(cluster);
             expect(brightenColor(color, 0.75)).toBe(fill);
             expect(brightenColor(color, 0.15)).toBe(stroke);
@@ -42,9 +48,8 @@ describe('brightenColor', () => {
 });
 
 describe('clusterPaint', () => {
-    it('paints a node of the component view like the legacy app', () => {
-        const { colors } = readGolden('mini', 'legacy-cluster-colors.json') as ClusterColors;
-        for (const { cluster, fill, stroke } of colors) {
+    it('paints a node of the component view with fill and stroke of its cluster', () => {
+        for (const { cluster, fill, stroke } of paints) {
             expect(clusterPaint(cluster, 'component', true)).toEqual({ fill, stroke });
         }
     });

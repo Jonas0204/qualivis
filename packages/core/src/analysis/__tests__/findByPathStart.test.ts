@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { generateAppGraph } from '../../legacy/generateAppGraph';
 import type { FileMap } from '../../model/fileMap';
 import { findByPathStart } from '../findByPathStart';
+import { generateAppGraph } from '../generateAppGraph';
 
 describe('findByPathStart', () => {
     const find = (paths: readonly string[], start: string) =>

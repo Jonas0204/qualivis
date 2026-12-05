@@ -1,6 +1,6 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
-    "ignore": ["legacy/**", "testdata/**", "tools/legacy/*.browser.js"],
+    "ignore": ["testdata/**"],
     "ignoreDependencies": ["@fontsource/material-icons"],
     "workspaces": {
         ".": {
@@ -13,7 +13,6 @@
             "ignoreDependencies": ["@types/react", "@types/react-dom"]
         },
         "packages/core": {
-            "ignore": ["src/legacy/**"],
             "includeEntryExports": true
         },
         "apps/web": {}

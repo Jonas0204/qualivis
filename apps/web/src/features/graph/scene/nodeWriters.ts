@@ -4,8 +4,7 @@ import { formatRounded } from '../../../lib/round';
 import { fadedOpacity } from './fade';
 import { forEachNodeGroup } from './sceneIndex';
 
-// The node groups get position and fading from here, not from React (P08-S09; the legacy app also
-// set them in its tick and fade handlers, graph.component.ts:657-671, 711-809). Each writer keeps
+// The node groups get position and fading from here, not from React. Each writer keeps
 // what it wrote last per group and writes only changes, so that a frame or a fade touches few
 // styles; React leaves these attributes alone, as it never sets them.
 

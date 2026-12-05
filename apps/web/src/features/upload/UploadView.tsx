@@ -121,12 +121,12 @@ const UploadCard = ({ onProject, onReadError }: UploadCardProps) => {
 
 /**
  * Start page: takes the upload and starts the analysis. With at least two app candidates (a
- * monorepo) the user first chooses the app folder (ADR-019).
+ * monorepo) the user first chooses the app folder.
  */
 export const UploadView = () => {
     const store = useStore();
     const analysisError = useAtomValue(analysisErrorAtom);
-    // The error of the last upload, before any analysis (ADR-011 A27).
+    // The error of the last upload, before any analysis.
     const [uploadError, setUploadError] = useState<string>();
     const error = uploadError ?? analysisError;
     const [appChoice, setAppChoice] = useState<AppChoice>();

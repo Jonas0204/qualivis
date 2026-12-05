@@ -7,9 +7,9 @@ import { cjsDefault } from './interop';
 const ESComplexProject = cjsDefault(_ESComplexProject);
 
 /**
- * Runs typhonjs-escomplex-project like the legacy browser bundle did: with a POSIX path module
- * (legacy: the `path` npm polyfill). Node's win32 `path` would change project-level metrics
- * (adjacencyList, visibilityList, coreSize, ...) and does not exist in the browser (ADR-005).
+ * Runs typhonjs-escomplex-project with a POSIX path module (path-browserify). Node's win32 `path`
+ * would change project-level metrics (adjacencyList, visibilityList, coreSize, ...) and does not
+ * exist in the browser.
  * The library only analyses the modules: its own project-level metrics take far too long.
  */
 export const analyzeModules = (

@@ -5,7 +5,7 @@ import { createTickClock } from './tickClock';
 import type { LayoutEngine, LayoutRestore } from './types';
 
 export type ForceLayoutOptions = ForceSolverOptions & {
-    /** Positions of an earlier layout of the graph to go on from (ADR-011 A22). */
+    /** Positions of an earlier layout of the graph to go on from. */
     restore?: LayoutRestore;
 };
 
@@ -72,7 +72,7 @@ export const createForceLayout = (options: ForceLayoutOptions): LayoutEngine => 
     return {
         start: () => {
             // A layout restored at rest ends at once, as after a normal end, so that dragging
-            // wakes it up the same way (ADR-011 A22).
+            // wakes it up the same way.
             if (options.restore?.running === false) {
                 solver.freeze();
                 notify('end');

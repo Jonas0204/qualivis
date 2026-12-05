@@ -8,7 +8,7 @@
     background: var(--colorBackground);
 }
 
-/* legacy graph.component.html: inline style of the SVG */
+/* The SVG of the graph */
 .qv-graph {
     position: absolute;
     display: block;

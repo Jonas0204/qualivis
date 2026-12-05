@@ -48,7 +48,7 @@ const startLayout = (options: ForceLayoutOptions): Run => {
 };
 
 describe('createForceSimulation', () => {
-    it('uses the legacy forces', () => {
+    it('uses the default forces', () => {
         const options = chain(8);
         const [first, second] = options.nodes;
         const [firstLink] = options.links;
@@ -95,7 +95,7 @@ describe('createForceSimulation', () => {
         expect(chargeOf(chain(25))).toBe(-400);
     });
 
-    it('takes half the legacy minimum charge in the flow layout', () => {
+    it('takes half the minimum charge in the flow layout', () => {
         expect(chargeOf({ ...chain(8), flow: flow() })).toBe(-200);
     });
 });
@@ -218,7 +218,7 @@ describe.each([
         run.engine.stop();
     });
 
-    it('keeps restored positions at rest and reports the end without a tick (ADR-011 A22)', () => {
+    it('keeps restored positions at rest and reports the end without a tick', () => {
         const options = layoutOptions(3);
         for (const [index, each] of options.nodes.entries()) {
             Object.assign(each, { x: index * 100, y: index * 150 });
@@ -313,7 +313,7 @@ describe('createForceLayout dragging', () => {
         layout.stop();
     });
 
-    it('releases a dragged node even with Shift in the flow layout, like the legacy app', () => {
+    it('releases a dragged node even with Shift in the flow layout', () => {
         const options = chain(3);
         const [first] = options.nodes;
         if (!first) {

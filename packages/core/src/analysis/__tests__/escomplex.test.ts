@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parse } from '../../legacy/parser';
 import { analyzeModules } from '../escomplex';
+import { parse } from '../parser';
 
 const files = [
     {

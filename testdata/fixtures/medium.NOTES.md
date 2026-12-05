@@ -4,7 +4,7 @@ Generated test project (no external source, no license file): a smaller version 
 [`large`](large.NOTES.md) for everyday work on graphs with several hundred nodes. It has the same
 design system, layout and shared components, but only 12 of the 30 features, and feature
 components render fewer design-system and shared components. One package, about 30,000 lines in
-708 files. The legacy app was not run on it, so there are no goldens.
+708 files. It has no snapshots (too large).
 
 The files come from `tools/fixtures/generate-fixture.mjs` (preset `medium`) with a fixed seed. Do
 not edit them by hand: change the generator, delete the folder and run

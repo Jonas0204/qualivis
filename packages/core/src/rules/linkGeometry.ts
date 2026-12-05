@@ -4,9 +4,8 @@ export type Point = { x: number; y: number };
 
 /**
  * End of a link: it stops at the outer edge of the target's stroke (main radius + 0.5), so the
- * arrowhead touches the circle (legacy graph.component.ts:615-642). When source
- * and target are at the same place, the legacy division by zero gives NaN; the graph does not
- * draw such a link.
+ * arrowhead touches the circle. When source and target are at the same place, the division by
+ * zero gives NaN; the graph does not draw such a link.
  */
 export const linkEnd = (source: Point, target: Point, targetMainRadius: number): Point => {
     const diffX = target.x - source.x;

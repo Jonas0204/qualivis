@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadFixture } from '../../../test/golden/loadFixture';
+import { loadFixture } from '../../../test/loadFixture';
 import { createImportResolver } from '../resolveImport';
 import { rewriteImports } from '../rewriteImports';
 

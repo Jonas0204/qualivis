@@ -4,8 +4,7 @@ export type Debounced = (() => void) & {
 };
 
 /**
- * Calls `fn` once `wait` ms have passed without another call (legacy helper/debounce.ts, without
- * the unused `immediate`).
+ * Calls `fn` once `wait` ms have passed without another call.
  */
 export const debounce = (fn: () => void, wait: number): Debounced => {
     let timeout: ReturnType<typeof setTimeout> | undefined;

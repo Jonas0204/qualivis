@@ -2,7 +2,7 @@ import type { AnalysisResult } from '@qualivis/core';
 import { atom } from 'jotai';
 
 export type AnalysisState = {
-    /** Set while the analysis runs; `undefined` hides the progress bar, as in the legacy app. */
+    /** Set while the analysis runs; `undefined` hides the progress bar. */
     progress: number | undefined;
     result: AnalysisResult | undefined;
     error: string | undefined;

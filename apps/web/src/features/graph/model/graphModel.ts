@@ -41,8 +41,7 @@ export const initialGraphModel: GraphModelState = {
 
 /**
  * A new copy for every graph: the layout writes positions into its nodes and links, so they must
- * not be the value of an atom. Clusters and constraints leave out the removed nodes, as the legacy
- * restart computed them again (createSimulation, 563-574).
+ * not be the value of an atom. Clusters and constraints leave out the removed nodes.
  */
 const buildModel = (viewGraph: ViewGraph, removedIds: readonly string[], sizing: NodeSizing) =>
     buildViewModel(withoutNodes(viewGraph.graph, removedIds), { view: viewGraph.view, ...sizing });
@@ -70,7 +69,7 @@ export const graphModel = (state: GraphModelState, action: GraphModelAction): Gr
                 viewGraph.view === 'component' && qualityMetrics[state.sizeMetric]?.componentOnly
                     ? graphSettings.defaultSizeMetric
                     : state.sizeMetric;
-            // G5: another graph (other view, new analysis) shows all nodes again.
+            // Another graph (other view, new analysis) shows all nodes again.
             const removedIds = state.shown?.viewGraph === viewGraph ? state.shown.removedIds : [];
             const sizing = { sizeMetric, nodeSizesBasedOnMetrics };
             const model = buildModel(viewGraph, removedIds, sizing);

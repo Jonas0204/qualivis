@@ -4,7 +4,7 @@ import { GraphView } from './GraphView';
 
 /**
  * The graph page: graph | code quality side by side. Each component sizes itself in the row; full
- * screen (G13) hides the panel, and GraphView fits the graph in afterwards.
+ * screen hides the panel, and GraphView fits the graph in afterwards.
  */
 export const GraphPage = () => (
     <div className={styles.page}>

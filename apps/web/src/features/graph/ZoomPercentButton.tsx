@@ -14,7 +14,7 @@ export const ZoomPercentButton = ({ percent, onClick }: ZoomPercentButtonProps) 
     const value = useSyncExternalStore(percent.subscribe, percent.get);
     return (
         <Tooltip text="Zoom to 100%">
-            {/* Legacy: below 0.5 % the percent rounds to 0 and showed as 100 %. */}
+            {/* Known quirk: below 0.5 % the percent rounds to 0 and shows as 100 %. */}
             <Button onClick={onClick}>{value || 100}%</Button>
         </Tooltip>
     );

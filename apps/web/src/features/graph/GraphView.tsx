@@ -14,14 +14,14 @@ import type { LabelMeasure } from './scene/labels';
 import { useFitOnFullScreen, useGraphScene } from './scene/useGraphScene';
 import './graph.css';
 
-/** The settings of the graph; full screen is an atom of its own until the settings come (P07). */
+/** The settings of the graph; full screen is an atom of its own until the settings come. */
 export type GraphOptions = Omit<Required<Settings>, 'fullScreen'>;
 
 /** `createLayout`, `measure` and `measureLabel` are read once, when the graph view mounts. */
 export type GraphViewProps = {
     /** Builds the layout engine; tests pass a fake one. */
     createLayout?: LayoutFactory;
-    /** The legacy defaults until the settings come in P07. */
+    /** The defaults until the settings come. */
     settings?: GraphOptions;
     /** Measurements for zoom to fit; tests pass fixed ones, since jsdom has no layout. */
     measure?: CameraMeasure;
@@ -31,7 +31,7 @@ export type GraphViewProps = {
 
 /**
  * Graph of the current view with legend and action bars. The model decides which graph is shown;
- * the scene lays it out and does pan, zoom, drag, fading and labels (ADR-021).
+ * the scene lays it out and does pan, zoom, drag, fading and labels.
  */
 export const GraphView = ({
     createLayout = createDefaultLayout,
@@ -56,7 +56,7 @@ export const GraphView = ({
         shown,
     });
     useFitOnFullScreen(scene);
-    // G15: cluster colours; the legacy app kept them on when the view changed.
+    // Cluster colours stay on when the view changes.
     const [showCluster, setShowCluster] = useState(false);
 
     return (

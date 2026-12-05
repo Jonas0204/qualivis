@@ -1,4 +1,3 @@
-// Copied from legacy/angular/src/app/constants/cluster-colors.ts (unused d3SchemeCategory10 left out).
 export const clusterColors = [
     '#8321d9',
     '#6ad921',

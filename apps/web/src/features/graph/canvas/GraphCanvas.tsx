@@ -14,7 +14,7 @@ type GraphCanvasProps = {
     nodes: readonly VisualNode[];
     view: View;
     options: GraphNodeOptions;
-    /** Cluster colours ("Toggle cluster"); off by default as in the legacy app. */
+    /** Cluster colours ("Toggle cluster"); off by default. */
     showCluster: boolean;
     /** Drawn after the SVG with the ids of its defs, e.g. the legend. */
     children?: ReactNode;
@@ -43,7 +43,6 @@ export const GraphCanvas = ({
         <GraphDefsContext value={defIds}>
             <svg ref={bindSvg} className="qv-graph" role="img" aria-label="Component graph">
                 <GraphDefs />
-                {/* legacy #zoomGroup */}
                 <g ref={bindZoomGroup} className="zoom-group">
                     <GraphLinks bind={bindLinks} />
                     <GraphNodes

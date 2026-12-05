@@ -1,5 +1,4 @@
-// Prepares a graph for drawing the way GraphComponent does (legacy graph.component.ts:166-171 and
-// createSimulation, 563-569).
+// Prepares a graph for drawing.
 import type { Graph, Link, Node } from '../model/graph';
 import { computeClusters } from './cluster';
 import type { VisualIcon } from './icons';
@@ -49,8 +48,8 @@ const resolveLinks = (links: readonly Link[], nodes: readonly VisualNode[]): Vis
             console.error('Did not find link target in nodes:', link.target);
         }
 
-        // The legacy app kept such a link and d3 then threw "node not found"; it is left out here
-        // instead (user, 09.11.2026). The fixtures have no such link.
+        // d3 would throw "node not found" for such a link, so it is left out. The fixtures have
+        // none.
         return source && target ? [{ ...link, source, target }] : [];
     });
 };
@@ -59,8 +58,8 @@ const resolveLinks = (links: readonly Link[], nodes: readonly VisualNode[]): Vis
  * Everything the graph view draws for one graph: nodes with size, warning level, icons and (only
  * in the component view) Louvain cluster, links between those nodes and the React constraints of
  * the component view. Nodes and links are copies, because the layout writes positions into them;
- * the graph itself stays unchanged. Flat copies are enough (the legacy app copied everything, with
- * the reports, as JSON): the layout writes no nested values.
+ * the graph itself stays unchanged. Flat copies are enough: the layout writes
+ * no nested values.
  */
 export const buildViewModel = (graph: Graph, options: VisualOptions): ViewModel => {
     const nodes: VisualNode[] = graph.nodes.map(node => ({

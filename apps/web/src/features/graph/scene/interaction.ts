@@ -16,11 +16,9 @@ export type InteractionHandlers = {
 };
 
 /**
- * Clicks on a node (legacy onNodeClick and createPreviewCircles, graph.component.ts:825-827,
- * 1030-1048): a preview circle selects its function (G4, raw graph nodes have no icons, Q5), the
- * overlay circle selects the node (G1) or removes it with Ctrl (G5); each fades to the node, only
- * the removal does not: the legacy fading of that click reached only the nodes drawn before the
- * restart.
+ * Clicks on a node: a preview circle selects its function (raw graph nodes have no icons), the
+ * overlay circle selects the node or removes it with Ctrl; each fades to the node, only the
+ * removal does not: the node is gone and the layout restarts.
  */
 const click = (hit: NodeHit, event: MouseEvent, handlers: InteractionHandlers) => {
     const { node } = hit;
@@ -75,10 +73,9 @@ export const bindNodeEvents = (layer: SVGGElement, handlers: InteractionHandlers
         },
         { signal }
     );
-    // G3 (legacy createNodeGroup, graph.component.ts:693-701): a component of the app graph with
+    // A component of the app graph with
     // inner functions opens its component view (useUrlState adds `?id=`). Components without a
-    // graph have no functions; there the legacy handler threw on `functions.length`, here nothing
-    // happens.
+    // graph have no functions; there nothing happens.
     layer.addEventListener(
         'dblclick',
         event => {
@@ -89,7 +86,7 @@ export const bindNodeEvents = (layer: SVGGElement, handlers: InteractionHandlers
         },
         { signal }
     );
-    // G6: fade while the pointer is over a node with Ctrl held.
+    // Fade while the pointer is over a node with Ctrl held.
     layer.addEventListener(
         'pointerover',
         event => {
@@ -112,7 +109,7 @@ export const bindNodeEvents = (layer: SVGGElement, handlers: InteractionHandlers
     return () => controller.abort();
 };
 
-/** G7 (legacy deselectNodes, graph.component.ts:1172-1177): a click on the background itself. */
+/** A click on the background itself. */
 export const bindBackgroundEvents = (
     svg: SVGSVGElement,
     handlers: Pick<InteractionHandlers, 'deselect' | 'fadeIn'>

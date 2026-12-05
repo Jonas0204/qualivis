@@ -117,7 +117,7 @@ describe('GraphView', () => {
         vi.restoreAllMocks();
     });
 
-    it('draws the graph and fits it in after the first end of a run only (G17)', async () => {
+    it('draws the graph and fits it in after the first end of a run only', async () => {
         const { layout, svg, zoom } = draw();
         expect(zoom()).toEqual(unzoomed);
 
@@ -135,7 +135,7 @@ describe('GraphView', () => {
         expect(zoom()).toEqual({ ...fitted, x: 67.5 });
     });
 
-    it('keeps the zoom at the end without "auto zoom", but fits in on full screen (G17, G13)', () => {
+    it('keeps the zoom at the end without "auto zoom", but fits in on full screen', () => {
         const { layout, store, zoom } = draw({ settings: { ...defaultSettings, autoZoom: false } });
 
         end(layout.last());
@@ -147,7 +147,7 @@ describe('GraphView', () => {
         expect(zoom()).toEqual(fitted);
     });
 
-    it('moves the drawn nodes in a layout frame without rendering (P08-S09)', () => {
+    it('moves the drawn nodes in a layout frame without rendering', () => {
         const { layout, groups } = draw();
         resetPerfStats();
 
@@ -159,7 +159,7 @@ describe('GraphView', () => {
         expect(perfSnapshot().counts).toEqual({});
     });
 
-    it('renders neither on pan and wheel nor on fading; a selection renders its nodes (§4)', () => {
+    it('renders neither on pan and wheel nor on fading; a selection renders its nodes', () => {
         const { layout, svg, overlay, group } = draw();
         end(layout.last());
         wait(300);
@@ -216,7 +216,7 @@ describe('GraphView', () => {
         expect(paths.some(data => data !== null && data.length > 0)).toBe(true);
     });
 
-    it('selects and fades on a click on a node, shows all on a click on the background (G1, G7)', () => {
+    it('selects and fades on a click on a node, shows all on a click on the background', () => {
         const { store, svg, overlay, opacities, linkFade } = draw();
 
         fireEvent.click(overlay('App'));
@@ -230,7 +230,7 @@ describe('GraphView', () => {
         expect(linkFade()).toBe('');
     });
 
-    it('selects the function of a preview circle and fades to its node, Ctrl removes nothing (G4)', () => {
+    it('selects the function of a preview circle and fades to its node, Ctrl removes nothing', () => {
         const { store, group, groups, opacities } = draw();
         const count = groups().length;
         const preview = group('App').querySelector('[data-function="0"]') as Element;
@@ -244,7 +244,7 @@ describe('GraphView', () => {
         expect(groups()).toHaveLength(count);
     });
 
-    it('fades while the pointer is over a node with Ctrl held (G6)', () => {
+    it('fades while the pointer is over a node with Ctrl held', () => {
         const { svg, group, overlay, opacities } = draw();
         const app = group('App');
 
@@ -258,7 +258,7 @@ describe('GraphView', () => {
         expect(opacities().every(opacity => opacity === '')).toBe(true);
     });
 
-    it('removes a node with Ctrl+click from this graph and goes on from the positions (G5)', () => {
+    it('removes a node with Ctrl+click from this graph and goes on from the positions', () => {
         const { layout, store, groups, overlay } = draw();
         const before = groups();
         const middle = before[Math.floor(before.length / 2)] as SVGGElement;
@@ -287,7 +287,7 @@ describe('GraphView', () => {
         expect(groups()).toHaveLength(before.length);
     });
 
-    it('hides overlapping labels 250 ms after the end, all shown again on a restart (G18)', () => {
+    it('hides overlapping labels 250 ms after the end, all shown again on a restart', () => {
         // Without zoom to fit, whose zoom changes would measure again later.
         const { layout, getByRole, groups, hiddenLabels } = draw({
             settings: { ...defaultSettings, autoZoom: false },
@@ -329,7 +329,7 @@ describe('GraphView', () => {
         act(() => select.blur());
     });
 
-    it('shows a view again as it was left, also after an engine change (ADR-011 A22)', () => {
+    it('shows a view again as it was left, also after an engine change', () => {
         const { layout, store, svg, zoom, rerender } = draw();
         end(layout.last());
         wait(300);
@@ -408,7 +408,7 @@ describe('GraphView', () => {
         expect([faded?.getAttribute('transform'), faded?.style.opacity]).toEqual(written);
     });
 
-    it('selects the file of a component view, also when the result comes later (N10)', () => {
+    it('selects the file of a component view, also when the result comes later', () => {
         const { store } = draw({
             initialValues: [initial(componentIdAtom, appId)],
         });

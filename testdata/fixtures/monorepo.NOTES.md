@@ -1,9 +1,8 @@
 # Notes on the `monorepo` fixture
 
 Own test project (no external source, no license file). It recreates the patterns of a pnpm
-monorepo in which one app uses components of a shared library (phase P05.5). The legacy
-app cannot analyse monorepos, so there are no goldens; the expected results below were derived by
-hand from the files.
+monorepo in which one app uses components of a shared library. The expected results below were
+derived by hand from the files.
 
 Paths below are relative to the fixture folder. In tests the files are loaded as
 `/monorepo/<path>`, like a dropped folder.

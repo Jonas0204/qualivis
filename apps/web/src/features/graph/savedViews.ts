@@ -3,7 +3,7 @@ import type { LayoutNode } from './layout/types';
 import type { ZoomStyle, ZoomTransform } from './scene/zoomMath';
 
 /**
- * How a view looked when it was left (ADR-011 A22): node positions, whether the layout was still
+ * How a view looked when it was left: node positions, whether the layout was still
  * running, zoom, and what the node sizes depend on.
  */
 export type SavedView = {

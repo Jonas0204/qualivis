@@ -12,8 +12,7 @@ const getFile = (entry: FileSystemFileEntry) =>
 const readEntriesOnce = (reader: FileSystemDirectoryReader) =>
     new Promise<FileSystemEntry[]>((resolve, reject) => reader.readEntries(resolve, reject));
 
-// Chromium returns at most 100 entries per readEntries call; the legacy app called it only once
-// and lost files in large folders (ADR-011 A7). Read until an empty batch arrives.
+// Chromium returns at most 100 entries per readEntries call: read until an empty batch arrives.
 const readAllEntries = async (reader: FileSystemDirectoryReader) => {
     const entries: FileSystemEntry[] = [];
     let batch: FileSystemEntry[];
@@ -46,13 +45,13 @@ const readEntryFile = async (entry: FileSystemFileEntry): Promise<SourceFile> =>
 });
 
 /**
- * Reads dropped files and folders (recursively) like the legacy `getFilesAsync`: entry paths are
+ * Reads dropped files and folders (recursively): entry paths are
  * `entry.fullPath`, the fallback without `webkitGetAsEntry` uses `'/' + webkitRelativePath` like
- * the folder selection (the legacy app left out the slash).
+ * the folder selection.
  * Fallback files come first, then the entries in item order; the core sorts them later.
  * Only source and config files are read. Excluded folders (node_modules, build, dist, .venv,
  * __tests__, __mocks__, .git) are not entered; a python folder with a Python project is listed but
- * nothing in it is read (ADR-011 A18, A19, A29).
+ * nothing in it is read.
  */
 export const readDroppedFiles = async (dataTransfer: DataTransfer): Promise<ProjectFiles> => {
     // Items are only readable during the drop event, so collect everything before the first await.

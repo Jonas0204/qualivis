@@ -19,7 +19,7 @@ const styles = {
 type GraphLinksProps = { bind: RefCallback<SVGGElement> };
 
 /**
- * The links of the graph as six paths instead of one element per link (P08-S09): the kept links
+ * The links of the graph as six paths instead of one element per link: the kept links
  * and the ones that fade, each with a path of solid lines, of dashed lines and of arrow heads.
  * Lines of one path do not darken where they cross. React draws the paths empty; the scene writes
  * them (LinkWriter).

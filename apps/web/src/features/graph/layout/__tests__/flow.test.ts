@@ -20,7 +20,7 @@ describe('createFlowRules', () => {
         expect((c.y ?? 0) - (b.y ?? 0)).toBeGreaterThanOrEqual(100);
     });
 
-    it('leaves out the links inside a cycle, like WebCola', () => {
+    it('leaves out the links inside a cycle', () => {
         const a = at('a', 0, 0);
         const b = at('b', 0, 0);
         const c = at('c', 0, 0);

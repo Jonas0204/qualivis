@@ -97,7 +97,7 @@ describe('Camera', () => {
         expect(shown().transform).toBe('translate(0,0) scale(4)');
     });
 
-    it('zooms the graph instead of the page on Ctrl+wheel (pinch on the touchpad, A12)', () => {
+    it('zooms the graph instead of the page on Ctrl+wheel (pinch on the touchpad)', () => {
         const { camera, svg } = setup();
 
         // Ten times the plain wheel: deltaY -50 gives factor 2, like -500 without Ctrl.
@@ -245,7 +245,7 @@ describe('Camera', () => {
         expect(camera.transform).toBe(held);
     });
 
-    it('caps label size and link width when zoomed in and keeps them when zoomed out (V5)', () => {
+    it('caps label size and link width when zoomed in and keeps them when zoomed out', () => {
         const { camera, svg, shown, onLinkWidth } = setup();
 
         // k = 4: labels would be 56 px, links 3.2 on screen.
@@ -258,7 +258,7 @@ describe('Camera', () => {
         });
         expect(onLinkWidth.mock.calls).toEqual([[0.4]]);
 
-        // Zooming out keeps them (legacy quirk V5); a pan leaves the width alone.
+        // Zooming out keeps them; a pan leaves the width alone.
         wheel(svg, { deltaY: 1000 });
         wait(150);
         pan(svg, [0, 0], [10, 10]);

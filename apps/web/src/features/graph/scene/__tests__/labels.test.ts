@@ -39,7 +39,7 @@ describe('LabelScheduler', () => {
         vi.useRealTimers();
     });
 
-    it('hides the earlier of two overlapping labels 250 ms after the last call (G18)', () => {
+    it('hides the earlier of two overlapping labels 250 ms after the last call', () => {
         const { scheduler } = setup();
 
         scheduler.schedule();

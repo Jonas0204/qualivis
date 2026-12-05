@@ -20,7 +20,7 @@ result.report; // the full escomplex project report
 ```
 
 `analyzeProjectAsync(files, { onProgress })` returns the same result, yields to the host after
-every file and reports the progress in percent (like the legacy progress bar). Both functions throw
+every file and reports the progress in percent. Both functions throw
 on syntax errors.
 
 ## Paths
@@ -37,15 +37,13 @@ The types live in [src/model](src/model): `FileMap` and `Component` in `fileMap.
 `Node` and `Link` in `graph.ts`, the escomplex report in `report.ts`. Constants for the metrics,
 thresholds and settings are exported as well (`qualityMetrics`, `defaultSettings`, …).
 
-## Compatibility
+## How it works
 
-The analysis is the one of the legacy Angular app "Component Graph", copied 1:1 to
-[src/legacy](src/legacy/README.md). The golden test G1 (`pnpm test:parity`) proves that report,
-file map and app graph are identical to the legacy build for the test projects in
-`testdata/fixtures/` (except `settings.skipCalculation` of the report). Babel 7.29 parses the code,
+Babel 7.29 parses the code,
 typhonjs-escomplex-project 0.1 computes the metrics of the files (those of the whole project:
 `src/analysis/basicMetrics/projectMetrics.ts`); two of its old dependencies are patched
-(`patches/`).
+(`patches/`). The snapshot tests (`pnpm test:snapshots`) show every change of report, file map and
+app graph for the test projects in `testdata/fixtures/` (files in `testdata/snapshots/`).
 
 ## License
 

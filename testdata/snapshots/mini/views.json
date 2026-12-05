@@ -1,0 +1,631 @@
+{
+  "app": {
+    "hasCluster": false,
+    "nodes": [
+      {
+        "id": "/mini/src/App.js#App",
+        "width": 54.68428945128219,
+        "height": 54.68428945128219,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "constructor",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 1.4905264811318997e-15,
+            "cy": -24.342144725641095
+          },
+          {
+            "id": "componentDidMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.903920813499592,
+            "cy": -23.34257670534647
+          },
+          {
+            "id": "componentWillMount",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 13.240846521382919,
+            "cy": -20.425963704100685
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 18.49034736234708,
+            "cy": -15.831837046401183
+          },
+          {
+            "id": "renderTitle",
+            "class": "function innerFunction jsx",
+            "hidden": false,
+            "cx": 22.221300013260212,
+            "cy": -9.937496443508204
+          },
+          {
+            "id": "helper",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 24.127294254552982,
+            "cy": -3.227023674885456
+          },
+          {
+            "id": "handleIncrement",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 24.051797380341405,
+            "cy": 3.748473371795365
+          },
+          {
+            "id": "loadTodos",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 22.001009687431267,
+            "cy": 10.416121282781422
+          },
+          {
+            "id": "computeTotal",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 18.143355266415323,
+            "cy": 16.228329227640653
+          },
+          {
+            "id": "emptyMethod",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 12.795649914427013,
+            "cy": 20.707760697658273
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/base/BaseWidget.js#BaseWidget",
+        "width": 29.13879513212096,
+        "height": 29.13879513212096,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "shouldComponentUpdate",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 7.084212848669574e-16,
+            "cy": -11.56939756606048
+          },
+          {
+            "id": "render",
+            "class": "function innerFunction special",
+            "hidden": false,
+            "cx": 6.580657728968985,
+            "cy": -9.515561144553006
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/Counter.tsx#Counter",
+        "width": 38.20103697319962,
+        "height": 38.20103697319962,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [
+          {
+            "id": "renderBadge#23",
+            "class": "function innerFunction jsx",
+            "hidden": false,
+            "cx": 9.858724214613622e-16,
+            "cy": -16.10051848659981
+          },
+          {
+            "id": "handleClick#11",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 6.78154719390547,
+            "cy": -14.602647472091324
+          },
+          {
+            "id": "formatValue#16",
+            "class": "function innerFunction",
+            "hidden": false,
+            "cx": 12.301286206449996,
+            "cy": -10.387735711132878
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/Footer.js#Footer",
+        "width": 24.092530088080643,
+        "height": 24.092530088080643,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/Header.js#Header",
+        "width": 34.18506017616129,
+        "height": 34.18506017616129,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [
+          {
+            "icon": "device_hub",
+            "class": "warn",
+            "text": "Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)"
+          }
+        ],
+        "previews": [
+          {
+            "id": "render",
+            "class": "function innerFunction jsx special",
+            "hidden": false,
+            "cx": 8.629185932127864e-16,
+            "cy": -14.092530088080643
+          }
+        ],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/TodoItem.js#TodoItem",
+        "width": 26.360774464742065,
+        "height": 26.360774464742065,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/TodoList.jsx#TodoList",
+        "width": 32.19456736586892,
+        "height": 32.19456736586892,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      },
+      {
+        "id": "/mini/src/components/TodoList.jsx#ConnectedTodoList",
+        "width": 20,
+        "height": 20,
+        "warn": false,
+        "error": false,
+        "cluster": null,
+        "icons": [],
+        "previews": [],
+        "dots": null
+      }
+    ],
+    "links": [
+      [
+        "/mini/src/App.js#App",
+        "/mini/src/components/Header.js#Header",
+        false
+      ],
+      [
+        "/mini/src/App.js#App",
+        "/mini/src/components/Counter.tsx#Counter",
+        false
+      ],
+      [
+        "/mini/src/App.js#App",
+        "/mini/src/components/TodoList.jsx#ConnectedTodoList",
+        false
+      ],
+      [
+        "/mini/src/App.js#App",
+        "/mini/src/components/Footer.js#Footer",
+        false
+      ],
+      [
+        "/mini/src/base/BaseWidget.js#BaseWidget",
+        "/mini/src/components/Header.js#Header",
+        true
+      ],
+      [
+        "/mini/src/components/TodoList.jsx#TodoList",
+        "/mini/src/components/TodoItem.js#TodoItem",
+        false
+      ],
+      [
+        "/mini/src/components/TodoList.jsx#ConnectedTodoList",
+        "/mini/src/components/TodoList.jsx#TodoList",
+        false
+      ]
+    ]
+  },
+  "components": {
+    "/mini/src/App.js#App": {
+      "hasCluster": true,
+      "nodes": [
+        {
+          "id": "App",
+          "width": 40.68428945128219,
+          "height": 40.68428945128219,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "constructor",
+          "width": 31.915382432114615,
+          "height": 31.915382432114615,
+          "warn": false,
+          "error": false,
+          "cluster": 0,
+          "icons": []
+        },
+        {
+          "id": "helper",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": 1,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "This function has no this reference and should be extracted into a helper function."
+            }
+          ]
+        },
+        {
+          "id": "componentDidMount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": 2,
+          "icons": []
+        },
+        {
+          "id": "componentWillMount",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": 3,
+          "icons": [
+            {
+              "icon": "report",
+              "class": "warn",
+              "text": "Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)"
+            }
+          ]
+        },
+        {
+          "id": "handleIncrement",
+          "width": 29.854106607209232,
+          "height": 29.854106607209232,
+          "warn": false,
+          "error": false,
+          "cluster": 0,
+          "icons": []
+        },
+        {
+          "id": "loadTodos",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": 2,
+          "icons": []
+        },
+        {
+          "id": "computeTotal",
+          "width": 29.854106607209232,
+          "height": 29.854106607209232,
+          "warn": false,
+          "error": false,
+          "cluster": 4,
+          "icons": [
+            {
+              "icon": "warning",
+              "class": "error",
+              "text": "This function exceeds at least one metric threshold. A solution might be to split it into smaller functions."
+            },
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "This function has no this reference and should be extracted into a helper function."
+            }
+          ]
+        },
+        {
+          "id": "emptyMethod",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": 5,
+          "icons": [
+            {
+              "icon": "delete",
+              "class": "warn",
+              "text": "Empty functions should be removed"
+            }
+          ]
+        },
+        {
+          "id": "renderTitle",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": 6,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "Functions returning JSX should be components (except for the render function in class components)"
+            }
+          ]
+        },
+        {
+          "id": "render",
+          "width": 33.218583234445866,
+          "height": 33.218583234445866,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "App",
+          "constructor",
+          false
+        ],
+        [
+          "constructor",
+          "handleIncrement",
+          false
+        ],
+        [
+          "App",
+          "componentDidMount",
+          false
+        ],
+        [
+          "componentDidMount",
+          "loadTodos",
+          false
+        ],
+        [
+          "App",
+          "componentWillMount",
+          false
+        ],
+        [
+          "App",
+          "render",
+          false
+        ],
+        [
+          "render",
+          "renderTitle",
+          false
+        ],
+        [
+          "render",
+          "handleIncrement",
+          false
+        ],
+        [
+          "render",
+          "handleIncrement",
+          false
+        ]
+      ]
+    },
+    "/mini/src/base/BaseWidget.js#BaseWidget": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "BaseWidget",
+          "width": 15.138795132120961,
+          "height": 15.138795132120961,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "shouldComponentUpdate",
+          "width": 19.544100476116796,
+          "height": 19.544100476116796,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 15.957691216057308,
+          "height": 15.957691216057308,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "This function has no this reference and should be extracted into a helper function."
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "BaseWidget",
+          "shouldComponentUpdate",
+          false
+        ],
+        [
+          "BaseWidget",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/mini/src/components/Counter.tsx#Counter": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Counter#8",
+          "width": 24.201036973199617,
+          "height": 24.201036973199617,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "handleClick#11",
+          "width": 22.56758334191025,
+          "height": 22.56758334191025,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "formatValue#16",
+          "width": 27.63953195770684,
+          "height": 27.63953195770684,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "renderBadge#23",
+          "width": 11.283791670955125,
+          "height": 11.283791670955125,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": [
+            {
+              "icon": "content_cut",
+              "class": "warn",
+              "text": "Functions returning JSX should be components (except for the render function in class components)"
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Counter#8",
+          "handleClick#11",
+          false
+        ],
+        [
+          "Counter#8",
+          "formatValue#16",
+          false
+        ],
+        [
+          "Counter#8",
+          "renderBadge#23",
+          false
+        ]
+      ]
+    },
+    "/mini/src/components/Footer.js#Footer": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Footer#3",
+          "width": 10.092530088080641,
+          "height": 10.092530088080641,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/mini/src/components/Header.js#Header": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "Header",
+          "width": 20.185060176161283,
+          "height": 20.185060176161283,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        },
+        {
+          "id": "render",
+          "width": 34.472552972176075,
+          "height": 34.472552972176075,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": [
+        [
+          "Header",
+          "render",
+          false
+        ]
+      ]
+    },
+    "/mini/src/components/TodoItem.js#TodoItem": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "TodoItem#3",
+          "width": 12.360774464742066,
+          "height": 12.360774464742066,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    },
+    "/mini/src/components/TodoList.jsx#TodoList": {
+      "hasCluster": false,
+      "nodes": [
+        {
+          "id": "TodoList#5",
+          "width": 18.19456736586892,
+          "height": 18.19456736586892,
+          "warn": false,
+          "error": false,
+          "cluster": null,
+          "icons": []
+        }
+      ],
+      "links": []
+    }
+  }
+}

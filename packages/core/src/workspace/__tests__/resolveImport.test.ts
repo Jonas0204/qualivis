@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadFixture } from '../../../test/golden/loadFixture';
+import { loadFixture } from '../../../test/loadFixture';
 import type { SourceFile } from '../../analysis/analyzeProject';
-import { isComponentFile } from '../../legacy/isComponentFile';
+import { isComponentFile } from '../../analysis/isComponentFile';
 import type { ProjectFiles } from '../projectFiles';
 import { isConfigFile } from '../projectFiles';
 import { createImportResolver } from '../resolveImport';
@@ -24,7 +24,7 @@ describe('createImportResolver in the monorepo fixture', () => {
     const webA = '/monorepo/apps/web-a';
     const ui = '/monorepo/shared/ui/src';
 
-    it('resolves a relative specifier to the exact file, not its .styles neighbour (K12)', () => {
+    it('resolves a relative specifier to the exact file, not its .styles neighbour', () => {
         expect(resolve('./Header', `${webA}/components/page/Page.tsx`)).toBe(
             `${webA}/components/page/Header.tsx`
         );
@@ -131,7 +131,7 @@ describe('createImportResolver', () => {
         );
     });
 
-    it('never matches by prefix or with another case (K12)', () => {
+    it('never matches by prefix or with another case', () => {
         const resolve = createImportResolver({
             sources: [source('/r/Button.styles.ts'), source('/r/button.tsx')],
             configs: [],

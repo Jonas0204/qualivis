@@ -15,11 +15,9 @@
         "format": "biome check --write .",
         "typecheck": "pnpm -r --if-present run typecheck && tsc -p common-components",
         "test": "vitest run",
-        "test:parity": "vitest run --project core --project web golden",
-        "test:legacy-dom": "vitest run --project web --mode legacy-dom GraphCanvas.golden",
+        "test:snapshots": "vitest run snapshot",
+        "test:update": "vitest run -u snapshot",
         "check": "pnpm lint && pnpm typecheck && pnpm knip && pnpm test",
-        "legacy:extract": "node tools/legacy/extract-legacy-build.mjs",
-        "legacy:serve": "node tools/legacy/serve-legacy.mjs",
         "knip": "knip",
         "showcase": "pnpm --filter @qualivis/web exec vite --config ../../common-components/vite.config.ts"
     },

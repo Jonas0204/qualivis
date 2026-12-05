@@ -2,16 +2,16 @@ import { connectedNodes, graphSettings, isLinkHighlighted, type LinkEnds } from 
 import { timed } from '../../../lib/perfStats';
 import type { NodeFade } from './nodeWriters';
 
-/** Fading of nodes and links; the easing is d3.easeCubicInOut, as in the legacy graph. */
+/** Fading of nodes and links; the easing is d3.easeCubicInOut. */
 export const fadeTransition = 'opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)';
 
 /** Opacity of what is faded. */
 export const fadedOpacity = String(graphSettings.fadeOpacity);
 
-/** What stays visible while the graph is faded to a node (legacy createFading, graph.component.ts:711-804); the rest fades to 10 %. */
+/** What stays visible while the graph is faded to a node; the rest fades to 10 %. */
 export type GraphFade<L extends LinkEnds = LinkEnds> = NodeFade & { opaqueLinks: ReadonlySet<L> };
 
-/** Legacy createFading (graph.component.ts:711-809): what stays visible around `focus`. */
+/** What stays visible around `focus`. */
 export const fadeGraph = <L extends LinkEnds>(
     focus: string,
     links: readonly L[],
@@ -37,9 +37,8 @@ export const fadeGraph = <L extends LinkEnds>(
 export type FadeOptions = { fade: boolean; highlightIndirectNodes: boolean };
 
 /**
- * The fading of one layout run: a restart drew all nodes anew at full opacity in the legacy app,
- * so a new run starts without. Nothing fades without the setting "fade" or while a node is dragged
- * (legacy `dragging`); `show` writes the fade into the graph, only when it changes.
+ * The fading of one layout run: a new run starts without. Nothing fades without the setting "fade"
+ * or while a node is dragged; `show` writes the fade into the graph, only when it changes.
  */
 export class Fading<L extends LinkEnds> {
     private readonly links: readonly L[];
@@ -53,7 +52,7 @@ export class Fading<L extends LinkEnds> {
         this.show = show;
     }
 
-    /** Fades the graph to the node (legacy fade(d, 0.1)). */
+    /** Fades the graph to the node. */
     fadeTo(nodeId: string, options: FadeOptions): void {
         if (!options.fade || this.dragging) {
             return;
@@ -61,7 +60,7 @@ export class Fading<L extends LinkEnds> {
         this.fade(nodeId, options.highlightIndirectNodes);
     }
 
-    /** Shows everything again (legacy fadeIn). */
+    /** Shows everything again. */
     fadeIn(): void {
         if (this.dragging || this.focus === undefined) {
             return;

@@ -9,7 +9,7 @@ const testName = /\.(test|spec|stories)\.[^/]*$/;
 
 /**
  * Tests, mocks and stories: a path in __tests__/ or __mocks__/, or a file name with .test., .spec.
- * or .stories. A test named like `PageTest.tsx` outside __tests__/ is not detected (O18), so a
+ * or .stories. A test named like `PageTest.tsx` outside __tests__/ is not detected, so a
  * component `Contest.tsx` never counts as a test.
  */
 export const isTestFile = (path: string): boolean => testFolder.test(path) || testName.test(path);

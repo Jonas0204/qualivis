@@ -12,7 +12,7 @@ export const FeedbackSection = () => (
                 3 components are above the threshold.
             </Alert>
             <Alert variant="danger" title="File could not be read">
-                src/legacy/parser.js has a syntax error.
+                src/analysis/parser.js has a syntax error.
             </Alert>
             <Alert variant="warning" icon="device_hub">
                 Inheritance should be avoided.

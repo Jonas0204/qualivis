@@ -116,7 +116,7 @@ describe('useUrlState', () => {
         expect(window.location.search).toBe(`?id=${encodedApp}`);
     });
 
-    it('keeps an id without an analysis, for the analysis to come (P07-S05)', () => {
+    it('keeps an id without an analysis, for the analysis to come', () => {
         window.history.replaceState(null, '', `/qualivis/?id=${encodedApp}`);
 
         const { store } = renderHookWithState(() => useUrlState());
@@ -150,7 +150,7 @@ describe('component view over the URL', () => {
         vi.restoreAllMocks();
     });
 
-    it('opens on a double click, goes back with the back button and the browser (G3, N13)', () => {
+    it('opens on a double click, goes back with the back button and the browser', () => {
         const { container, getByRole, store } = renderWithState(<GraphWithUrl />, {
             initialValues: [done],
         });
@@ -172,7 +172,7 @@ describe('component view over the URL', () => {
         expect(getByRole('button', { description: 'Back to app graph' })).toBeTruthy();
     });
 
-    it('resets a component-only size metric when the URL opens a component view (N11)', async () => {
+    it('resets a component-only size metric when the URL opens a component view', async () => {
         const { getByRole } = renderWithState(<GraphWithUrl />, {
             initialValues: [done],
         });

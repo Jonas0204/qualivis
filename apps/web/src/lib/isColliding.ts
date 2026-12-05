@@ -2,8 +2,7 @@
 export type Rect = { x: number; y: number; width: number; height: number };
 
 /**
- * True when the two rectangles overlap; rectangles that only touch do not count
- * (legacy helper/isColliding.ts).
+ * True when the two rectangles overlap; rectangles that only touch do not count.
  */
 export const isColliding = (r1: Rect, r2: Rect): boolean => {
     const r1Left = r1.x;

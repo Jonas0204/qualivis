@@ -10,7 +10,7 @@ export const viewModeAtom = atom<ViewMode>('upload');
 
 const currentComponentIdAtom = atom<string | undefined>(undefined);
 
-/** The component of the component view; opening one selects its file (N10). */
+/** The component of the component view; opening one selects its file. */
 export const componentIdAtom = atom(
     get => get(currentComponentIdAtom),
     (get, set, componentId: string | undefined) => {
@@ -23,8 +23,8 @@ export const componentIdAtom = atom(
 );
 
 /**
- * Setting "fullScreen" (G13): the graph without the side panels. Its own atom until the
- * settings come in P07.
+ * Setting "fullScreen": the graph without the side panels. Its own atom until the
+ * settings come.
  */
 export const fullScreenAtom = atom(false);
 
@@ -38,7 +38,7 @@ export const viewGraphAtom = atom(get => {
     return result ? selectViewGraph(result, get(componentIdAtom)) : undefined;
 });
 
-/** N10 (legacy graph.component.ts:123-130): selects the file of the component view. */
+/** Selects the file of the component view. */
 const selectComponentFileAtom = atom(null, (get, set) => {
     const componentId = get(componentIdAtom);
     // An unknown id shows the app view (selectViewGraph).

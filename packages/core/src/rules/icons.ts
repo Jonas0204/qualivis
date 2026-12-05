@@ -1,5 +1,3 @@
-// Port of GraphComponent.getNodeIcons (legacy graph.component.ts:371-470). Order, conditions and
-// texts as in the legacy app.
 import type { Node } from '../model/graph';
 import { qualityMetrics } from '../model/qualityMetrics';
 import type { MetricReport } from '../model/report';
@@ -7,13 +5,13 @@ import { deprecatedMethods } from '../model/specialMethods';
 import type { View } from './nodeVisuals';
 import { metricValue, resolveThreshold, thresholdLevel } from './thresholds';
 
-/** Text of an icon with an optional link; the legacy app used HTML strings (ADR-011 A3). */
+/** Text of an icon with an optional link. */
 export type IconDescription = { text: string; link?: { href: string } };
 
 /** An icon of a graph node with its hint text. */
 export type VisualIcon = { icon: string; class: 'warn' | 'error'; description: IconDescription };
 
-/** The description as plain text, the same as the legacy HTML without tags. */
+/** The description as plain text, with the link as "(see href)". */
 export const describeIconText = (d: IconDescription): string =>
     d.link ? `${d.text} (see ${d.link.href})` : d.text;
 
@@ -34,7 +32,8 @@ const thresholdIcon = (node: Node, report: MetricReport): VisualIcon | undefined
     let hasError = false;
     for (const id of Object.keys(qualityMetrics)) {
         const threshold = resolveThreshold(id, node);
-        // A truthiness check like the legacy code; resolveThreshold itself checks `!== undefined`.
+        // Known quirk: a truthiness check, so a threshold of 0 counts as none; resolveThreshold
+        // itself checks `!== undefined`.
         if (!threshold) {
             continue;
         }
@@ -56,7 +55,7 @@ const thresholdIcon = (node: Node, report: MetricReport): VisualIcon | undefined
 };
 
 /**
- * Icons of a node in the legacy order: thresholds, empty or helper function, JSX, inheritance,
+ * Icons of a node in this order: thresholds, empty or helper function, JSX, inheritance,
  * deprecated lifecycle method.
  */
 export const getNodeIcons = (node: Node, report: MetricReport, view: View): VisualIcon[] => {

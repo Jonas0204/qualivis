@@ -1,4 +1,4 @@
-// Zoom and pan as in d3-zoom 1.x, which the legacy app used (d3 5): graph point · k + (x, y) =
+// Zoom and pan as in d3-zoom 1.x: graph point · k + (x, y) =
 // screen point.
 import { graphSettings } from '@qualivis/core';
 import type { Rect } from '../../../lib/isColliding';
@@ -9,14 +9,14 @@ export type Viewport = { width: number; height: number };
 
 export const identityTransform: ZoomTransform = { k: 1, x: 0, y: 0 };
 
-/** Largest scale of zoom to fit ("max auto zoom" in the legacy zoomToFit). */
+/** Largest scale of zoom to fit ("max auto zoom"). */
 const maxFitScale = 3;
 
 /** Share of the viewport that zoom to fit fills. */
 const fitShare = 0.95;
 
 /**
- * Transform that centres the bounds in the viewport (legacy zoomToFit, graph.component.ts:1058-1089):
+ * Transform that centres the bounds in the viewport:
  * the graph fills `fitShare` of the viewport, scaled at most 3 times, or exactly `forceScale`.
  * Nothing to fit without width or height of the bounds or the viewport (a viewport without width
  * would give scale 0, from which the wheel cannot zoom back).
@@ -136,8 +136,8 @@ export const linkStrokeWidth = (k: number): number | undefined =>
 export type ZoomStyle = { labelFontSize?: number; linkStrokeWidth?: number };
 
 /**
- * Style after a zoom to scale k. Legacy quirk V5: zooming out again does not reset it; the
- * smaller size stays until the graph restarts.
+ * Style after a zoom to scale k. Known quirk: zooming out again does not reset it; the smaller
+ * size stays until the graph restarts.
  */
 export const nextZoomStyle = (current: ZoomStyle, k: number): ZoomStyle => {
     const fontSize = labelFontSize(k);
@@ -172,11 +172,11 @@ export const interpolateTransform = (
     y: from.y + (to.y - from.y) * t,
 });
 
-/** Duration of the wheel transition (legacy graph-settings.ts zoomTransition, "0.1s ease-out"). */
+/** Duration of the wheel transition ("0.1s ease-out"). */
 export const wheelTransitionDuration = 100;
 
 /**
- * CSS `ease-out`, cubic-bezier(0, 0, 0.58, 1), of the legacy wheel transition: the curve point
+ * CSS `ease-out`, cubic-bezier(0, 0, 0.58, 1), of the wheel transition: the curve point
  * whose x is `t`, found by bisection (x grows with the curve parameter).
  */
 export const easeOut = (t: number): number => {

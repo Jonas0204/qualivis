@@ -4,7 +4,7 @@ import { isColliding, type Rect } from '../../../lib/isColliding';
 export type LabelRect = { id: string; rect: Rect };
 
 /**
- * Ids of the labels to hide (legacy hideOverlappingLabels, graph.component.ts:952-982): every
+ * Ids of the labels to hide: every
  * label is compared with all labels before it in document order, and of two overlapping labels the
  * earlier one is hidden.
  */

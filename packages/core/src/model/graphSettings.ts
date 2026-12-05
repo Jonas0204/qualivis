@@ -1,4 +1,3 @@
-// Copied from legacy/angular/src/app/constants/graph-settings.ts.
 export const graphSettings = {
     fadeOpacity: 0.1,
     selectedCircleStrokeWidth: 2,

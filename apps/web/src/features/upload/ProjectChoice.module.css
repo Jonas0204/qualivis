@@ -1,4 +1,4 @@
-/* New in the rewrite (ADR-019), no legacy model: as wide as the upload card. */
+/* As wide as the upload card. */
 .card {
     width: 100%;
     max-width: 640px;

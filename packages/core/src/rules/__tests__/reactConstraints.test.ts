@@ -15,7 +15,7 @@ describe('reactConstraints', () => {
         ]);
     });
 
-    it('keeps legacy quirk V4: no constraint towards the node at index 0', () => {
+    it('makes no constraint towards the node at index 0', () => {
         // indexes: render 0, constructor 1, componentDidMount 2 → the pair 2 → 0 is skipped
         expect(reactConstraints(nodes('render', 'constructor', 'componentDidMount'))).toEqual([
             { left: 1, right: 2 },

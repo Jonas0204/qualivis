@@ -1,5 +1,4 @@
-/* the side column of the graph page (legacy graph-view.component.scss) and the legacy
-   code-quality.component.scss with the Material typography classes mat-h3 and mat-h4 */
+/* The side column of the graph page with the code quality panel */
 .panel {
     flex: 0 0 575px;
     overflow: auto;

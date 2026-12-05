@@ -37,9 +37,8 @@ export const bundleLinks = (
 type LineCoordinates = { x1: number; y1: number; x2: number; y2: number };
 
 /**
- * From the centre of the source to the edge of the target (legacy tick,
- * graph.component.ts:657-671). Undefined while an end has no position yet, and while both are on
- * the same spot: the legacy line got NaN coordinates and did not show.
+ * From the centre of the source to the edge of the target. Undefined while an end has no position
+ * yet, and while both are on the same spot: the line would get NaN coordinates.
  */
 const linkCoordinates = (
     { source, target }: VisualLink,

@@ -16,8 +16,8 @@ const groups = ['kept', 'rest'] as const;
 
 /**
  * Writes the links into the six paths that GraphLinks draws empty (two groups of solid lines,
- * dashed lines and arrow heads), so that the browser lays out a few elements instead of thousands
- * (P08-S09). The links that stay opaque while faded stay apart from the others after the fading,
+ * dashed lines and arrow heads), so that the browser lays out a few elements instead of thousands.
+ * The links that stay opaque while faded stay apart from the others after the fading,
  * so that those ease back instead of jumping; only new links end the split. A fade moves no node,
  * so it joins the path data of the last write anew instead of computing it again.
  */

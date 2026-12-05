@@ -8,9 +8,9 @@ import {
     type SourceFile,
 } from '@qualivis/core';
 
-// Like the legacy app (data.service.ts:31), sources are the files `isComponentFile` accepts; the core
-// filters with the same function. Files in a `.venv` folder (ADR-011 A18), tests, mocks and stories
-// (A19) and git data (A29) are left out as well.
+// Sources are the files `isComponentFile` accepts; the core
+// filters with the same function. Files in a `.venv` folder, tests, mocks and stories
+// and git data are left out as well.
 const isSource = (path: string) =>
     !isExcludedFolder(path) && !isTestFile(path) && isComponentFile({ path }) === true;
 
@@ -19,7 +19,7 @@ const isUploadFile = (path: string): boolean => isSource(path) || isConfigFile(p
 
 /**
  * Decides from all paths of an upload which files it reads: source and config files, but none in a
- * folder named python that holds a Python project (ADR-011 A19).
+ * folder named python that holds a Python project.
  */
 export const uploadFileFilter = (paths: readonly string[]): ((path: string) => boolean) => {
     const pythonFolders = findPythonFolders(paths);

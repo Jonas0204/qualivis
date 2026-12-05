@@ -167,7 +167,7 @@ describe('getNodeIcons', () => {
         expect(getNodeIcons(method, report(), 'app')).toEqual([]);
     });
 
-    it('keeps the legacy order of several icons', () => {
+    it('keeps the order of several icons', () => {
         const node = fn({
             id: 'componentWillMount',
             kind: 'ClassComponent',
@@ -185,7 +185,7 @@ describe('getNodeIcons', () => {
 });
 
 describe('describeIconText', () => {
-    it('appends the link like the legacy HTML text', () => {
+    it('appends the link to the text', () => {
         const [inheritance] = getNodeIcons(component({ extends: true }), report(), 'app');
         const [deprecated] = getNodeIcons(
             fn({ id: 'componentWillMount', kind: 'ClassComponent', isUsingThis: true }),

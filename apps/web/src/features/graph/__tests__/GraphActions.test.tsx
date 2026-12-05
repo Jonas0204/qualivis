@@ -88,7 +88,7 @@ describe('GraphActions', () => {
         expect(draw('app').queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
     });
 
-    it('has no back button in a project with one component, as the legacy app', () => {
+    it('has no back button in a project with one component', () => {
         const { queryByRole } = draw('component', { singleComponent: true });
 
         expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
@@ -119,7 +119,7 @@ describe('GraphActions', () => {
         ).toBeNull();
     });
 
-    it('zooms to 100 % and to fit with labels and tooltips of the legacy app', () => {
+    it('zooms to 100 % and to fit, with labels and tooltips', () => {
         const { getByRole, scene } = draw('app');
 
         const actualSize = getByRole('button', withTooltip('Zoom to 100%'));
@@ -131,7 +131,7 @@ describe('GraphActions', () => {
         expect(scene.zoomToFit).toHaveBeenCalledTimes(1);
     });
 
-    it('renders only the zoom button when the zoom level changes (§4)', () => {
+    it('renders only the zoom button when the zoom level changes', () => {
         const { getByRole, scene } = draw('app');
         resetPerfStats();
 
@@ -141,7 +141,7 @@ describe('GraphActions', () => {
         expect(perfSnapshot().counts).toEqual({ 'render.ZoomPercentButton': 1 });
     });
 
-    it('shows 100 % for a zoom of 0 %, as the legacy app did', () => {
+    it('shows 100 % for a zoom of 0 %', () => {
         expect(
             draw('app', { zoomPercent: 0 }).getByRole('button', withTooltip('Zoom to 100%'))
                 .textContent

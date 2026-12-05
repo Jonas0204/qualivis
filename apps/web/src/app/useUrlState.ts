@@ -5,7 +5,7 @@ import { analysisResultAtom } from '../state/analysisAtoms';
 import { findComponent } from '../state/selectViewGraph';
 import { componentIdAtom } from '../state/viewAtoms';
 
-/** The search parameter that holds the component of the component view (N5). */
+/** The search parameter that holds the component of the component view. */
 const componentParam = 'id';
 
 /** The component id in the URL of the window, or undefined. */
@@ -31,11 +31,10 @@ const lacksGraph = (fileMap: FileMap | undefined, componentId: string | undefine
     !findComponent(fileMap, componentId)?.graph;
 
 /**
- * Keeps the component view and the URL in step, as the legacy router did with `?id=`
- * (graph.component.ts:98-135, N5, N9, N13; ADR-011 A1): the URL at the start opens its component
- * view, opening or leaving a component view adds a history entry, and the browser's back and
+ * Keeps the component view and the URL in step with `?id=`: the URL at the start opens its
+ * component view, opening or leaving a component view adds a history entry, and the browser's back and
  * forward buttons go between the views. An id the analysis does not know shows the app view and
- * leaves the URL (N9). The path stays; only `?id=` changes.
+ * leaves the URL. The path stays; only `?id=` changes.
  */
 export const useUrlState = () => {
     const [componentId, setComponentId] = useAtom(componentIdAtom);

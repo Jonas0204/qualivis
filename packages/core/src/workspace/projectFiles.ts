@@ -5,8 +5,8 @@ import { excludedFolders } from '../model/files';
 export type ProjectFiles = { sources: SourceFile[]; configs: SourceFile[] };
 
 /**
- * The legacy exclusions, Python environments, whose packages break the parser (ADR-011 A18), test
- * folders (A19), and git data, where a branch named 'fix.ts' is a file of that name (A29).
+ * Excluded: Python environments, whose packages break the parser, test folders, and git data,
+ * where a branch named 'fix.ts' is a file of that name.
  */
 const skippedFolders = [...excludedFolders, '/.venv/', '/__tests__/', '/__mocks__/', '/.git/'];
 
@@ -27,7 +27,7 @@ export const isExcludedFolder = (folderPath: string): boolean => {
 
 /**
  * Folders named 'python' with a .py file, a pyproject.toml or a uv.lock at any depth below them,
- * sorted. The upload leaves them out with everything inside (ADR-011 A19): a Python app there may
+ * sorted. The upload leaves them out with everything inside: a Python app there may
  * hold a built frontend, e.g. 'python/app/assets/worker-1a2b.js'. Needs all paths of the upload,
  * not only the source files.
  */

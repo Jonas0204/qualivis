@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadFixture } from '../../../test/golden/loadFixture';
+import { loadFixture } from '../../../test/loadFixture';
 import { findPackages } from '../packages';
 import { isConfigFile } from '../projectFiles';
 

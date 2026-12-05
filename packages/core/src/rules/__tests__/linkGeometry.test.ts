@@ -13,7 +13,7 @@ describe('linkEnd', () => {
         expect(end.y).toBeCloseTo(30);
     });
 
-    it('gives NaN like the legacy code when source and target are at the same place', () => {
+    it('gives NaN when source and target are at the same place', () => {
         const end = linkEnd({ x: 5, y: 5 }, { x: 5, y: 5 }, 24);
 
         expect(end.x).toBeNaN();
