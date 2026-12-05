@@ -23,8 +23,7 @@ export const componentIdAtom = atom(
 );
 
 /**
- * Setting "fullScreen": the graph without the side panels. Its own atom until the
- * settings come.
+ * Setting "fullScreen": the graph without the side panels. Not saved; a reload starts without it.
  */
 export const fullScreenAtom = atom(false);
 

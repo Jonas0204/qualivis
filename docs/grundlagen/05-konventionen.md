@@ -21,7 +21,7 @@
 
 - `strict: true` überall; neuer Code zusätzlich `noUncheckedIndexedAccess: true`,
   `exactOptionalPropertyTypes: false` (zu laut für Babel-Typen), `noImplicitOverride: true`.
-- Ausnahme bis P08-S01: `packages/core` mit `noImplicitAny: false` (Analyse-Dateien im
+- Ausnahme: `packages/core` mit `noImplicitAny: false` (Analyse-Dateien im
   Biome-Override).
 - Kein `any` in neuem Code; für unbekannte Daten `unknown` + Typprüfung.
 - `import type` für reine Typimporte (Biome `useImportType`).
@@ -31,7 +31,7 @@
 - **Arrow-Funktionen statt Funktionsdeklarationen**, auch für React-Komponenten:
   `export const sortFiles = (files: readonly SourceFile[]): SourceFile[] => { … };`. Erzwungen durch
   Biome `nursery/useConsistentFunctionStyle` und `nursery/useReactFunctionComponentDefinition`
-  (`arrowFunction`). Snippets mit `function` in Karten und Anhängen sinngemäß umsetzen. Ausnahmen:
+  (`arrowFunction`). Ausnahmen:
   die Analyse-Dateien im Biome-Override, Generatoren (`function*`), TS-Überladungen. In `.tsx`
   braucht ein generischer Arrow ein Komma: `<T,>(…) =>`. (Nutzer, 08.11.2026)
 - Keine Enums; String-Unions (`type View = 'app' | 'component'`).
@@ -53,7 +53,7 @@
 ## 5. React-Regeln
 
 - Nur Funktionskomponenten und Hooks. Keine Klassen. Ausnahmen: die Error-Boundary, die React nur
-  als Klasse anbietet (eine einzige, `app/ErrorBoundary.tsx`, kommt mit P08), und imperativer Code ohne React
+  als Klasse anbietet, und imperativer Code ohne React
   mit eigenem Lebenszyklus in `features/graph/scene/` (`03-architektur.md` §3).
 - Props typisiert als `type XxxProps = { … }`. Wenige Props bleiben flach. Erst wenn es so viele
   werden, dass die Komponente unübersichtlich wird (Richtwert: um die zehn), oder wenn sie immer
@@ -104,17 +104,11 @@
 ## 8. Commits (nur auf Anweisung des Nutzers)
 
 - Format: `<type>(<scope>): <summary>` – `type` ∈ `feat, fix, refactor, test, docs, chore, build`,
-  `scope` ∈ `core, web, cli, e2e, tools, repo, docs`. Beispiel: `feat(core): add analyzeProject`.
-- Body: was und warum, Bezug auf den Schritt (`Plan: P07-S01`).
+  `scope` ∈ `core, web, tools, repo, docs`. Beispiel: `feat(core): add analyzeProject`.
+- Body: was und warum.
 - **Keine** `Co-Authored-By`-Zeilen, keine Hinweise auf Claude, keine Session-Links.
 - Autor/Committer und Push-Regeln stehen in der **lokalen** `CLAUDE.md` im Repo-Root (nicht
   versioniert, siehe `.gitignore`). Ist sie nicht vorhanden: vor dem Commit den Nutzer fragen.
-- Ein Schritt = ein Commit. Ausnahmen: kleine Schritte dürfen zusammen in einen Commit (Body mit
-  `Plan: Pnn-Syy, Pnn-Syz`; Nutzer, 09.11.2026), sehr große Schritte nach Absprache auf mehrere.
-  Vor dem Commit prüft der Nutzer die uncommitteten Änderungen in seiner IDE (README R3).
-- Branches: ein Branch pro Phase (`rewrite/pNN-<name>`) mit Abzweig von `rewrite/react`; am Ende der
-  Phase ein Pull Request nach `rewrite/react`, den der Nutzer per Merge-Commit übernimmt (Details:
-  README, „Branches und Pull Requests“). Review-Korrekturen als neue Commits, nie `--amend` oder
-  Force-Push.
-- PR-Titel `Pnn: <Phasentitel>`; Beschreibung mit erledigten Schritten, Prüfergebnissen,
-  Abweichungen und offenen Punkten; ohne Claude-/KI-Hinweise.
+- Vor dem Commit prüft der Nutzer die uncommitteten Änderungen in seiner IDE (README R3).
+- Review-Korrekturen als neue Commits, nie `--amend` oder Force-Push.
+- PR-Beschreibung mit Änderungen, Prüfergebnissen und offenen Punkten; ohne Claude-/KI-Hinweise.

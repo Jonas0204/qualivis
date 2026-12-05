@@ -2,7 +2,7 @@
 
 Grundlage: eine Bachelorarbeit zur Wartbarkeit von Web-Frontends. Übernommen wird nur, was sich
 **mit den vorhandenen Werkzeugen**
-(TypeScript, Biome, Vitest und später die eigene CLI) automatisch prüfen lässt – kein SonarQube,
+(TypeScript, Biome, Vitest) automatisch prüfen lässt – kein SonarQube,
 keine Zusatzwerkzeuge.
 
 Kernaussagen der Arbeit, die hier gelten:

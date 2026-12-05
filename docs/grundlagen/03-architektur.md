@@ -17,12 +17,8 @@
 │  workspace/ Monorepo: App-Ordner, Importe auflösen                                │
 │  rules/     Darstellungsregeln als reine Funktionen (Größe, Icons, Cluster, …)    │
 │  model/     Typen und Konstanten (Metriken, Schwellenwerte, Farben)               │
-└──────────────────────────────────┬────────────────────────────────────────────────┘
-                                   │ (geplant, P10)
-┌──────────────────────── packages/cli (@qualivis/cli) ────────────────────────────┐
-│ Node · liest Ordner von der Platte, ruft core auf, gibt Text/JSON aus, Exit-Codes │
 └───────────────────────────────────────────────────────────────────────────────────┘
-e2e/ (@qualivis/e2e, Playwright, separat installierbar) · tools/ (Node-Skripte ohne Abhängigkeiten)
+tools/ (Node-Skripte ohne Abhängigkeiten)
 ```
 
 ## 2. Abhängigkeitsregeln
@@ -73,15 +69,7 @@ e2e/ (@qualivis/e2e, Playwright, separat installierbar) · tools/ (Node-Skripte 
 - Aktionen mit mehreren Schritten (z. B. Analyse starten) sind normale Funktionen, die den `store`
   bekommen (`runAnalysis(project, appDir, store)`), oder Schreib-Atome – beides testbar ohne React.
 
-## 5. Persistenz (geplant, P07)
-
-Schlüssel mit Präfix `qualivis.`: `settings` (über Jotai `atomWithStorage` mit validierendem
-Storage), `analysis` (FileMap + App-Graph + Report, explizit gespeichert über `lib/storage.ts`),
-`once.<hinweis>`. `lib/storage.ts` kapselt `localStorage` mit `try/catch` (Quota, Privatmodus).
-Die Analyse wird nach jeder Analyse und beim Verlassen (`pagehide`) gespeichert; Fehler beim
-Speichern werden einmal als Snackbar gemeldet, nie als Absturz.
-
-## 6. Styling
+## 5. Styling
 
 - Basis-Tokens (Farben, Schrift, Radien) aus `common-components/theme.css`, Hell- und Dunkelmodus
   nach Systemeinstellung. App-eigene Farben (Graph, Metrik-Stufen) in `styles/tokens.css`, jeweils

@@ -20,7 +20,7 @@ wird auf **Windows und macOS**; alle Befehle sind auf beiden gleich.
 
 | Paket | Workspace | Zweck |
 |---|---|---|
-| `@babel/parser`, `@babel/traverse`, `@babel/types` | core | AST lesen und durchlaufen (Babel 7; Babel 8 bis Juni 2027, P11-S02) |
+| `@babel/parser`, `@babel/traverse`, `@babel/types` | core | AST lesen und durchlaufen (Babel 7, Sicherheitsupdates bis Juni 2027) |
 | `typhonjs-escomplex-project` | core | Metriken (+ 2 pnpm-Patches, §4) |
 | `jlouvain` | core | Louvain-Cluster |
 | `path-browserify` | core, web | Nodes `path.posix` als Paket, für escomplex in Node **und** Browser: gleiche Projektwerte auf Windows, macOS und im Browser |
@@ -30,8 +30,8 @@ wird auf **Windows und macOS**; alle Befehle sind auf beiden gleich.
 | `@fontsource/material-icons` | web | Icons lokal statt vom Google-CDN (offline-fähig) |
 | `babel-plugin-react-compiler`, `@rolldown/plugin-babel`, `@babel/core` | web (dev) | React Compiler beim Bauen und in Tests: kein `useCallback`/`useMemo`/`memo` nur zur Stabilität |
 
-Die Entwicklungs-Abhängigkeiten (TypeScript, Biome, Vite, Vitest, jsdom, Testing Library, Typen,
-Playwright) stehen ebenfalls im Catalog.
+Die Entwicklungs-Abhängigkeiten (TypeScript, Biome, Vite, Vitest, jsdom, Testing Library, Typen)
+stehen ebenfalls im Catalog.
 
 **Bewusst nicht verwendet:** UI-Bibliotheken (MUI: 31 Pakete + Emotion), d3-zoom/-drag/-selection/
 -transition/-color (durch eigenen Code ersetzt), Router-Pakete, `@testing-library/jest-dom`

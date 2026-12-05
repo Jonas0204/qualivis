@@ -14,14 +14,14 @@ import type { LabelMeasure } from './scene/labels';
 import { useFitOnFullScreen, useGraphScene } from './scene/useGraphScene';
 import './graph.css';
 
-/** The settings of the graph; full screen is an atom of its own until the settings come. */
+/** The settings of the graph; full screen is an atom of its own (`fullScreenAtom`). */
 export type GraphOptions = Omit<Required<Settings>, 'fullScreen'>;
 
 /** `createLayout`, `measure` and `measureLabel` are read once, when the graph view mounts. */
 export type GraphViewProps = {
     /** Builds the layout engine; tests pass a fake one. */
     createLayout?: LayoutFactory;
-    /** The defaults until the settings come. */
+    /** `defaultSettings` unless given. */
     settings?: GraphOptions;
     /** Measurements for zoom to fit; tests pass fixed ones, since jsdom has no layout. */
     measure?: CameraMeasure;

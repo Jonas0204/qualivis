@@ -6,23 +6,19 @@ u. a.). Sie sagt, was du lesen musst und was nicht. Alles Weitere erreichst du �
 ## Projekt in drei Sätzen
 
 Qualivis zeigt Struktur und Code-Qualität von React-Anwendungen als Graph, ganz im Browser:
-Analyse-Kern `@qualivis/core`, Oberfläche in React 19. Gearbeitet wird nach der Roadmap in
-`docs/roadmap/` (Phasen P07–P11 mit nummerierten Schritt-Karten); der Nutzer darf jederzeit neu
-entscheiden. Snapshots der Testprojekte zeigen jede Änderung am Ergebnis.
+Analyse-Kern `@qualivis/core`, Oberfläche in React 19. Die Aufgaben nennt der Nutzer direkt;
+mögliche weitere Funktionen stehen kurz in `docs/ideen.md`. Snapshots der Testprojekte zeigen jede
+Änderung am Ergebnis.
 
 ## Leseweg pro Aufgabe (sonst nichts)
 
 1. Diese Datei.
 2. `docs/README.md`, nur Abschnitt „Regeln für die Umsetzung“ (R1–R8).
-3. `docs/STATUS.md`, Tabelle „Schritte“: der Schritt, den der Nutzer nennt, sonst die erste
-   Zeile mit ☐.
-4. Phasen-README `docs/roadmap/Pnn-*/README.md` und die Schritt-Karte `Syy-*.md`.
-5. Nur die Abschnitte, auf die die Karte unter „Kontext“ verweist (Abkürzungen: Tabelle unten).
-   Große Dateien nicht ganz lesen: Überschriften suchen (`grep -n '^#' <datei>`), dann nur den
-   Abschnitt lesen.
-6. Zusätzlich nur, wenn der Schritt es braucht:
+3. Der Code, den die Aufgabe betrifft.
+4. Zusätzlich nur, wenn die Aufgabe es braucht (Abkürzungen: Tabelle unten). Große Dateien nicht
+   ganz lesen: Überschriften suchen (`grep -n '^#' <datei>`), dann nur den Abschnitt lesen.
 
-| Wenn der Schritt … | dann lesen |
+| Wenn die Aufgabe … | dann lesen |
 |---|---|
 | Code in `packages/` oder `apps/` schreibt | `docs/grundlagen/05-konventionen.md` §1–§7 |
 | Tests schreibt oder Snapshots ändert | `docs/grundlagen/06-teststrategie.md` §1–§3 |
@@ -31,8 +27,7 @@ entscheiden. Snapshots der Testprojekte zeigen jede Änderung am Ergebnis.
 | Zustand (Jotai) anfasst | `03-architektur.md` §4, `06-teststrategie.md` §2 |
 | UI-Bausteine (Button, Feld, Auswahl, Dialog, Tooltip …) braucht oder baut | `common-components/README.md` |
 
-Richtwert: Die Punkte 1–5 sind zusammen etwa 3.000–5.000 Wörter. Mehr zu lesen kostet Kontext und
-Genauigkeit.
+Mehr zu lesen kostet Kontext und Genauigkeit.
 
 **Nicht lesen:** `pnpm-lock.yaml`. `testdata/snapshots/**` sind große JSON-Dateien: nie ganz lesen,
 gezielt suchen oder den Diff ansehen.
@@ -40,15 +35,14 @@ gezielt suchen oder den Diff ansehen.
 ## Harte Regeln (Kurzfassung; maßgeblich sind README R1–R8)
 
 - Änderungen direkt im Arbeitsverzeichnis machen und **uncommittet** lassen. Am Ende melden:
-  Ergebnis, Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag (aus der Karte, falls sie
-  einen hat).
+  Ergebnis, Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag.
 - **Kein** Commit, Push oder Pull Request ohne Anweisung bzw. Nachfrage beim Nutzer. Nie mergen,
   nie Force-Push, keine History-Umschreibung, keine Änderung an Git-Config oder Remotes.
 - **Keine** Installation (`pnpm install`/`pnpm add`) ohne Nachfrage: Befehl, Pakete mit Version
   und Zweck nennen, Zustimmung abwarten.
 - Tests nie abschwächen, um grün zu werden (R6). Ändert sich ein Snapshot, die Änderung erklären
   und erst nach Prüfung mit `pnpm test:update` übernehmen.
-- Ein Schritt nach dem anderen, nichts auf Vorrat (R1). Bei Widerspruch, Unklarheit oder
+- Nur die Aufgabe, nichts auf Vorrat (R1). Bei Widerspruch, Unklarheit oder
   unerklärlichem Fehler: stoppen, Befund melden, fragen (R7).
 - **Das Repository ist öffentlich.** Keine personenbezogenen Daten (Klarnamen, private
   E-Mail-Adressen, lokale Pfade mit Benutzernamen), keine Secrets, keine Hinweise auf KI, keine
@@ -58,19 +52,18 @@ gezielt suchen oder den Diff ansehen.
 - Das Repo beschreibt nur, was für alle gilt. Rechner- oder sitzungsspezifisches (lokale Pfade,
   installierte Versionen, Abweichungen auf einem Rechner, Arbeit per Fernzugriff) gehört in die
   lokale `CLAUDE.md`.
-- Workflow-Dateien (`.github/workflows/`) nur ändern, wenn die Karte es verlangt, und erst nach
+- Workflow-Dateien (`.github/workflows/`) nur ändern, wenn die Aufgabe es verlangt, und erst nach
   Nachfrage.
-- Fertig ist ein Schritt, wenn die Akzeptanzkriterien erfüllt sind, `pnpm check` grün ist und
-  `STATUS.md` aktualisiert ist.
+- Fertig ist eine Aufgabe, wenn sie erledigt und `pnpm check` grün ist.
 
-## Abkürzungen in den Karten → Datei
+## Abkürzungen in der Doku → Datei
 
 Alle Doku-Dateien liegen unter `docs/`.
 
-| In der Karte | Datei |
+| Abkürzung | Datei |
 |---|---|
 | Architektur §n, Konventionen §n, Teststrategie §n | `grundlagen/03-architektur.md`, `05-konventionen.md`, `06-teststrategie.md` |
-| O2, O14, O16–O19 (Entscheidungen und offene Fragen des Nutzers), RI1–RI17 (Risiken) | `grundlagen/07-risiken-und-offene-punkte.md` |
+| O2, O14, O16–O18 (Entscheidungen und offene Fragen des Nutzers), RI1–RI17 (Risiken) | `grundlagen/07-risiken-und-offene-punkte.md` |
 | R1–R8 (Regeln) | `README.md`, Abschnitt „Regeln für die Umsetzung“ |
 
 ## Befehle
@@ -89,7 +82,7 @@ Alle Doku-Dateien liegen unter `docs/`.
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/` | Grundlagen, Roadmap, `STATUS.md` |
+| `docs/` | Grundlagen, Ideen |
 | `packages/core/` | Analyse-Kern `@qualivis/core` |
 | `apps/web/` | React-App |
 | `common-components/` | Basis-UI-Komponenten mit Hell-/Dunkelmodus und Showcase (kein Paket, siehe unten) |
@@ -117,7 +110,6 @@ sind Hinweise und werden vor der Weitergabe selbst geprüft.
 ## Pflege der Doku
 
 - Regeln ändern: README R1–R8 und die Kurzfassung oben gemeinsam anpassen.
-- Neue Kurzverweise in Karten nur, wenn sie in der Abkürzungstabelle stehen.
-- Die Doku beschreibt den heutigen Stand und das Vorhaben, keine Geschichte: Umgesetzte Karten
-  werden vor dem PR der Phase entfernt (nach Zustimmung des Nutzers), überholte Abschnitte
-  gestrichen statt als „entfallen“ markiert. IDs werden nicht neu vergeben.
+- Neue Kurzverweise nur, wenn sie in der Abkürzungstabelle stehen.
+- Die Doku beschreibt den heutigen Stand, keine Geschichte: Überholtes wird gestrichen statt als
+  „entfallen“ markiert. IDs werden nicht neu vergeben.

@@ -1,7 +1,6 @@
 packages:
   - packages/*
   - apps/*
-  # - e2e          (activated in P09-S01)
 # Exact versions when adding packages (pnpm add writes "1.2.3", not "^1.2.3")
 saveExact: true
 

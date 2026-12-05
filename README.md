@@ -6,7 +6,7 @@ based on *Visually Analyzing the Structure and Code Quality of Component-based W
 
 Live: https://jonas0204.github.io/qualivis/ (state of `rewrite/react`)
 
-> Work in progress. Docs, roadmap and status live in [docs](docs/README.md).
+> Work in progress. Docs live in [docs](docs/README.md).
 > AI agents start with [AGENTS.md](AGENTS.md).
 
 ## Requirements
@@ -33,7 +33,7 @@ Live: https://jonas0204.github.io/qualivis/ (state of `rewrite/react`)
 
 | Path | Content |
 |---|---|
-| `docs/` | foundations, roadmap, status |
+| `docs/` | foundations, ideas |
 | `packages/core/` | analysis core `@qualivis/core` |
 | `apps/web/` | React app |
 | `common-components/` | basic UI components with light and dark mode ([common-components/README.md](common-components/README.md)) |
