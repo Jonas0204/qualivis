@@ -15,7 +15,7 @@ const options: LayoutOptions = {
     links: [{ source: a, target: b }],
     width: 800,
     height: 600,
-    constraints: [{ left: 0, right: 1, gap: 100 }],
+    constraints: [{ left: 0, right: 1 }],
 };
 const { constraints, ...forceOptions } = options;
 

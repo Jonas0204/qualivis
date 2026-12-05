@@ -10,22 +10,22 @@ describe('reactConstraints', () => {
         expect(
             reactConstraints(nodes('App', 'render', 'constructor', 'componentDidMount'))
         ).toEqual([
-            { left: 2, right: 3, gap: 100 },
-            { left: 3, right: 1, gap: 100 },
+            { left: 2, right: 3 },
+            { left: 3, right: 1 },
         ]);
     });
 
     it('keeps legacy quirk V4: no constraint towards the node at index 0', () => {
         // indexes: render 0, constructor 1, componentDidMount 2 → the pair 2 → 0 is skipped
         expect(reactConstraints(nodes('render', 'constructor', 'componentDidMount'))).toEqual([
-            { left: 1, right: 2, gap: 100 },
+            { left: 1, right: 2 },
         ]);
     });
 
-    it('ignores other functions and takes the gap from the caller', () => {
-        expect(reactConstraints(nodes('App', 'helper', 'componentDidMount', 'render'), 40)).toEqual(
-            [{ left: 2, right: 3, gap: 40 }]
-        );
+    it('ignores other functions', () => {
+        expect(reactConstraints(nodes('App', 'helper', 'componentDidMount', 'render'))).toEqual([
+            { left: 2, right: 3 },
+        ]);
     });
 
     it('gives no constraints without React methods', () => {

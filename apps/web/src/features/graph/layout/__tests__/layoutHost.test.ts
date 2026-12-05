@@ -132,7 +132,7 @@ describe('createLayoutHost', () => {
         handle(
             chain(3, {
                 links: [[0, 1]],
-                flow: { constraints: [{ left: 1, right: 2, gap: 100 }] },
+                flow: { constraints: [{ left: 1, right: 2 }] },
             })
         );
         runToRest();

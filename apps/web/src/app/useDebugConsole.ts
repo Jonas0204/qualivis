@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { type PerfSnapshot, perfSnapshot, resetPerfStats } from '../lib/perfStats';
 import { round } from '../lib/round';
 import { analysisAtom, analysisStatus } from '../state/analysisAtoms';
-import type { StateStore } from '../state/StateProvider';
+import type { StateStore } from '../state/stateStore';
 import { viewGraphAtom } from '../state/viewAtoms';
 
 /** Long tasks or long animation frames the browser reported. */

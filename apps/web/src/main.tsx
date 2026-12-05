@@ -1,7 +1,7 @@
+import { Provider } from 'jotai';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
-import { StateProvider } from './state/StateProvider';
 import 'common-components/theme.css';
 import './styles/fonts.css';
 import './styles/tokens.css';
@@ -14,8 +14,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
     <StrictMode>
-        <StateProvider>
+        <Provider>
             <App />
-        </StateProvider>
+        </Provider>
     </StrictMode>
 );

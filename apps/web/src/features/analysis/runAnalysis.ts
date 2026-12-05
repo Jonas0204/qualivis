@@ -2,8 +2,8 @@ import { analyzeProjectAsync, analyzeWorkspaceAsync, type ProjectFiles } from '@
 import { errorText } from '../../lib/errorText';
 import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
-import type { StateStore } from '../../state/StateProvider';
 import { deselectAtom } from '../../state/selectionAtoms';
+import type { StateStore } from '../../state/stateStore';
 import { componentIdAtom, showResultAtom, viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {

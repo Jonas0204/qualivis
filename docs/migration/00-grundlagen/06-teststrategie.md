@@ -46,7 +46,7 @@ Komponenten lesen geteilten Zustand aus Jotai-Atomen. Damit jeder Test mit einem
 isolierten Zustand startet, laufen alle Komponenten- und Hook-Tests über die Testhilfen aus
 `apps/web/src/test/`.
 
-- `TestProvider` = `StateProvider` (eigener Jotai-Store) + `useHydrateAtoms`, das die Startwerte vor dem
+- `TestProvider` = Jotai-`Provider` (eigener Store) + `useHydrateAtoms`, das die Startwerte vor dem
   ersten Rendern setzt (Muster aus der Jotai-Testanleitung).
 - `initial(atom, value)` erzeugt einen Startwert; TypeScript prüft, dass der Wert zum Atom passt.
 - `renderWithState(ui, { initialValues, store })` → `{ store, user, …render }`;

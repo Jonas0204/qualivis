@@ -50,9 +50,9 @@ e2e/ (@qualivis/e2e, Playwright, separat installierbar) · tools/ (Node-Skripte 
   ein kleiner, typisierter Zustandsbaustein; Komponenten lesen/schreiben ihn mit `useAtomValue` /
   `useSetAtom` / `useAtom`. Abgeleiteter Zustand ist ein Atom mit `get`-Funktion – das hält
   Berechnungen aus den Komponenten heraus.
-- `StateProvider` stellt einen Jotai-`Provider` mit eigenem `store` bereit. Komponenten- und
-  Hook-Tests rendern über den `TestProvider` (eigener Store, Startwerte per `useHydrateAtoms`,
-  `06-teststrategie.md` §2); reine Atom-Tests nutzen `createStore()` + `store.set(...)`
+- `main.tsx` umschließt die App mit einem Jotai-`Provider`, der einen eigenen Store hat.
+  Komponenten- und Hook-Tests rendern über den `TestProvider` (eigener Store, Startwerte per
+  `useHydrateAtoms`, `06-teststrategie.md` §2); reine Atom-Tests nutzen `createStore()` + `store.set(...)`
   → keine globalen Singletons im Test.
 - Aktionen mit mehreren Schritten (z. B. Analyse starten) sind normale Funktionen, die den `store`
   bekommen (`runAnalysis(project, appDir, store)`), oder Schreib-Atome – beides testbar ohne React.

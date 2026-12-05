@@ -110,8 +110,8 @@ const keepCentre = (nodes: readonly LayoutNode[], axis: 'x' | 'y', rules: () => 
 /**
  * The rules of the setting "Vertical flow layout", applied to the positions after every tick:
  * every link points down by at least `gap`, and the React methods keep their order from left to
- * right (core `reactConstraints`). Like WebCola's flowLayout, links inside a cycle are left out.
- * The rules hold exactly after every call; dragged nodes (fx, fy) stay where they are.
+ * right, `gap` apart (core `reactConstraints`). Like WebCola's flowLayout, links inside a cycle are
+ * left out. The rules hold exactly after every call; dragged nodes (fx, fy) stay where they are.
  *
  * The rules do not move the graph as a whole: the last pass only pushes targets down (and methods
  * to the right), which the forces undo in every tick while the layout is hot. Without the
@@ -142,8 +142,8 @@ export const createFlowRules = (
         }
     };
     const pushMethodsRight = () => {
-        for (const { left, right, gap: xGap } of constraints) {
-            pushRight(nodes[left], nodes[right], xGap);
+        for (const { left, right } of constraints) {
+            pushRight(nodes[left], nodes[right], gap);
         }
     };
 
