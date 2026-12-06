@@ -83,9 +83,9 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Wit
 
     const report = analyzeModules(asts);
 
-    for (const file of componentFiles) {
-        const { components, defaultExport } = traverse(asts, file.path);
-        fileMap[file.path] = {
+    for (const file of asts) {
+        const { components, defaultExport } = traverse(asts, file);
+        fileMap[file.srcPath] = {
             components,
             defaultExport: defaultExport as string, // null if there is none
         };
