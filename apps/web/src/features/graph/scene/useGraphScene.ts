@@ -1,47 +1,27 @@
 import { useAtomValue } from 'jotai';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fullScreenAtom } from '../../../state/viewAtoms';
-import { layoutKey } from '../layout/createLayout';
 import type { Shown } from '../model/graphModel';
-import { GraphScene, type SceneEnv, type SceneOptions } from './GraphScene';
+import { GraphScene, type SceneEnv } from './GraphScene';
 
 type GraphSceneInput = SceneEnv & {
-    options: SceneOptions & { flowLayout: boolean };
     /** Undefined without a graph. */
     shown: Shown | undefined;
 };
 
 /**
- * The scene of a graph view: one for its life, made with what is fixed (`env`). The options and
- * the shown graph go to it after the commit; a new graph or another layout method is a new run.
+ * The scene of a graph view: one for its life, made with what is fixed (`env`). The shown graph
+ * goes to it after the commit; a new graph is a new run.
  */
-export const useGraphScene = ({ options, shown, ...env }: GraphSceneInput): GraphScene => {
+export const useGraphScene = ({ shown, ...env }: GraphSceneInput): GraphScene => {
     const [scene] = useState(() => new GraphScene(env));
-    const { fade, highlightIndirectNodes, autoZoom, hideOverlappingLabels, text } = options;
-    const method = layoutKey(options);
-
-    useLayoutEffect(
-        () =>
-            scene.configure({
-                fade,
-                highlightIndirectNodes,
-                autoZoom,
-                hideOverlappingLabels,
-                text,
-            }),
-        [scene, fade, highlightIndirectNodes, autoZoom, hideOverlappingLabels, text]
-    );
     // A layout effect: a restored view shows its zoom and positions before the paint.
-    useLayoutEffect(
-        () => (shown ? scene.startRun({ shown, method }) : undefined),
-        [scene, shown, method]
-    );
+    useLayoutEffect(() => (shown ? scene.startRun(shown) : undefined), [scene, shown]);
     return scene;
 };
 
 /**
- * Switching full screen fits the graph in, also without "Auto zoom". After the commit, when the
- * area has its new size.
+ * Switching full screen fits the graph in. After the commit, when the area has its new size.
  */
 export const useFitOnFullScreen = (scene: Pick<GraphScene, 'zoomToFit'>): void => {
     const fullScreen = useAtomValue(fullScreenAtom);

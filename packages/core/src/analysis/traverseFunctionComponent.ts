@@ -1,6 +1,4 @@
-import type { Component, Import } from '../model/fileMap';
-import type { Graph } from '../model/graph';
-import { findReportWithGraph } from './findReport';
+import type { RawComponent as Component, RawGraph as Graph, Import } from './traversalTypes';
 import {
   getComponentDependencies,
   getFunctionDeclarationName,
@@ -18,8 +16,7 @@ export function traverseFunctionComponent(
   componentPath,
   name,
   fileName,
-  asts,
-  fullReport
+  asts
 ): Component {
   const graph: Graph = {
     nodes: [],
@@ -161,17 +158,13 @@ export function traverseFunctionComponent(
   componentPath.traverse(functionComponentTraverse, { name });
   postProcessing(graph, aliases);
 
-  const componentReport = findReportWithGraph(graph, fullReport, fileName, name);
-  const report = componentReport.aggregate ? componentReport.aggregate : componentReport;
-
-  report.sloc.jsx = linesJSX;
-  report.maxJsxNesting = maxJSXNesting;
-
   return {
     graph,
     dependencies,
     lineStart,
     lineEnd,
+    jsxLoc: linesJSX,
+    jsxDepth: maxJSXNesting,
     kind: 'FunctionComponent'
   };
 }

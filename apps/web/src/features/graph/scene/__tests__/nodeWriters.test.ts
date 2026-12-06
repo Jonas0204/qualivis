@@ -1,19 +1,12 @@
 import type { VisualNode } from '@qualivis/core';
 import { describe, expect, it, vi } from 'vitest';
+import { visualNode } from '../../../../test/units';
 import { writeNodeFade, writeNodePositions } from '../nodeWriters';
 
 const svgElement = <K extends keyof SVGElementTagNameMap>(name: K) =>
     document.createElementNS('http://www.w3.org/2000/svg', name);
 
-const node = (id: string, x?: number, y?: number): VisualNode => ({
-    id,
-    x,
-    y,
-    width: 20,
-    height: 20,
-    warn: false,
-    error: false,
-});
+const node = (id: string, x?: number, y?: number): VisualNode => visualNode(id, { x, y });
 
 const setup = (nodes: VisualNode[]) => {
     const layer = svgElement('g');

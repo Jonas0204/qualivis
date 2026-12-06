@@ -1,56 +1,48 @@
-import { analyzeProject, qualityMetrics } from '@qualivis/core';
+import { analyzeProject, metricIds, type Unit } from '@qualivis/core';
 import { act, fireEvent } from '@testing-library/react';
+import { createStore } from 'jotai';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { analysisAtom } from '../../../state/analysisAtoms';
-import type { NodeSelection } from '../../../state/selection';
-import { selectFileAtom, selectionAtom } from '../../../state/selectionAtoms';
+import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { doneAnalysis } from '../../../test/doneAnalysis';
 import { loadFixture } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
-import { initial } from '../../../test/TestProvider';
+import { component, fn, metrics } from '../../../test/units';
 import { CodeQualityPanel } from '../CodeQualityPanel';
 import { metricExplanations } from '../metricExplanations';
 
 const mini = analyzeProject(loadFixture('mini'));
-const done = initial(analysisAtom, doneAnalysis(mini));
 
-const report = {
+const renderMetrics = metrics({
+    loc: 34,
+    logicalLoc: 20,
     cyclomatic: 3,
-    paramCount: 0,
-    sloc: { physical: 34, logical: 20 },
-    halstead: { difficulty: 34.286, bugs: 0.373 },
-};
+    halsteadDifficulty: 34.286,
+    halsteadBugs: 0.373,
+    params: 0,
+});
 
-const renderFunction: NodeSelection = {
-    id: 'render',
-    label: 'render',
-    type: 'innerFunction',
-    report,
-    icons: [
-        {
-            icon: 'warning',
-            class: 'warn',
-            description: { text: 'This function almost exceeds at least one metric threshold.' },
-        },
-        {
-            icon: 'device_hub',
-            class: 'error',
-            description: {
-                text: 'Inheritance should be avoided',
-                link: { href: 'https://reactjs.org/docs/composition-vs-inheritance.html' },
-            },
-        },
-    ],
-};
+/** The render method of a class component, with its own thresholds. */
+const renderFunction = fn('render', {
+    kind: 'ClassComponent',
+    special: true,
+    returnsJSX: true,
+    isUsingThis: true,
+    metrics: renderMetrics,
+});
 
 /** Width of the fill of a meter (the bar of a metric). */
 const fillWidth = (meter: HTMLElement | undefined) =>
     meter?.querySelector<HTMLElement>('div')?.style.width;
 
-const drawPanel = (selection: NodeSelection[] | null) =>
-    renderWithState(<CodeQualityPanel />, {
-        initialValues: [done, initial(selectionAtom, selection)],
-    });
+const drawPanel = (unit?: Unit) => {
+    const store = createStore();
+    store.set(analysisAtom, doneAnalysis(mini));
+    if (unit) {
+        store.set(selectUnitAtom, unit);
+    }
+    return renderWithState(<CodeQualityPanel />, { store });
+};
 
 describe('CodeQualityPanel', () => {
     beforeEach(() => {
@@ -61,17 +53,14 @@ describe('CodeQualityPanel', () => {
     });
 
     it('shows only the heading without a selection', () => {
-        const { getByRole, queryAllByRole } = drawPanel(null);
+        const { getByRole, queryAllByRole } = drawPanel();
 
         expect(getByRole('heading').textContent).toBe('Code Quality');
         expect(queryAllByRole('meter')).toHaveLength(0);
     });
 
-    it('shows name, metric bars and the icon hints of the first selection', () => {
-        const { getByRole, getAllByRole, getByText } = drawPanel([
-            renderFunction,
-            { ...renderFunction, id: 'other', label: 'other' },
-        ]);
+    it('shows name, metric bars and the hints of the selected unit', () => {
+        const { getByRole, getAllByRole, getByText } = drawPanel(renderFunction);
 
         expect(getByRole('heading').textContent).toBe('Code Quality render');
         const meters = getAllByRole('meter');
@@ -99,22 +88,13 @@ describe('CodeQualityPanel', () => {
         expect(meters[2]?.getAttribute('aria-valuetext')).toBe('34.286/22.5');
         expect(meters[2]?.parentElement?.getAttribute('data-level')).toBe('error');
 
-        expect(getByText(/almost exceeds/).textContent).toBe(
-            'This function almost exceeds at least one metric threshold.'
-        );
-        const link = getByRole('link');
-        expect(link.getAttribute('href')).toBe(
-            'https://reactjs.org/docs/composition-vs-inheritance.html'
-        );
-        expect(link.getAttribute('target')).toBe('_blank');
-        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-        expect(link.parentElement?.textContent).toBe(
-            'Inheritance should be avoided (see https://reactjs.org/docs/composition-vs-inheritance.html)'
+        expect(getByRole('list', { name: 'Hints' }).textContent).toBe(
+            'warningThis function exceeds at least one metric threshold. A solution might be to split it into smaller functions.'
         );
     });
 
     it('explains a metric with its formula and thresholds on a click on its name', () => {
-        const { getByRole, getByText } = drawPanel([renderFunction]);
+        const { getByRole, getByText } = drawPanel(renderFunction);
         const toggle = getByText('Halstead Difficulty').closest('summary');
         const item = toggle?.closest('details');
         expect(item?.open).toBe(false);
@@ -138,7 +118,7 @@ describe('CodeQualityPanel', () => {
     });
 
     it('has an explanation for every metric of the panel', () => {
-        for (const id of Object.keys(qualityMetrics)) {
+        for (const id of metricIds) {
             const explanation = metricExplanations[id];
             expect(explanation?.measures, id).toBeTruthy();
             expect(explanation?.formula.length, id).toBeGreaterThan(0);
@@ -146,13 +126,9 @@ describe('CodeQualityPanel', () => {
     });
 
     it('caps the bar at 100 % and colours it by the threshold', () => {
-        const { getAllByRole } = drawPanel([
-            {
-                ...renderFunction,
-                report: { ...report, cyclomatic: 10, paramCount: 25 },
-                icons: [],
-            },
-        ]);
+        const { getAllByRole } = drawPanel(
+            fn('render', { metrics: { ...renderMetrics, cyclomatic: 10, params: 25 } })
+        );
         const meters = getAllByRole('meter');
 
         // render: cyclomatic 10 / 12 = 0.83 → warn, paramCount 25 / 1 → error and full
@@ -162,28 +138,33 @@ describe('CodeQualityPanel', () => {
     });
 
     it('adds "(aggregate)" for the aggregate report of a class component', () => {
-        const { getByRole } = drawPanel([
-            { id: '/a.js#A', label: 'A', type: 'component', report: { aggregate: report } },
-        ]);
+        const { getByRole } = drawPanel(
+            component('/a.js#A', { label: 'A', kind: 'ClassComponent' })
+        );
 
         expect(getByRole('heading').textContent).toBe('Code Quality A (aggregate)');
     });
 
-    it('shows a file selected in the file tree with the icons of its node', () => {
-        const { getByText, store } = drawPanel(null);
-
-        act(() => store.set(selectFileAtom, '/mini/src/components/Header.js'));
+    it('shows the hints of a component with their links', () => {
+        const header = mini.components.get('/mini/src/components/Header.js#Header')?.unit;
+        const { getByRole, getByText } = drawPanel(header);
 
         expect(getByText('device_hub')).toBeTruthy();
-        expect(getByText(/composition-vs-inheritance/)).toBeTruthy();
+        const link = getByRole('link');
+        expect(link.getAttribute('href')).toBe(
+            'https://reactjs.org/docs/composition-vs-inheritance.html'
+        );
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+        expect(link.parentElement?.textContent).toBe(
+            'Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)'
+        );
     });
 
     it('updates when the selection changes', () => {
-        const { getByRole, store } = drawPanel([renderFunction]);
+        const { getByRole, store } = drawPanel(renderFunction);
 
-        act(() =>
-            store.set(selectionAtom, [{ ...renderFunction, id: 'x', label: 'componentDidMount' }])
-        );
+        act(() => store.set(selectUnitAtom, fn('componentDidMount', { metrics: renderMetrics })));
 
         expect(getByRole('heading').textContent).toBe('Code Quality componentDidMount');
     });

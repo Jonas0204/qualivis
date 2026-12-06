@@ -10,7 +10,6 @@ import {
     invert,
     labelFontSize,
     linkStrokeWidth,
-    nextZoomStyle,
     transformAttribute,
     translateTo,
     wheelFactor,
@@ -166,33 +165,16 @@ describe('zoomLevel', () => {
 });
 
 describe('labelFontSize and linkStrokeWidth', () => {
-    it('cap the label at 20 px on screen and leave it below', () => {
+    it('cap the label at 20 px on screen and keep 14 px below', () => {
         expect(labelFontSize(2)).toBe(10);
-        expect(labelFontSize(1)).toBeUndefined();
-        expect(labelFontSize(1.4)).toBeUndefined();
+        expect(labelFontSize(1)).toBe(14);
+        expect(labelFontSize(1.4)).toBe(14);
         expect(labelFontSize(1.5)).toBeCloseTo(20 / 1.5, 12);
     });
 
-    it('cap the link at 1.6 on screen and leave it below', () => {
+    it('cap the link at 1.6 on screen and keep 0.8 below', () => {
         expect(linkStrokeWidth(4)).toBe(0.4);
-        expect(linkStrokeWidth(2)).toBeUndefined();
-    });
-});
-
-describe('nextZoomStyle', () => {
-    it('keeps the smaller sizes when zooming out again', () => {
-        const zoomedIn = nextZoomStyle({}, 4);
-        expect(zoomedIn).toEqual({ labelFontSize: 5, linkStrokeWidth: 0.4 });
-
-        expect(nextZoomStyle(zoomedIn, 1)).toBe(zoomedIn);
-        // Between the two limits only the label changes.
-        expect(nextZoomStyle(zoomedIn, 1.6)).toEqual({ labelFontSize: 12.5, linkStrokeWidth: 0.4 });
-    });
-
-    it('stays untouched below both limits', () => {
-        const style = {};
-
-        expect(nextZoomStyle(style, 1)).toBe(style);
+        expect(linkStrokeWidth(2)).toBe(0.8);
     });
 });
 

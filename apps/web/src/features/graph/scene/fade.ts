@@ -12,12 +12,8 @@ export const fadedOpacity = String(graphSettings.fadeOpacity);
 export type GraphFade<L extends LinkEnds = LinkEnds> = NodeFade & { opaqueLinks: ReadonlySet<L> };
 
 /** What stays visible around `focus`. */
-export const fadeGraph = <L extends LinkEnds>(
-    focus: string,
-    links: readonly L[],
-    indirect: boolean
-): GraphFade<L> => {
-    const connections = connectedNodes(focus, links, { indirect });
+export const fadeGraph = <L extends LinkEnds>(focus: string, links: readonly L[]): GraphFade<L> => {
+    const connections = connectedNodes(focus, links);
     const outgoingAndIndirect = new Set([...connections.outgoing, ...connections.indirect]);
     return {
         opaqueNodes: new Set([
@@ -33,18 +29,15 @@ export const fadeGraph = <L extends LinkEnds>(
     };
 };
 
-/** Settings "fade" and "highlight indirect nodes". */
-export type FadeOptions = { fade: boolean; highlightIndirectNodes: boolean };
-
 /**
- * The fading of one layout run: a new run starts without. Nothing fades without the setting "fade"
- * or while a node is dragged; `show` writes the fade into the graph, only when it changes.
+ * The fading of one layout run: a new run starts without. Nothing fades while a node is dragged;
+ * `show` writes the fade into the graph, only when it changes.
  */
 export class Fading<L extends LinkEnds> {
     private readonly links: readonly L[];
     private readonly show: (fade: GraphFade<L> | undefined) => void;
-    /** The node faded to, and whether its indirect nodes stay visible. */
-    private focus: { nodeId: string; indirect: boolean } | undefined;
+    /** The node faded to. */
+    private focus: string | undefined;
     private dragging = false;
 
     constructor(links: readonly L[], show: (fade: GraphFade<L> | undefined) => void) {
@@ -53,11 +46,12 @@ export class Fading<L extends LinkEnds> {
     }
 
     /** Fades the graph to the node. */
-    fadeTo(nodeId: string, options: FadeOptions): void {
-        if (!options.fade || this.dragging) {
+    fadeTo(nodeId: string): void {
+        if (this.dragging || this.focus === nodeId) {
             return;
         }
-        this.fade(nodeId, options.highlightIndirectNodes);
+        this.focus = nodeId;
+        this.show(timed('fade.graph', () => fadeGraph(nodeId, this.links)));
     }
 
     /** Shows everything again. */
@@ -65,35 +59,11 @@ export class Fading<L extends LinkEnds> {
         if (this.dragging || this.focus === undefined) {
             return;
         }
-        this.clear();
-    }
-
-    /** New settings: without "fade" everything shows at once, otherwise the focus fades anew. */
-    configure(options: FadeOptions): void {
-        if (this.focus === undefined) {
-            return;
-        }
-        if (options.fade) {
-            this.fade(this.focus.nodeId, options.highlightIndirectNodes);
-        } else {
-            this.clear();
-        }
+        this.focus = undefined;
+        this.show(undefined);
     }
 
     setDragging(dragging: boolean): void {
         this.dragging = dragging;
-    }
-
-    private fade(nodeId: string, indirect: boolean): void {
-        if (this.focus?.nodeId === nodeId && this.focus.indirect === indirect) {
-            return;
-        }
-        this.focus = { nodeId, indirect };
-        this.show(timed('fade.graph', () => fadeGraph(nodeId, this.links, indirect)));
-    }
-
-    private clear(): void {
-        this.focus = undefined;
-        this.show(undefined);
     }
 }

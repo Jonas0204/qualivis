@@ -1,27 +1,20 @@
-import type { AstWithPath, FileMap } from '../model/fileMap';
-import type { Graph } from '../model/graph';
-import type { EscomplexReport } from '../model/report';
+import type { AnalysisResult } from '../model/analysis';
+import { buildResult } from './buildResult';
 import { analyzeModules } from './escomplex';
-import { findReport } from './findReport';
+import type { EscomplexReport } from './escomplexReport';
 import { generateAppGraph } from './generateAppGraph';
 import { hasSingleComponent } from './hasSingleComponent';
 import { isComponentFile } from './isComponentFile';
 import { parse } from './parser';
 import { sortFiles } from './sortFiles';
 import { stripTypeWrappers } from './stripTypeWrappers';
+import type { AstWithPath, FileMap } from './traversalTypes';
 import { traverse } from './traverse';
 
 export type SourceFile = {
     /** Absolute project path starting with '/', e.g. '/my-app/src/App.js'. */
     path: string;
     code: string;
-};
-
-export type AnalysisResult = {
-    fileMap: FileMap;
-    /** Empty ({ nodes: [], links: [] }) for single-component projects. */
-    appGraph: Graph;
-    report: EscomplexReport;
 };
 
 export type AnalyzeAsyncOptions = {
@@ -60,24 +53,11 @@ const filterFileMap = (fileMap: FileMap): FileMap =>
         )
     );
 
-/** Attaches the escomplex report to every component graph node. */
-const attachReports = (fileMap: FileMap, report: EscomplexReport): void => {
-    for (const [fileName, file] of Object.entries(fileMap)) {
-        for (const [componentName, component] of Object.entries(file.components || {})) {
-            if (!component.graph) continue;
-            component.graph.nodes = component.graph.nodes.map(node => {
-                node.report = findReport(report, fileMap, fileName, componentName, node.id);
-                return node;
-            });
-        }
-    }
-};
-
 /**
  * The analysis as one generator, shared by the sync and the async
  * entry point. It yields the progress increment after each parsed and each traversed file.
  */
-const pipeline = function* (files: readonly SourceFile[]): Generator<number, AnalysisResult> {
+const pipeline = function* (files: readonly SourceFile[]): Generator<number, WithReport> {
     const componentFiles = sortFiles(files).filter(isComponentFile);
     const asts: AstWithPath[] = [];
     const fileMap: FileMap = {};
@@ -90,16 +70,14 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Ana
             console.error('Parsing failed:', file.path, error);
             throw error;
         }
-        fileMap[file.path] = { code: file.code };
         yield progressPercent;
     }
 
     const report = analyzeModules(asts);
 
     for (const file of componentFiles) {
-        const { components, defaultExport } = traverse(asts, file.path, report);
+        const { components, defaultExport } = traverse(asts, file.path);
         fileMap[file.path] = {
-            code: file.code,
             components,
             defaultExport: defaultExport as string, // null if there is none
         };
@@ -107,25 +85,33 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Ana
     }
 
     const result = filterFileMap(fileMap);
-    attachReports(result, report);
     // Never undefined: traverse always sets components.
     const appGraph = hasSingleComponent(result)
-        ? { nodes: [], links: [] }
-        : (generateAppGraph(result, componentFiles, report) as Graph);
-    return { fileMap: result, appGraph, report };
+        ? undefined
+        : generateAppGraph(result, componentFiles);
+    return { result: buildResult(result, report, appGraph), report };
 };
 
+type WithReport = { result: AnalysisResult; report: EscomplexReport };
+
 /**
- * Analyses a project: file map with component graphs, app graph and escomplex report. Input
- * order does not matter. Throws on syntax errors and logs the
- * path of the file.
+ * The result and the full escomplex report, which the app does not get: the snapshot tests keep
+ * it so that the metrics the app leaves out stay visible.
  */
-export const analyzeProject = (files: readonly SourceFile[]): AnalysisResult => {
+export const analyzeWithReport = (files: readonly SourceFile[]): WithReport => {
     const steps = pipeline(files);
     let step = steps.next();
     while (!step.done) step = steps.next();
     return step.value;
 };
+
+/**
+ * Analyses a project: components with their graphs and metrics, and the app graph. Input
+ * order does not matter. Throws on syntax errors and logs the
+ * path of the file.
+ */
+export const analyzeProject = (files: readonly SourceFile[]): AnalysisResult =>
+    analyzeWithReport(files).result;
 
 /**
  * Same result as `analyzeProject`, but yields to the host before the first file and then about
@@ -152,5 +138,5 @@ export const analyzeProjectAsync = async (
         options.onProgress?.(progress);
         step = steps.next();
     }
-    return step.value;
+    return step.value.result;
 };

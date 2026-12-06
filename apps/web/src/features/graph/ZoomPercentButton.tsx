@@ -1,4 +1,4 @@
-import { Button, Tooltip } from 'common-components';
+import { QualiButton, QualiTooltip } from '@qualivis/qualicomps';
 import { useSyncExternalStore } from 'react';
 import { countEvent } from '../../lib/perfStats';
 import type { Store } from './scene/store';
@@ -13,9 +13,8 @@ export const ZoomPercentButton = ({ percent, onClick }: ZoomPercentButtonProps) 
     countEvent('render.ZoomPercentButton');
     const value = useSyncExternalStore(percent.subscribe, percent.get);
     return (
-        <Tooltip text="Zoom to 100%">
-            {/* Known quirk: below 0.5 % the percent rounds to 0 and shows as 100 %. */}
-            <Button onClick={onClick}>{value || 100}%</Button>
-        </Tooltip>
+        <QualiTooltip text="Zoom to 100%">
+            <QualiButton onClick={onClick}>{value}%</QualiButton>
+        </QualiTooltip>
     );
 };

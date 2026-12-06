@@ -1,50 +1,23 @@
 # @qualivis/core
 
-Framework-free analysis core of Qualivis. It finds the React components of a project, builds the
-component graphs and the app graph, and computes the code metrics (typhonjs-escomplex). Runs in
-Node and in the browser; no DOM, no React.
-
-## Usage
+Framework-free analysis core of Qualivis: finds the React components of a project, builds the
+component graphs and the app graph, computes the code metrics and the display rules. Runs in Node
+and in the browser; no DOM, no React.
 
 ```ts
 import { analyzeProject } from '@qualivis/core';
 
-const result = analyzeProject([
-  { path: '/my-app/src/App.js', code: appSource },
-  { path: '/my-app/src/Header.js', code: headerSource },
+const { components, appGraph } = analyzeProject([
+    { path: '/my-app/src/App.js', code: appSource },
+    { path: '/my-app/src/Header.js', code: headerSource },
 ]);
-
-result.fileMap; // per file: source, components with their graphs, default export
-result.appGraph; // components and their relations; empty for a single-component project
-result.report; // the full escomplex project report
 ```
 
-`analyzeProjectAsync(files, { onProgress })` returns the same result, yields to the host after
-every file and reports the progress in percent. Both functions throw
-on syntax errors.
+- `analyzeProjectAsync(files, { onProgress })` returns the same, yields after every file and
+  reports the progress in percent. Both throw on syntax errors.
+- Paths are absolute and POSIX style (`/my-app/src/App.js`) on every operating system. Only `.js`,
+  `.jsx`, `.ts` and `.tsx` files outside `node_modules`, `build` and `dist` are analysed; test
+  files are skipped. The input order does not matter.
+- Types of the result: `src/model/analysis.ts`; architecture: `docs/architektur.md`.
 
-## Paths
-
-- Absolute and POSIX style: start with `/`, separator `/`, e.g. `/my-app/src/App.js`, on every
-  operating system. Relative imports between the files are resolved with these paths.
-- Only `.js`, `.jsx`, `.ts` and `.tsx` files outside `node_modules`, `build` and `dist` are
-  analysed; test files (`*.test.*`) are skipped (`isComponentFile`).
-- The input order does not matter: the files are sorted by path first.
-
-## Result
-
-The types live in [src/model](src/model): `FileMap` and `Component` in `fileMap.ts`, `Graph`,
-`Node` and `Link` in `graph.ts`, the escomplex report in `report.ts`. Constants for the metrics,
-thresholds and settings are exported as well (`qualityMetrics`, `defaultSettings`, …).
-
-## How it works
-
-Babel 7.29 parses the code,
-typhonjs-escomplex-project 0.1 computes the metrics of the files (those of the whole project:
-`src/analysis/basicMetrics/projectMetrics.ts`); two of its old dependencies are patched
-(`patches/`). The snapshot tests (`pnpm test:snapshots`) show every change of report, file map and
-app graph for the test projects in `testdata/fixtures/` (files in `testdata/snapshots/`).
-
-## License
-
-Not decided yet; the package is private and not published.
+The package is private and not published.

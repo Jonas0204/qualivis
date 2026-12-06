@@ -2,7 +2,7 @@
     "name": "qualivis",
     "private": true,
     "type": "module",
-    "packageManager": "pnpm@12.18.0",
+    "packageManager": "pnpm@12.24.0",
     "engines": {
         "node": ">=24"
     },
@@ -13,18 +13,18 @@
         "start": "pnpm build && pnpm preview",
         "lint": "biome check .",
         "format": "biome check --write .",
-        "typecheck": "pnpm -r --if-present run typecheck && tsc -p common-components",
+        "typecheck": "pnpm -r --if-present run typecheck",
         "test": "vitest run",
         "test:snapshots": "vitest run snapshot",
         "test:update": "vitest run -u snapshot",
         "check": "pnpm lint && pnpm typecheck && pnpm knip && pnpm test",
         "knip": "knip",
-        "showcase": "pnpm --filter @qualivis/web exec vite --config ../../common-components/vite.config.ts"
+        "showcase": "pnpm --filter @qualivis/qualicomps showcase"
     },
     "devDependencies": {
         "@biomejs/biome": "catalog:",
         "@types/node": "catalog:",
-        "knip": "6.45.1",
+        "knip": "6.49.0",
         "typescript": "catalog:",
         "vitest": "catalog:"
     }

@@ -1,6 +1,31 @@
+import { css } from '@emotion/css';
 import type { MetricRow } from '@qualivis/core';
-import { Meter, type MeterVariant } from 'common-components';
-import styles from './MetricSummary.module.css';
+import { type MeterVariant, QualiMeter } from '@qualivis/qualicomps';
+
+const summaryStyle = css`
+    /* Fills the summary line of the accordion, next to its arrow. */
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+`;
+
+const labelsStyle = css`
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+`;
+
+const nameStyle = css`
+    font-weight: 500;
+`;
+
+const valueStyle = css`
+    font-family: var(--fontMonospace);
+    font-weight: 600;
+`;
 
 const variantOf: Record<MetricRow['level'], MeterVariant> = {
     ok: 'success',
@@ -17,12 +42,12 @@ export const MetricSummary = ({ row }: { row: MetricRow }) => {
     // No text for a value the report lacks.
     const value = hasValue ? String(row.value) : '';
     return (
-        <div className={styles.summary} data-level={row.level}>
-            <div className={styles.labels}>
-                <span className={styles.name}>{row.name}</span>
-                <span className={styles.value}>{value}</span>
+        <div className={summaryStyle} data-level={row.level}>
+            <div className={labelsStyle}>
+                <span className={nameStyle}>{row.name}</span>
+                <span className={valueStyle}>{value}</span>
             </div>
-            <Meter
+            <QualiMeter
                 label={row.name}
                 value={Number(row.value)}
                 max={row.threshold}

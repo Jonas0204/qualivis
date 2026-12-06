@@ -1,8 +1,9 @@
-import { qualityMetrics, type View } from '@qualivis/core';
-import { Select, type SelectOption, Toggle, Tooltip } from 'common-components';
+import { css, cx } from '@emotion/css';
+import { type MetricId, metricIds, qualityMetrics, type View } from '@qualivis/core';
+import { QualiSelect, QualiToggle, QualiTooltip, type SelectOption } from '@qualivis/qualicomps';
 import { useAtom } from 'jotai';
-import type { CSSProperties } from 'react';
-import { componentIdAtom, fullScreenAtom } from '../../state/viewAtoms';
+import { componentIdAtom } from '../../state/componentIdAtom';
+import { fullScreenAtom } from '../../state/viewAtoms';
 import { ActionButton } from './ActionButton';
 import { StopButton } from './StopButton';
 import type { GraphScene } from './scene/GraphScene';
@@ -12,31 +13,35 @@ type GraphActionsProps = {
     scene: Pick<GraphScene, 'running' | 'percent' | 'zoomToFit' | 'zoomTo100' | 'halt'>;
     view: View;
     cluster: { available: boolean; visible: boolean; onVisibleChange: (visible: boolean) => void };
-    sizeMetric: { value: string; onChange: (metric: string) => void };
+    sizeMetric: { value: MetricId; onChange: (metric: MetricId) => void };
 };
 
-const bar: CSSProperties = {
-    position: 'absolute',
-    top: 8,
-    display: 'flex',
-    alignItems: 'center',
-    gap: 4,
-    color: 'var(--colorTextMuted)',
-};
+const barStyle = css`
+    position: absolute;
+    top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--colorTextMuted);
+`;
 
-const styles = {
-    left: { ...bar, left: 8 },
-    right: { ...bar, right: 8 },
-    clusterToggle: { marginRight: 12 },
-    // The width of the select field.
-    sizeMetric: { width: 180 },
-} satisfies Record<string, CSSProperties>;
+const leftStyle = cx(barStyle, css`left: 8px;`);
+const rightStyle = cx(barStyle, css`right: 8px;`);
+
+const clusterToggleStyle = css`
+    margin-right: 12px;
+`;
+
+/** The width of the select field. */
+const sizeMetricStyle = css`
+    width: 180px;
+`;
 
 /** The metrics of the select; component-only metrics make no sense in the component view. */
 const sizeMetricOptions = (view: View): SelectOption[] =>
-    Object.entries(qualityMetrics)
-        .filter(([, metric]) => view === 'app' || !metric.componentOnly)
-        .map(([value, metric]) => ({ value, label: metric.name }));
+    metricIds
+        .filter(id => view === 'app' || !qualityMetrics[id].componentOnly)
+        .map(id => ({ value: id, label: qualityMetrics[id].name }));
 
 /**
  * Action bars above the graph: back and stopping the layout
@@ -48,10 +53,10 @@ export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsP
 
     return (
         <>
-            <div style={styles.left}>
-                {componentId !== undefined && (
-                    // Not in a project with one component, which shows its
-                    // graph without an id. useUrlState removes `?id=` from the URL.
+            <div className={leftStyle}>
+                {view === 'component' && componentId !== undefined && (
+                    // Not in a project with one component, which shows its graph without an id,
+                    // nor for an id the analysis does not know, which shows the app view.
                     <ActionButton
                         tooltip="Back to app graph"
                         icon="arrow_back"
@@ -60,25 +65,27 @@ export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsP
                 )}
                 <StopButton running={scene.running} onStop={() => scene.halt()} />
             </div>
-            <div style={styles.right}>
+            <div className={rightStyle}>
                 {cluster.available && (
-                    <Toggle
+                    <QualiToggle
                         variant="outline"
-                        style={styles.clusterToggle}
+                        className={clusterToggleStyle}
                         pressed={cluster.visible}
                         onPressedChange={cluster.onVisibleChange}
                     >
                         Toggle cluster
-                    </Toggle>
+                    </QualiToggle>
                 )}
-                <div style={styles.sizeMetric}>
-                    <Tooltip text="Node size metric">
-                        <Select
+                <div className={sizeMetricStyle}>
+                    <QualiTooltip text="Node size metric">
+                        <QualiSelect
                             value={sizeMetric.value}
                             options={sizeMetricOptions(view)}
-                            onChange={event => sizeMetric.onChange(event.currentTarget.value)}
+                            onChange={event =>
+                                sizeMetric.onChange(event.currentTarget.value as MetricId)
+                            }
                         />
-                    </Tooltip>
+                    </QualiTooltip>
                 </div>
                 <ZoomPercentButton percent={scene.percent} onClick={() => scene.zoomTo100()} />
                 <ActionButton

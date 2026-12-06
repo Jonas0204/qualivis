@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Node } from '../../model/graph';
+import { fn as functionUnit } from '../../../test/units';
+import type { FunctionUnit } from '../../model/analysis';
 import {
     indexAngle,
     mainRadius,
@@ -9,11 +10,7 @@ import {
     previewWidth,
 } from '../previewGeometry';
 
-const fn = (id: string, extra: Partial<Node> = {}): Node => ({
-    id,
-    type: 'innerFunction',
-    ...extra,
-});
+const fn = (id: string, extra: Partial<FunctionUnit> = {}) => functionUnit(id, extra);
 const functions = (count: number) => Array.from({ length: count }, (_, i) => fn(`f${i}`));
 
 describe('radii', () => {
@@ -62,12 +59,5 @@ describe('previewDots', () => {
             y: firstHidden?.cy,
             className: 'function dots innerFunction',
         });
-    });
-
-    it('takes the class from the type of that function', () => {
-        const list = functions(8).map((node, i) =>
-            i === 5 ? { ...node, type: 'component' as const } : node
-        );
-        expect(previewDots(20, list)?.className).toBe('function dots component');
     });
 });

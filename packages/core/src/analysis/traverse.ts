@@ -1,7 +1,7 @@
 import _babelTraverse from '@babel/traverse';
 import type * as t from '@babel/types';
-import type { AstWithPath, ComponentMap } from '../model/fileMap';
 import { cjsDefault } from './interop';
+import type { AstWithPath, ComponentMap } from './traversalTypes';
 import { traverseClassComponent } from './traverseClassComponent';
 import { traverseFunctionComponent } from './traverseFunctionComponent';
 import {
@@ -17,7 +17,7 @@ import {
 
 const babelTraverse = cjsDefault(_babelTraverse);
 
-export function traverse(asts: AstWithPath[], fileName: string, fullReport): { components: ComponentMap; defaultExport: string | null } {
+export function traverse(asts: AstWithPath[], fileName: string): { components: ComponentMap; defaultExport: string | null } {
   const ast: t.File = asts.find(theAst => theAst.srcPath === fileName)!.ast;
   const components: ComponentMap = {};
   let defaultExport: string | null = null;
@@ -35,8 +35,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
           path,
           classComponentName,
           fileName,
-          asts,
-          fullReport
+          asts
         );
       }
     },
@@ -48,8 +47,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
           path,
           functionComponentName,
           fileName,
-          asts,
-          fullReport
+          asts
         );
       }
     },
@@ -75,8 +73,7 @@ export function traverse(asts: AstWithPath[], fileName: string, fullReport): { c
           path,
           functionComponentName!,
           fileName,
-          asts,
-          fullReport
+          asts
         );
       }
     },

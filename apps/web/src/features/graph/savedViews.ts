@@ -1,25 +1,20 @@
-import type { Graph } from '@qualivis/core';
+import type { Graph, MetricId } from '@qualivis/core';
 import type { LayoutNode } from './layout/types';
-import type { ZoomStyle, ZoomTransform } from './scene/zoomMath';
+import type { ZoomTransform } from './scene/zoomMath';
 
 /**
  * How a view looked when it was left: node positions, whether the layout was still
- * running, zoom, and what the node sizes depend on.
+ * running, zoom, and the metric of the node sizes.
  */
 export type SavedView = {
     positions: ReadonlyMap<string, LayoutNode>;
     running: boolean;
     transform: ZoomTransform;
-    zoomStyle: ZoomStyle;
-    sizeMetric: string;
-    nodeSizesBasedOnMetrics: boolean;
+    sizeMetric: MetricId;
 };
 
 /** The saved views by graph; a new analysis starts without any. */
 export type SavedViews = WeakMap<Graph, SavedView>;
-
-/** What the node sizes depend on. */
-export type NodeSizing = { sizeMetric: string; nodeSizesBasedOnMetrics: boolean };
 
 /** Gives the nodes the position (and pin) of the node with the same id. */
 export const placeLike = (
@@ -48,12 +43,11 @@ const isPlaced = (node: Pick<LayoutNode, 'x' | 'y'>) =>
 export const restoreView = (
     saved: SavedView | undefined,
     nodes: readonly LayoutNode[],
-    { sizeMetric, nodeSizesBasedOnMetrics }: NodeSizing
+    sizeMetric: MetricId
 ): SavedView | undefined => {
     const fits =
         saved !== undefined &&
         saved.sizeMetric === sizeMetric &&
-        saved.nodeSizesBasedOnMetrics === nodeSizesBasedOnMetrics &&
         saved.positions.size === nodes.length &&
         nodes.every(node => saved.positions.has(node.id));
     if (!fits) {
@@ -63,7 +57,7 @@ export const restoreView = (
     return saved;
 };
 
-/** The view as it is left: positions, whether the layout still ran, zoom and node sizing. */
+/** The view as it is left: positions, whether the layout still ran, zoom and size metric. */
 export const saveView = (
     views: SavedViews,
     graph: Graph,

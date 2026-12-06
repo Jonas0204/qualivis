@@ -1,0 +1,692 @@
+[
+  {
+    "id": "/mini/src/App.js#App",
+    "file": "/mini/src/App.js",
+    "name": "App",
+    "unit": {
+      "id": "/mini/src/App.js#App",
+      "label": "App",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 65,
+        "logicalLoc": 46,
+        "jsxLoc": 10,
+        "jsxDepth": 3,
+        "cyclomatic": 16,
+        "halsteadDifficulty": 34.286,
+        "halsteadBugs": 0.373,
+        "params": 2
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "componentDidMount",
+        "componentWillMount",
+        "render",
+        "renderTitle",
+        "helper",
+        "handleIncrement",
+        "loadTodos",
+        "computeTotal",
+        "emptyMethod"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "App",
+          "label": "App",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 65,
+            "logicalLoc": 46,
+            "jsxLoc": 10,
+            "jsxDepth": 3,
+            "cyclomatic": 16,
+            "halsteadDifficulty": 34.286,
+            "halsteadBugs": 0.373,
+            "params": 2
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 8,
+            "logicalLoc": 8,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 5.063,
+            "halsteadBugs": 0.041,
+            "params": 1
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "helper",
+          "label": "helper",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0.001,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        },
+        {
+          "id": "componentDidMount",
+          "label": "componentDidMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.003,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.004,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "handleIncrement",
+          "label": "handleIncrement",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 7,
+            "logicalLoc": 6,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 8.25,
+            "halsteadBugs": 0.04,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "loadTodos",
+          "label": "loadTodos",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 5,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 5.786,
+            "halsteadBugs": 0.028,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "computeTotal",
+          "label": "computeTotal",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 7,
+            "logicalLoc": 4,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 15.4,
+            "halsteadBugs": 0.036,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        },
+        {
+          "id": "emptyMethod",
+          "label": "emptyMethod",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 0,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0,
+            "halsteadBugs": 0,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        },
+        {
+          "id": "renderTitle",
+          "label": "renderTitle",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": true,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 13,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2.222,
+            "halsteadBugs": 0.03,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "App",
+          "target": "constructor"
+        },
+        {
+          "source": "constructor",
+          "target": "handleIncrement"
+        },
+        {
+          "source": "App",
+          "target": "componentDidMount"
+        },
+        {
+          "source": "componentDidMount",
+          "target": "loadTodos"
+        },
+        {
+          "source": "App",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "App",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "renderTitle"
+        },
+        {
+          "source": "render",
+          "target": "handleIncrement"
+        },
+        {
+          "source": "render",
+          "target": "handleIncrement"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/mini/src/base/BaseWidget.js#BaseWidget",
+    "file": "/mini/src/base/BaseWidget.js",
+    "name": "BaseWidget",
+    "unit": {
+      "id": "/mini/src/base/BaseWidget.js#BaseWidget",
+      "label": "BaseWidget",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 9,
+        "logicalLoc": 4,
+        "jsxLoc": 0,
+        "jsxDepth": 0,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 2.4,
+        "halsteadBugs": 0.012,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "shouldComponentUpdate",
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "BaseWidget",
+          "label": "BaseWidget",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 9,
+            "logicalLoc": 4,
+            "jsxLoc": 0,
+            "jsxDepth": 0,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.4,
+            "halsteadBugs": 0.012,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "shouldComponentUpdate",
+          "label": "shouldComponentUpdate",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2,
+            "halsteadBugs": 0.005,
+            "params": 1
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0.001,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "BaseWidget",
+          "target": "shouldComponentUpdate"
+        },
+        {
+          "source": "BaseWidget",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/mini/src/components/Counter.tsx#Counter",
+    "file": "/mini/src/components/Counter.tsx",
+    "name": "Counter",
+    "unit": {
+      "id": "/mini/src/components/Counter.tsx#Counter",
+      "label": "Counter",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 23,
+        "logicalLoc": 12,
+        "jsxLoc": 4,
+        "jsxDepth": 2,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 4.667,
+        "halsteadBugs": 0.051,
+        "params": 2
+      },
+      "extends": false,
+      "functions": [
+        "renderBadge#23",
+        "handleClick#11",
+        "formatValue#16"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Counter#8",
+          "label": "Counter",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 23,
+            "logicalLoc": 12,
+            "jsxLoc": 4,
+            "jsxDepth": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.667,
+            "halsteadBugs": 0.051,
+            "params": 2
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "handleClick#11",
+          "label": "handleClick",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1,
+            "halsteadBugs": 0.006,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        },
+        {
+          "id": "formatValue#16",
+          "label": "formatValue",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 4,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 4,
+            "halsteadBugs": 0.018,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        },
+        {
+          "id": "renderBadge#23",
+          "label": "renderBadge",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0,
+            "halsteadBugs": 0.001,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": true,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "Counter#8",
+          "target": "handleClick#11"
+        },
+        {
+          "source": "Counter#8",
+          "target": "formatValue#16"
+        },
+        {
+          "source": "Counter#8",
+          "target": "renderBadge#23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/mini/src/components/Footer.js#Footer",
+    "file": "/mini/src/components/Footer.js",
+    "name": "Footer",
+    "unit": {
+      "id": "/mini/src/components/Footer.js#Footer",
+      "label": "Footer",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 4,
+        "logicalLoc": 2,
+        "jsxLoc": 1,
+        "jsxDepth": 2,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 2.25,
+        "halsteadBugs": 0.005,
+        "params": 0
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Footer#3",
+          "label": "Footer",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 2,
+            "jsxLoc": 1,
+            "jsxDepth": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2.25,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/mini/src/components/Header.js#Header",
+    "file": "/mini/src/components/Header.js",
+    "name": "Header",
+    "unit": {
+      "id": "/mini/src/components/Header.js#Header",
+      "label": "Header",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 16,
+        "logicalLoc": 4,
+        "jsxLoc": 9,
+        "jsxDepth": 6,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 5,
+        "halsteadBugs": 0.012,
+        "params": 0
+      },
+      "extends": true,
+      "functions": [
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Header",
+          "label": "Header",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 16,
+            "logicalLoc": 4,
+            "jsxLoc": 9,
+            "jsxDepth": 6,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 5,
+            "halsteadBugs": 0.012,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 14,
+            "logicalLoc": 3,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 6,
+            "halsteadBugs": 0.01,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Header",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/mini/src/components/TodoItem.js#TodoItem",
+    "file": "/mini/src/components/TodoItem.js",
+    "name": "TodoItem",
+    "unit": {
+      "id": "/mini/src/components/TodoItem.js#TodoItem",
+      "label": "TodoItem",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 6,
+        "logicalLoc": 3,
+        "jsxLoc": 1,
+        "jsxDepth": 2,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 2.667,
+        "halsteadBugs": 0.008,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "TodoItem#3",
+          "label": "TodoItem",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 3,
+            "jsxLoc": 1,
+            "jsxDepth": 2,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.667,
+            "halsteadBugs": 0.008,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/mini/src/components/TodoList.jsx#TodoList",
+    "file": "/mini/src/components/TodoList.jsx",
+    "name": "TodoList",
+    "unit": {
+      "id": "/mini/src/components/TodoList.jsx#TodoList",
+      "label": "TodoList",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 13,
+        "logicalLoc": 6,
+        "jsxLoc": 8,
+        "jsxDepth": 4,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 4.5,
+        "halsteadBugs": 0.027,
+        "params": 2
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "TodoList#5",
+          "label": "TodoList",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 13,
+            "logicalLoc": 6,
+            "jsxLoc": 8,
+            "jsxDepth": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.5,
+            "halsteadBugs": 0.027,
+            "params": 2
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/mini/src/components/TodoList.jsx#ConnectedTodoList",
+    "file": "/mini/src/components/TodoList.jsx",
+    "name": "ConnectedTodoList",
+    "unit": {
+      "id": "/mini/src/components/TodoList.jsx#ConnectedTodoList",
+      "label": "ConnectedTodoList",
+      "type": "component",
+      "extends": false,
+      "functions": []
+    }
+  }
+]

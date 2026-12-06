@@ -2,7 +2,8 @@ import type { View } from '@qualivis/core';
 import { act, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../lib/perfStats';
-import { componentIdAtom, fullScreenAtom } from '../../../state/viewAtoms';
+import { componentIdAtom } from '../../../state/componentIdAtom';
+import { fullScreenAtom } from '../../../state/viewAtoms';
 import { chooseOption, chosenLabel } from '../../../test/nativeSelect';
 import { renderWithState } from '../../../test/renderWithState';
 import { initial } from '../../../test/TestProvider';
@@ -16,11 +17,13 @@ type Overrides = Partial<{
     zoomPercent: number;
     layoutRunning: boolean;
     singleComponent: boolean;
+    /** An id in the URL that the analysis does not know: the app view. */
+    unknownId: boolean;
 }>;
 
 const draw = (view: View, overrides: Overrides = {}) => {
     // A project with one component shows its graph without an id.
-    const hasId = view === 'component' && !overrides.singleComponent;
+    const hasId = (view === 'component' && !overrides.singleComponent) || overrides.unknownId;
     const scene = {
         running: createStore(overrides.layoutRunning ?? false),
         percent: createStore(overrides.zoomPercent ?? 50),
@@ -38,7 +41,7 @@ const draw = (view: View, overrides: Overrides = {}) => {
                 visible: overrides.clusterVisible ?? false,
                 onVisibleChange: callbacks.onClusterVisibleChange,
             }}
-            sizeMetric={{ value: 'sloc.physical', onChange: callbacks.onSizeMetricChange }}
+            sizeMetric={{ value: 'loc', onChange: callbacks.onSizeMetricChange }}
         />,
         {
             initialValues: [
@@ -51,7 +54,7 @@ const draw = (view: View, overrides: Overrides = {}) => {
     return { ...within(rendered.container), store: rendered.store, scene, ...callbacks };
 };
 
-// The controls are found by their tooltips (aria-describedby of the Tooltip).
+// The controls are found by their tooltips (aria-describedby of the QualiTooltip).
 const withTooltip = (description: string) => ({ description });
 
 describe('GraphActions', () => {
@@ -90,6 +93,12 @@ describe('GraphActions', () => {
 
     it('has no back button in a project with one component', () => {
         const { queryByRole } = draw('component', { singleComponent: true });
+
+        expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
+    });
+
+    it('has no back button in the app view of an unknown id', () => {
+        const { queryByRole } = draw('app', { unknownId: true });
 
         expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
     });
@@ -141,11 +150,11 @@ describe('GraphActions', () => {
         expect(perfSnapshot().counts).toEqual({ 'render.ZoomPercentButton': 1 });
     });
 
-    it('shows 100 % for a zoom of 0 %', () => {
+    it('shows 0 % for a zoom below 0.5 %', () => {
         expect(
             draw('app', { zoomPercent: 0 }).getByRole('button', withTooltip('Zoom to 100%'))
                 .textContent
-        ).toBe('100%');
+        ).toBe('0%');
     });
 
     it('switches full screen, with icon and tooltip of the state', () => {

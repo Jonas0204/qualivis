@@ -1,4 +1,4 @@
-/* App colours on top of the tokens of the common components (common-components/theme.css).
+/* App colours on top of the tokens of qualicomps (@qualivis/qualicomps/theme.css).
    Every colour is written as light-dark(light, dark), so the app follows the dark mode of the
    system. */
 :root,

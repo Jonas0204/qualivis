@@ -1,0 +1,2764 @@
+[
+  {
+    "id": "/realworld/src/components/App.js#App",
+    "file": "/realworld/src/components/App.js",
+    "name": "App",
+    "unit": {
+      "id": "/realworld/src/components/App.js#App",
+      "label": "App",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 48,
+        "logicalLoc": 16,
+        "jsxLoc": 21,
+        "jsxDepth": 3,
+        "cyclomatic": 7,
+        "halsteadDifficulty": 5.659,
+        "halsteadBugs": 0.191,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "componentWillReceiveProps",
+        "componentWillMount",
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "App",
+          "label": "App",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 48,
+            "logicalLoc": 16,
+            "jsxLoc": 21,
+            "jsxDepth": 3,
+            "cyclomatic": 7,
+            "halsteadDifficulty": 5.659,
+            "halsteadBugs": 0.191,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "label": "componentWillReceiveProps",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 7,
+            "logicalLoc": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.571,
+            "halsteadBugs": 0.022,
+            "params": 1
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 8,
+            "logicalLoc": 6,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 4.958,
+            "halsteadBugs": 0.047,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 29,
+            "logicalLoc": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.667,
+            "halsteadBugs": 0.071,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "App",
+          "target": "componentWillReceiveProps"
+        },
+        {
+          "source": "App",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "App",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/ArticleActions.js#ArticleActions",
+    "file": "/realworld/src/components/Article/ArticleActions.js",
+    "name": "ArticleActions",
+    "unit": {
+      "id": "/realworld/src/components/Article/ArticleActions.js#ArticleActions",
+      "label": "ArticleActions",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 28,
+        "logicalLoc": 6,
+        "jsxLoc": 15,
+        "jsxDepth": 3,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 5.6,
+        "halsteadBugs": 0.038,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "del#14"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ArticleActions#12",
+          "label": "ArticleActions",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 28,
+            "logicalLoc": 6,
+            "jsxLoc": 15,
+            "jsxDepth": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 5.6,
+            "halsteadBugs": 0.038,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "del#14",
+          "label": "del",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1,
+            "halsteadBugs": 0.014,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "ArticleActions#12",
+          "target": "del#14"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
+    "file": "/realworld/src/components/Article/ArticleMeta.js",
+    "name": "ArticleMeta",
+    "unit": {
+      "id": "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
+      "label": "ArticleMeta",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 21,
+        "logicalLoc": 3,
+        "jsxLoc": 16,
+        "jsxDepth": 4,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 8.857,
+        "halsteadBugs": 0.08,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ArticleMeta#5",
+          "label": "ArticleMeta",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 21,
+            "logicalLoc": 3,
+            "jsxLoc": 16,
+            "jsxDepth": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 8.857,
+            "halsteadBugs": 0.08,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/Comment.js#Comment",
+    "file": "/realworld/src/components/Article/Comment.js",
+    "name": "Comment",
+    "unit": {
+      "id": "/realworld/src/components/Article/Comment.js#Comment",
+      "label": "Comment",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 29,
+        "logicalLoc": 4,
+        "jsxLoc": 22,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 11.429,
+        "halsteadBugs": 0.135,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Comment#5",
+          "label": "Comment",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 29,
+            "logicalLoc": 4,
+            "jsxLoc": 22,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 11.429,
+            "halsteadBugs": 0.135,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+    "file": "/realworld/src/components/Article/CommentContainer.js",
+    "name": "CommentContainer",
+    "unit": {
+      "id": "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
+      "label": "CommentContainer",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 33,
+        "logicalLoc": 4,
+        "jsxLoc": 24,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 6,
+        "halsteadBugs": 0.045,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "CommentContainer#6",
+          "label": "CommentContainer",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 33,
+            "logicalLoc": 4,
+            "jsxLoc": 24,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 6,
+            "halsteadBugs": 0.045,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/CommentInput.js#CommentInput",
+    "file": "/realworld/src/components/Article/CommentInput.js",
+    "name": "CommentInput",
+    "unit": {
+      "id": "/realworld/src/components/Article/CommentInput.js#CommentInput",
+      "label": "CommentInput",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 46,
+        "logicalLoc": 19,
+        "jsxLoc": 21,
+        "jsxDepth": 4,
+        "cyclomatic": 4,
+        "halsteadDifficulty": 8.065,
+        "halsteadBugs": 0.2,
+        "params": 2
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "render",
+        "setBody",
+        "createComment"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "CommentInput",
+          "label": "CommentInput",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 46,
+            "logicalLoc": 19,
+            "jsxLoc": 21,
+            "jsxDepth": 4,
+            "cyclomatic": 4,
+            "halsteadDifficulty": 8.065,
+            "halsteadBugs": 0.2,
+            "params": 2
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 18,
+            "logicalLoc": 7,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.667,
+            "halsteadBugs": 0.028,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "setBody",
+          "label": "setBody",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2.5,
+            "halsteadBugs": 0.013,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "createComment",
+          "label": "createComment",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 7,
+            "logicalLoc": 7,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.577,
+            "halsteadBugs": 0.059,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 25,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.676,
+            "halsteadBugs": 0.05,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "CommentInput",
+          "target": "constructor"
+        },
+        {
+          "source": "CommentInput",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "createComment"
+        },
+        {
+          "source": "render",
+          "target": "setBody"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/CommentList.js#CommentList",
+    "file": "/realworld/src/components/Article/CommentList.js",
+    "name": "CommentList",
+    "unit": {
+      "id": "/realworld/src/components/Article/CommentList.js#CommentList",
+      "label": "CommentList",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 17,
+        "logicalLoc": 3,
+        "jsxLoc": 13,
+        "jsxDepth": 3,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 2,
+        "halsteadBugs": 0.009,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "CommentList#4",
+          "label": "CommentList",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 17,
+            "logicalLoc": 3,
+            "jsxLoc": 13,
+            "jsxDepth": 3,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2,
+            "halsteadBugs": 0.009,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/DeleteButton.js#DeleteButton",
+    "file": "/realworld/src/components/Article/DeleteButton.js",
+    "name": "DeleteButton",
+    "unit": {
+      "id": "/realworld/src/components/Article/DeleteButton.js#DeleteButton",
+      "label": "DeleteButton",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 15,
+        "logicalLoc": 5,
+        "jsxLoc": 3,
+        "jsxDepth": 2,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 3.5,
+        "halsteadBugs": 0.017,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "del#12"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "DeleteButton#11",
+          "label": "DeleteButton",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 15,
+            "logicalLoc": 5,
+            "jsxLoc": 3,
+            "jsxDepth": 2,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 3.5,
+            "halsteadBugs": 0.017,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "del#12",
+          "label": "del",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 3,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.25,
+            "halsteadBugs": 0.027,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "DeleteButton#11",
+          "target": "del#12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Article/index.js#Article",
+    "file": "/realworld/src/components/Article/index.js",
+    "name": "Article",
+    "unit": {
+      "id": "/realworld/src/components/Article/index.js#Article",
+      "label": "Article",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 75,
+        "logicalLoc": 19,
+        "jsxLoc": 51,
+        "jsxDepth": 8,
+        "cyclomatic": 7,
+        "halsteadDifficulty": 14.182,
+        "halsteadBugs": 0.337,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "componentWillMount",
+        "componentWillUnmount",
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Article",
+          "label": "Article",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 75,
+            "logicalLoc": 19,
+            "jsxLoc": 51,
+            "jsxDepth": 8,
+            "cyclomatic": 7,
+            "halsteadDifficulty": 14.182,
+            "halsteadBugs": 0.337,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.75,
+            "halsteadBugs": 0.057,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 62,
+            "logicalLoc": 10,
+            "cyclomatic": 4,
+            "halsteadDifficulty": 12.581,
+            "halsteadBugs": 0.214,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Article",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "Article",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Article",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/ArticleList.js#ArticleList",
+    "file": "/realworld/src/components/ArticleList.js",
+    "name": "ArticleList",
+    "unit": {
+      "id": "/realworld/src/components/ArticleList.js#ArticleList",
+      "label": "ArticleList",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 32,
+        "logicalLoc": 7,
+        "jsxLoc": 18,
+        "jsxDepth": 3,
+        "cyclomatic": 3,
+        "halsteadDifficulty": 6.3,
+        "halsteadBugs": 0.048,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ArticleList#5",
+          "label": "ArticleList",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 32,
+            "logicalLoc": 7,
+            "jsxLoc": 18,
+            "jsxDepth": 3,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 6.3,
+            "halsteadBugs": 0.048,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/ArticlePreview.js#ArticlePreview",
+    "file": "/realworld/src/components/ArticlePreview.js",
+    "name": "ArticlePreview",
+    "unit": {
+      "id": "/realworld/src/components/ArticlePreview.js#ArticlePreview",
+      "label": "ArticlePreview",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 57,
+        "logicalLoc": 8,
+        "jsxLoc": 39,
+        "jsxDepth": 6,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 8.594,
+        "halsteadBugs": 0.169,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "handleClick#27"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ArticlePreview#21",
+          "label": "ArticlePreview",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 57,
+            "logicalLoc": 8,
+            "jsxLoc": 39,
+            "jsxDepth": 6,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 8.594,
+            "halsteadBugs": 0.169,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "handleClick#27",
+          "label": "handleClick",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 8,
+            "logicalLoc": 5,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 3,
+            "halsteadBugs": 0.027,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "ArticlePreview#21",
+          "target": "handleClick#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Editor.js#Editor",
+    "file": "/realworld/src/components/Editor.js",
+    "name": "Editor",
+    "unit": {
+      "id": "/realworld/src/components/Editor.js#Editor",
+      "label": "Editor",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 144,
+        "logicalLoc": 63,
+        "jsxLoc": 78,
+        "jsxDepth": 12,
+        "cyclomatic": 18,
+        "halsteadDifficulty": 19.068,
+        "halsteadBugs": 0.818,
+        "params": 7
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "componentWillReceiveProps",
+        "componentWillMount",
+        "componentWillUnmount",
+        "render",
+        "watchForEnter",
+        "removeTagHandler",
+        "submitForm"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Editor",
+          "label": "Editor",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 144,
+            "logicalLoc": 63,
+            "jsxLoc": 78,
+            "jsxDepth": 12,
+            "cyclomatic": 18,
+            "halsteadDifficulty": 19.068,
+            "halsteadBugs": 0.818,
+            "params": 7
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 38,
+            "logicalLoc": 17,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.667,
+            "halsteadBugs": 0.079,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "watchForEnter",
+          "label": "watchForEnter",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.917,
+            "halsteadBugs": 0.018,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "removeTagHandler",
+          "label": "removeTagHandler",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "submitForm",
+          "label": "submitForm",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 16,
+            "logicalLoc": 13,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 8,
+            "halsteadBugs": 0.128,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "label": "componentWillReceiveProps",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 9,
+            "logicalLoc": 7,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 7.091,
+            "halsteadBugs": 0.083,
+            "params": 1
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 5,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 4.444,
+            "halsteadBugs": 0.049,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 82,
+            "logicalLoc": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 4.922,
+            "halsteadBugs": 0.148,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Editor",
+          "target": "constructor"
+        },
+        {
+          "source": "Editor",
+          "target": "componentWillReceiveProps"
+        },
+        {
+          "source": "Editor",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "Editor",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Editor",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "watchForEnter"
+        },
+        {
+          "source": "render",
+          "target": "removeTagHandler"
+        },
+        {
+          "source": "render",
+          "target": "submitForm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Header.js#LoggedOutView",
+    "file": "/realworld/src/components/Header.js",
+    "name": "LoggedOutView",
+    "unit": {
+      "id": "/realworld/src/components/Header.js#LoggedOutView",
+      "label": "LoggedOutView",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 28,
+        "logicalLoc": 3,
+        "jsxLoc": 21,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 2.889,
+        "halsteadBugs": 0.022,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "LoggedOutView#4",
+          "label": "LoggedOutView",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 28,
+            "logicalLoc": 3,
+            "jsxLoc": 21,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.889,
+            "halsteadBugs": 0.022,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Header.js#LoggedInView",
+    "file": "/realworld/src/components/Header.js",
+    "name": "LoggedInView",
+    "unit": {
+      "id": "/realworld/src/components/Header.js#LoggedInView",
+      "label": "LoggedInView",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 38,
+        "logicalLoc": 3,
+        "jsxLoc": 30,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 5.167,
+        "halsteadBugs": 0.065,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "LoggedInView#33",
+          "label": "LoggedInView",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 38,
+            "logicalLoc": 3,
+            "jsxLoc": 30,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 5.167,
+            "halsteadBugs": 0.065,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Header.js#Header",
+    "file": "/realworld/src/components/Header.js",
+    "name": "Header",
+    "unit": {
+      "id": "/realworld/src/components/Header.js#Header",
+      "label": "Header",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 18,
+        "logicalLoc": 3,
+        "jsxLoc": 12,
+        "jsxDepth": 4,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 2.667,
+        "halsteadBugs": 0.03,
+        "params": 0
+      },
+      "extends": false,
+      "functions": [
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Header",
+          "label": "Header",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 18,
+            "logicalLoc": 3,
+            "jsxLoc": 12,
+            "jsxDepth": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2.667,
+            "halsteadBugs": 0.03,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 16,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 2.75,
+            "halsteadBugs": 0.027,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Header",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/Banner.js#Banner",
+    "file": "/realworld/src/components/Home/Banner.js",
+    "name": "Banner",
+    "unit": {
+      "id": "/realworld/src/components/Home/Banner.js#Banner",
+      "label": "Banner",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 15,
+        "logicalLoc": 4,
+        "jsxLoc": 8,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 2,
+        "halsteadBugs": 0.014,
+        "params": 2
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Banner#3",
+          "label": "Banner",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 15,
+            "logicalLoc": 4,
+            "jsxLoc": 8,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2,
+            "halsteadBugs": 0.014,
+            "params": 2
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/MainView.js#YourFeedTab",
+    "file": "/realworld/src/components/Home/MainView.js",
+    "name": "YourFeedTab",
+    "unit": {
+      "id": "/realworld/src/components/Home/MainView.js#YourFeedTab",
+      "label": "YourFeedTab",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 19,
+        "logicalLoc": 5,
+        "jsxLoc": 7,
+        "jsxDepth": 3,
+        "cyclomatic": 3,
+        "halsteadDifficulty": 4.727,
+        "halsteadBugs": 0.033,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "clickHandler#9"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "YourFeedTab#7",
+          "label": "YourFeedTab",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 19,
+            "logicalLoc": 5,
+            "jsxLoc": 7,
+            "jsxDepth": 3,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 4.727,
+            "halsteadBugs": 0.033,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "clickHandler#9",
+          "label": "clickHandler",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 3,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.375,
+            "halsteadBugs": 0.022,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "YourFeedTab#7",
+          "target": "clickHandler#9"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/MainView.js#GlobalFeedTab",
+    "file": "/realworld/src/components/Home/MainView.js",
+    "name": "GlobalFeedTab",
+    "unit": {
+      "id": "/realworld/src/components/Home/MainView.js#GlobalFeedTab",
+      "label": "GlobalFeedTab",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 16,
+        "logicalLoc": 3,
+        "jsxLoc": 8,
+        "jsxDepth": 3,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 3.889,
+        "halsteadBugs": 0.023,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "clickHandler#28"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "GlobalFeedTab#27",
+          "label": "GlobalFeedTab",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 16,
+            "logicalLoc": 3,
+            "jsxLoc": 8,
+            "jsxDepth": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 3.889,
+            "halsteadBugs": 0.023,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "clickHandler#28",
+          "label": "clickHandler",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 3,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.375,
+            "halsteadBugs": 0.022,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "GlobalFeedTab#27",
+          "target": "clickHandler#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/MainView.js#TagFilterTab",
+    "file": "/realworld/src/components/Home/MainView.js",
+    "name": "TagFilterTab",
+    "unit": {
+      "id": "/realworld/src/components/Home/MainView.js#TagFilterTab",
+      "label": "TagFilterTab",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 13,
+        "logicalLoc": 3,
+        "jsxLoc": 5,
+        "jsxDepth": 3,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 2.571,
+        "halsteadBugs": 0.017,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "TagFilterTab#44",
+          "label": "TagFilterTab",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 13,
+            "logicalLoc": 3,
+            "jsxLoc": 5,
+            "jsxDepth": 3,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 2.571,
+            "halsteadBugs": 0.017,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/MainView.js#MainView",
+    "file": "/realworld/src/components/Home/MainView.js",
+    "name": "MainView",
+    "unit": {
+      "id": "/realworld/src/components/Home/MainView.js#MainView",
+      "label": "MainView",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 27,
+        "logicalLoc": 1,
+        "jsxLoc": 23,
+        "jsxDepth": 4,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 1.923,
+        "halsteadBugs": 0.048,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "MainView#68",
+          "label": "MainView",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 27,
+            "logicalLoc": 1,
+            "jsxLoc": 23,
+            "jsxDepth": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.923,
+            "halsteadBugs": 0.048,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/Tags.js#Tags",
+    "file": "/realworld/src/components/Home/Tags.js",
+    "name": "Tags",
+    "unit": {
+      "id": "/realworld/src/components/Home/Tags.js#Tags",
+      "label": "Tags",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 31,
+        "logicalLoc": 7,
+        "jsxLoc": 21,
+        "jsxDepth": 4,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 6.4,
+        "halsteadBugs": 0.022,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Tags#4",
+          "label": "Tags",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 31,
+            "logicalLoc": 7,
+            "jsxLoc": 21,
+            "jsxDepth": 4,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 6.4,
+            "halsteadBugs": 0.022,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Home/index.js#Home",
+    "file": "/realworld/src/components/Home/index.js",
+    "name": "Home",
+    "unit": {
+      "id": "/realworld/src/components/Home/index.js#Home",
+      "label": "Home",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 42,
+        "logicalLoc": 11,
+        "jsxLoc": 23,
+        "jsxDepth": 7,
+        "cyclomatic": 5,
+        "halsteadDifficulty": 7.269,
+        "halsteadBugs": 0.149,
+        "params": 0
+      },
+      "extends": false,
+      "functions": [
+        "componentWillMount",
+        "componentWillUnmount",
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Home",
+          "label": "Home",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 42,
+            "logicalLoc": 11,
+            "jsxLoc": 23,
+            "jsxDepth": 7,
+            "cyclomatic": 5,
+            "halsteadDifficulty": 7.269,
+            "halsteadBugs": 0.149,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 8,
+            "logicalLoc": 6,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 6.857,
+            "halsteadBugs": 0.077,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 27,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.95,
+            "halsteadBugs": 0.032,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Home",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "Home",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Home",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/ListErrors.js#ListErrors",
+    "file": "/realworld/src/components/ListErrors.js",
+    "name": "ListErrors",
+    "unit": {
+      "id": "/realworld/src/components/ListErrors.js#ListErrors",
+      "label": "ListErrors",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 22,
+        "logicalLoc": 10,
+        "jsxLoc": 11,
+        "jsxDepth": 4,
+        "cyclomatic": 3,
+        "halsteadDifficulty": 8.889,
+        "halsteadBugs": 0.045,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ListErrors",
+          "label": "ListErrors",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 22,
+            "logicalLoc": 10,
+            "jsxLoc": 11,
+            "jsxDepth": 4,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 8.889,
+            "halsteadBugs": 0.045,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 20,
+            "logicalLoc": 8,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 6.188,
+            "halsteadBugs": 0.034,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "ListErrors",
+          "target": "render"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/ListPagination.js#ListPagination",
+    "file": "/realworld/src/components/ListPagination.js",
+    "name": "ListPagination",
+    "unit": {
+      "id": "/realworld/src/components/ListPagination.js#ListPagination",
+      "label": "ListPagination",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 46,
+        "logicalLoc": 10,
+        "jsxLoc": 25,
+        "jsxDepth": 6,
+        "cyclomatic": 3,
+        "halsteadDifficulty": 10.733,
+        "halsteadBugs": 0.076,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "setPage#21"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ListPagination#11",
+          "label": "ListPagination",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 46,
+            "logicalLoc": 10,
+            "jsxLoc": 25,
+            "jsxDepth": 6,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 10.733,
+            "halsteadBugs": 0.076,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "setPage#21",
+          "label": "setPage",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 7,
+            "logicalLoc": 6,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 4.286,
+            "halsteadBugs": 0.031,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "ListPagination#11",
+          "target": "setPage#21"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Login.js#Login",
+    "file": "/realworld/src/components/Login.js",
+    "name": "Login",
+    "unit": {
+      "id": "/realworld/src/components/Login.js#Login",
+      "label": "Login",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 71,
+        "logicalLoc": 23,
+        "jsxLoc": 49,
+        "jsxDepth": 8,
+        "cyclomatic": 7,
+        "halsteadDifficulty": 7.636,
+        "halsteadBugs": 0.221,
+        "params": 5
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "componentWillUnmount",
+        "render",
+        "changeEmail",
+        "changePassword",
+        "submitForm"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Login",
+          "label": "Login",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 71,
+            "logicalLoc": 23,
+            "jsxLoc": 49,
+            "jsxDepth": 8,
+            "cyclomatic": 7,
+            "halsteadDifficulty": 7.636,
+            "halsteadBugs": 0.221,
+            "params": 5
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 9,
+            "logicalLoc": 7,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.5,
+            "halsteadBugs": 0.025,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "changeEmail",
+          "label": "changeEmail",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "changePassword",
+          "label": "changePassword",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "submitForm",
+          "label": "submitForm",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0.001,
+            "params": 2
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 55,
+            "logicalLoc": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.636,
+            "halsteadBugs": 0.093,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Login",
+          "target": "constructor"
+        },
+        {
+          "source": "Login",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Login",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "submitForm"
+        },
+        {
+          "source": "render",
+          "target": "changeEmail"
+        },
+        {
+          "source": "render",
+          "target": "changePassword"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Profile.js#EditProfileSettings",
+    "file": "/realworld/src/components/Profile.js",
+    "name": "EditProfileSettings",
+    "unit": {
+      "id": "/realworld/src/components/Profile.js#EditProfileSettings",
+      "label": "EditProfileSettings",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 12,
+        "logicalLoc": 3,
+        "jsxLoc": 5,
+        "jsxDepth": 2,
+        "cyclomatic": 2,
+        "halsteadDifficulty": 1.5,
+        "halsteadBugs": 0.011,
+        "params": 1
+      },
+      "extends": false,
+      "functions": []
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "EditProfileSettings#13",
+          "label": "EditProfileSettings",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 12,
+            "logicalLoc": 3,
+            "jsxLoc": 5,
+            "jsxDepth": 2,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "id": "/realworld/src/components/Profile.js#FollowUserButton",
+    "file": "/realworld/src/components/Profile.js",
+    "name": "FollowUserButton",
+    "unit": {
+      "id": "/realworld/src/components/Profile.js#FollowUserButton",
+      "label": "FollowUserButton",
+      "type": "component",
+      "kind": "FunctionComponent",
+      "metrics": {
+        "loc": 31,
+        "logicalLoc": 10,
+        "jsxLoc": 7,
+        "jsxDepth": 2,
+        "cyclomatic": 4,
+        "halsteadDifficulty": 8.333,
+        "halsteadBugs": 0.07,
+        "params": 1
+      },
+      "extends": false,
+      "functions": [
+        "handleClick#38"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "FollowUserButton#26",
+          "label": "FollowUserButton",
+          "type": "component",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 31,
+            "logicalLoc": 10,
+            "jsxLoc": 7,
+            "jsxDepth": 2,
+            "cyclomatic": 4,
+            "halsteadDifficulty": 8.333,
+            "halsteadBugs": 0.07,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "handleClick#38",
+          "label": "handleClick",
+          "type": "innerFunction",
+          "kind": "FunctionComponent",
+          "metrics": {
+            "loc": 8,
+            "logicalLoc": 5,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 3.75,
+            "halsteadBugs": 0.035,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": false
+        }
+      ],
+      "links": [
+        {
+          "source": "FollowUserButton#26",
+          "target": "handleClick#38"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Profile.js#Profile",
+    "file": "/realworld/src/components/Profile.js",
+    "name": "Profile",
+    "unit": {
+      "id": "/realworld/src/components/Profile.js#Profile",
+      "label": "Profile",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 91,
+        "logicalLoc": 16,
+        "jsxLoc": 61,
+        "jsxDepth": 7,
+        "cyclomatic": 6,
+        "halsteadDifficulty": 14.333,
+        "halsteadBugs": 0.341,
+        "params": 0
+      },
+      "extends": false,
+      "functions": [
+        "componentWillMount",
+        "componentWillUnmount",
+        "render",
+        "renderTabs"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Profile",
+          "label": "Profile",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 91,
+            "logicalLoc": 16,
+            "jsxLoc": 61,
+            "jsxDepth": 7,
+            "cyclomatic": 6,
+            "halsteadDifficulty": 14.333,
+            "halsteadBugs": 0.341,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 4,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.75,
+            "halsteadBugs": 0.057,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "renderTabs",
+          "label": "renderTabs",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 21,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.889,
+            "halsteadBugs": 0.034,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": true,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 56,
+            "logicalLoc": 6,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 10.909,
+            "halsteadBugs": 0.162,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Profile",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "Profile",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Profile",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "renderTabs"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
+    "file": "/realworld/src/components/ProfileFavorites.js",
+    "name": "ProfileFavorites",
+    "unit": {
+      "id": "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
+      "label": "ProfileFavorites",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 34,
+        "logicalLoc": 12,
+        "jsxLoc": 17,
+        "jsxDepth": 4,
+        "cyclomatic": 4,
+        "halsteadDifficulty": 8.625,
+        "halsteadBugs": 0.161,
+        "params": 1
+      },
+      "extends": true,
+      "functions": [
+        "componentWillMount",
+        "componentWillUnmount",
+        "renderTabs"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "ProfileFavorites",
+          "label": "ProfileFavorites",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 34,
+            "logicalLoc": 12,
+            "jsxLoc": 17,
+            "jsxDepth": 4,
+            "cyclomatic": 4,
+            "halsteadDifficulty": 8.625,
+            "halsteadBugs": 0.161,
+            "params": 1
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 6,
+            "logicalLoc": 5,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 4.385,
+            "halsteadBugs": 0.062,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "renderTabs",
+          "label": "renderTabs",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 21,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.889,
+            "halsteadBugs": 0.034,
+            "params": 0
+          },
+          "special": false,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "ProfileFavorites",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "ProfileFavorites",
+          "target": "componentWillUnmount"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Register.js#Register",
+    "file": "/realworld/src/components/Register.js",
+    "name": "Register",
+    "unit": {
+      "id": "/realworld/src/components/Register.js#Register",
+      "label": "Register",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 83,
+        "logicalLoc": 28,
+        "jsxLoc": 58,
+        "jsxDepth": 8,
+        "cyclomatic": 8,
+        "halsteadDifficulty": 8.947,
+        "halsteadBugs": 0.317,
+        "params": 7
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "componentWillUnmount",
+        "render",
+        "changeEmail",
+        "changePassword",
+        "changeUsername",
+        "submitForm"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Register",
+          "label": "Register",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 83,
+            "logicalLoc": 28,
+            "jsxLoc": 58,
+            "jsxDepth": 8,
+            "cyclomatic": 8,
+            "halsteadDifficulty": 8.947,
+            "halsteadBugs": 0.317,
+            "params": 7
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 10,
+            "logicalLoc": 9,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.75,
+            "halsteadBugs": 0.036,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "changeEmail",
+          "label": "changeEmail",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "changePassword",
+          "label": "changePassword",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "changeUsername",
+          "label": "changeUsername",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 1,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.011,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "submitForm",
+          "label": "submitForm",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 4,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0.001,
+            "params": 3
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillUnmount",
+          "label": "componentWillUnmount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 3,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.5,
+            "halsteadBugs": 0.005,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 66,
+            "logicalLoc": 5,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 5.423,
+            "halsteadBugs": 0.145,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Register",
+          "target": "constructor"
+        },
+        {
+          "source": "Register",
+          "target": "componentWillUnmount"
+        },
+        {
+          "source": "Register",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "submitForm"
+        },
+        {
+          "source": "render",
+          "target": "changeUsername"
+        },
+        {
+          "source": "render",
+          "target": "changeEmail"
+        },
+        {
+          "source": "render",
+          "target": "changePassword"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Settings.js#SettingsForm",
+    "file": "/realworld/src/components/Settings.js",
+    "name": "SettingsForm",
+    "unit": {
+      "id": "/realworld/src/components/Settings.js#SettingsForm",
+      "label": "SettingsForm",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 115,
+        "logicalLoc": 47,
+        "jsxLoc": 58,
+        "jsxDepth": 5,
+        "cyclomatic": 12,
+        "halsteadDifficulty": 21.156,
+        "halsteadBugs": 0.549,
+        "params": 4
+      },
+      "extends": false,
+      "functions": [
+        "constructor",
+        "componentWillMount",
+        "componentWillReceiveProps",
+        "render",
+        "updateState",
+        "submitForm"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "SettingsForm",
+          "label": "SettingsForm",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 115,
+            "logicalLoc": 47,
+            "jsxLoc": 58,
+            "jsxDepth": 5,
+            "cyclomatic": 12,
+            "halsteadDifficulty": 21.156,
+            "halsteadBugs": 0.549,
+            "params": 4
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "constructor",
+          "label": "constructor",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 28,
+            "logicalLoc": 11,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 5.455,
+            "halsteadBugs": 0.048,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "updateState",
+          "label": "updateState",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 5,
+            "logicalLoc": 2,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 0.5,
+            "halsteadBugs": 0.001,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "submitForm",
+          "label": "submitForm",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 10,
+            "logicalLoc": 6,
+            "cyclomatic": 2,
+            "halsteadDifficulty": 6.5,
+            "halsteadBugs": 0.043,
+            "params": 1
+          },
+          "special": false,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillMount",
+          "label": "componentWillMount",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 10,
+            "logicalLoc": 6,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 7.7,
+            "halsteadBugs": 0.071,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "componentWillReceiveProps",
+          "label": "componentWillReceiveProps",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 10,
+            "logicalLoc": 7,
+            "cyclomatic": 3,
+            "halsteadDifficulty": 7.318,
+            "halsteadBugs": 0.065,
+            "params": 1
+          },
+          "special": true,
+          "returnsJSX": false,
+          "isUsingThis": true
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 62,
+            "logicalLoc": 6,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 3.462,
+            "halsteadBugs": 0.132,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "SettingsForm",
+          "target": "constructor"
+        },
+        {
+          "source": "SettingsForm",
+          "target": "componentWillMount"
+        },
+        {
+          "source": "SettingsForm",
+          "target": "componentWillReceiveProps"
+        },
+        {
+          "source": "SettingsForm",
+          "target": "render"
+        },
+        {
+          "source": "render",
+          "target": "submitForm"
+        },
+        {
+          "source": "render",
+          "target": "updateState"
+        }
+      ]
+    }
+  },
+  {
+    "id": "/realworld/src/components/Settings.js#Settings",
+    "file": "/realworld/src/components/Settings.js",
+    "name": "Settings",
+    "unit": {
+      "id": "/realworld/src/components/Settings.js#Settings",
+      "label": "Settings",
+      "type": "component",
+      "kind": "ClassComponent",
+      "metrics": {
+        "loc": 31,
+        "logicalLoc": 2,
+        "jsxLoc": 25,
+        "jsxDepth": 6,
+        "cyclomatic": 1,
+        "halsteadDifficulty": 1.875,
+        "halsteadBugs": 0.036,
+        "params": 0
+      },
+      "extends": false,
+      "functions": [
+        "render"
+      ]
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "Settings",
+          "label": "Settings",
+          "type": "component",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 31,
+            "logicalLoc": 2,
+            "jsxLoc": 25,
+            "jsxDepth": 6,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.875,
+            "halsteadBugs": 0.036,
+            "params": 0
+          },
+          "extends": false,
+          "functions": []
+        },
+        {
+          "id": "render",
+          "label": "render",
+          "type": "innerFunction",
+          "kind": "ClassComponent",
+          "metrics": {
+            "loc": 29,
+            "logicalLoc": 1,
+            "cyclomatic": 1,
+            "halsteadDifficulty": 1.909,
+            "halsteadBugs": 0.034,
+            "params": 0
+          },
+          "special": true,
+          "returnsJSX": true,
+          "isUsingThis": true
+        }
+      ],
+      "links": [
+        {
+          "source": "Settings",
+          "target": "render"
+        }
+      ]
+    }
+  }
+]

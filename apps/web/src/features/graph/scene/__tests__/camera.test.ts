@@ -245,8 +245,8 @@ describe('Camera', () => {
         expect(camera.transform).toBe(held);
     });
 
-    it('caps label size and link width when zoomed in and keeps them when zoomed out', () => {
-        const { camera, svg, shown, onLinkWidth } = setup();
+    it('caps label size and link width when zoomed in and resets them when zoomed out', () => {
+        const { svg, shown, onLinkWidth } = setup();
 
         // k = 4: labels would be 56 px, links 3.2 on screen.
         wheel(svg, { deltaY: -1000 });
@@ -258,15 +258,11 @@ describe('Camera', () => {
         });
         expect(onLinkWidth.mock.calls).toEqual([[0.4]]);
 
-        // Zooming out keeps them; a pan leaves the width alone.
+        // A pan leaves the width alone; zooming out gives the defaults again.
+        pan(svg, [0, 0], [10, 10]);
+        expect(onLinkWidth).toHaveBeenCalledTimes(1);
         wheel(svg, { deltaY: 1000 });
         wait(150);
-        pan(svg, [0, 0], [10, 10]);
-        expect(shown().label).toBe('5px');
-        expect(onLinkWidth).toHaveBeenCalledTimes(1);
-
-        // A new layout run starts with the defaults.
-        camera.resetStyle({});
         expect(shown()).toMatchObject({ label: '14px', link: '0.8' });
         expect(onLinkWidth.mock.calls).toEqual([[0.4], [0.8]]);
     });

@@ -9,10 +9,10 @@ import {
     fitTransform,
     identityTransform,
     interpolateTransform,
-    nextZoomStyle,
+    labelFontSize,
+    linkStrokeWidth,
     type Viewport,
     wheelTransitionDuration,
-    type ZoomStyle,
     type ZoomTransform,
     zoomLevel,
 } from './zoomMath';
@@ -47,8 +47,8 @@ type Animation = {
 };
 
 /**
- * Pan and zoom of the graph, without React: the transform, the label size and link width set by
- * zooming, the zoom level of the "{n}%" button and the animations of wheel and zoom to fit.
+ * Pan and zoom of the graph, without React: the transform, the label size and link width of the
+ * scale, the zoom level of the "{n}%" button and the animations of wheel and zoom to fit.
  * It writes the zoom group itself, so that neither pans nor animations render anything.
  */
 export class Camera {
@@ -56,7 +56,6 @@ export class Camera {
     private readonly measure: CameraMeasure;
     private readonly listeners: CameraListeners;
     private current = identityTransform;
-    private zoomStyle: ZoomStyle = {};
     private shown: ZoomFrame | undefined;
     private animation: Animation | undefined;
     private svg: SVGSVGElement | null = null;
@@ -72,10 +71,6 @@ export class Camera {
     /** The current transform, also while an animation is on its way to it. */
     get transform(): ZoomTransform {
         return this.current;
-    }
-
-    get style(): ZoomStyle {
-        return this.zoomStyle;
     }
 
     /** Pan, pinch and wheel on the SVG; returns a function that stops them. */
@@ -136,18 +131,6 @@ export class Camera {
     }
 
     /**
-     * New sizes for a new layout run: a restart draws new labels and links with the
-     * default sizes; a restored view gets the sizes it had.
-     */
-    resetStyle(style: ZoomStyle): void {
-        // A running zoom to fit goes on with the new sizes.
-        this.stopAnimation('wheel');
-        this.zoomStyle = style;
-        this.tellLinkWidth();
-        this.show(this.frame());
-    }
-
-    /**
      * The wheel transition:
      * the transform is set at once, what is on screen eases from where it is, also in the middle
      * of a transition. Animated here instead of with CSS: Chrome draws a CSS transform transition
@@ -189,7 +172,6 @@ export class Camera {
 
     private apply(transform: ZoomTransform): void {
         this.current = transform;
-        this.zoomStyle = nextZoomStyle(this.zoomStyle, transform.k);
         this.percent.set(zoomLevel(transform.k));
         this.tellLinkWidth();
         if (transform.k !== this.lastScale) {
@@ -201,8 +183,8 @@ export class Camera {
     private frame(): ZoomFrame {
         return {
             transform: this.current,
-            labelFontSize: this.zoomStyle.labelFontSize ?? graphSettings.normalTextSize,
-            linkStrokeWidth: this.zoomStyle.linkStrokeWidth ?? graphSettings.linkStrokeWidth,
+            labelFontSize: labelFontSize(this.current.k),
+            linkStrokeWidth: linkStrokeWidth(this.current.k),
         };
     }
 
@@ -214,7 +196,7 @@ export class Camera {
     }
 
     private tellLinkWidth(): void {
-        const width = this.zoomStyle.linkStrokeWidth ?? graphSettings.linkStrokeWidth;
+        const width = linkStrokeWidth(this.current.k);
         if (width === this.lastLinkWidth) {
             return;
         }

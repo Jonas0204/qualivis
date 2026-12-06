@@ -4,18 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewGraph } from '../../../../state/selectViewGraph';
 import { fakeLayout } from '../../../../test/fakeLayout';
 import { renderWithState } from '../../../../test/renderWithState';
+import { visualNode } from '../../../../test/units';
 import { GraphCanvas } from '../../canvas/GraphCanvas';
 import { workerNodes } from '../../layout/largeGraph';
 import { GraphScene } from '../GraphScene';
 
-const node = (index: number): VisualNode => ({
-    id: `n${index}`,
-    width: 20,
-    height: 20,
-    warn: false,
-    error: false,
-    type: 'component',
-});
+const node = (index: number): VisualNode => visualNode(`n${index}`);
 
 /**
  * A graph laid out in a web worker (workerNodes), drawn in a 400 × 300 SVG without zoom. The fake
@@ -43,21 +37,17 @@ const drawLarge = () => {
         },
     });
     const { container } = renderWithState(
-        <GraphCanvas
-            scene={scene}
-            nodes={nodes}
-            view="component"
-            options={{ text: false, currentSizeMetricErrorHighlighting: false }}
-            showCluster={false}
-        />
+        <GraphCanvas scene={scene} nodes={nodes} view="component" showCluster={false} />
     );
     const model = { nodes, links, hasCluster: false, constraints: [] };
     const viewGraph = { view: 'component' } as ViewGraph;
-    const sizing = { sizeMetric: 'sloc.physical', nodeSizesBasedOnMetrics: true };
     act(() => {
         scene.startRun({
-            shown: { viewGraph, removedIds: [], sizing, model, restored: undefined },
-            method: 'force',
+            viewGraph,
+            removedIds: [],
+            sizeMetric: 'loc',
+            model,
+            restored: undefined,
         });
     });
     const shown = () =>

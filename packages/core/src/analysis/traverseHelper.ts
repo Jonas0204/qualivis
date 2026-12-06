@@ -1,11 +1,10 @@
 import type { NodePath } from '@babel/traverse';
 import _babelTraverse from '@babel/traverse';
 import * as t from '@babel/types';
-import type { AstWithPath, Import } from '../model/fileMap';
-import type { Graph, Link } from '../model/graph';
 import { reactMethods } from '../model/specialMethods';
 import { findByPathStart } from './findByPathStart';
 import { cjsDefault } from './interop';
+import type { AstWithPath, RawGraph as Graph, Import, RawLink as Link } from './traversalTypes';
 
 const babelTraverse = cjsDefault(_babelTraverse);
 

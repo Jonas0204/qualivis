@@ -1,20 +1,26 @@
+import { css, cx } from '@emotion/css';
 import { graphSettings } from '@qualivis/core';
-import type { CSSProperties, RefCallback } from 'react';
+import type { RefCallback } from 'react';
 import { countEvent } from '../../../lib/perfStats';
 import { fadeTransition } from '../scene/fade';
 
-const styles = {
-    layer: {
-        stroke: graphSettings.linkColor,
-        strokeOpacity: graphSettings.linkOpacity,
-        // Set on the zoom group (Camera); the lines inherit it.
-        strokeWidth: `var(--qv-link-stroke-width, ${graphSettings.linkStrokeWidth})`,
-        fill: 'none',
-    },
-    group: { transition: fadeTransition },
-    // Not see-through, like the marker of the legend (GraphDefs).
-    heads: { fill: graphSettings.linkColor, stroke: 'none' },
-} satisfies Record<string, CSSProperties>;
+const layerStyle = css`
+    stroke: ${graphSettings.linkColor};
+    stroke-opacity: ${graphSettings.linkOpacity};
+    /* Set on the zoom group (Camera); the lines inherit it. */
+    stroke-width: var(--qv-link-stroke-width, ${graphSettings.linkStrokeWidth});
+    fill: none;
+`;
+
+const groupStyle = css`
+    transition: ${fadeTransition};
+`;
+
+/** Not see-through, like the marker of the legend (GraphDefs). */
+const headsStyle = css`
+    fill: ${graphSettings.linkColor};
+    stroke: none;
+`;
 
 type GraphLinksProps = { bind: RefCallback<SVGGElement> };
 
@@ -27,12 +33,12 @@ type GraphLinksProps = { bind: RefCallback<SVGGElement> };
 export const GraphLinks = ({ bind }: GraphLinksProps) => {
     countEvent('render.GraphLinks');
     return (
-        <g ref={bind} className="links" style={styles.layer}>
+        <g ref={bind} className={cx('links', layerStyle)}>
             {['kept', 'rest'].map(group => (
-                <g key={group} style={styles.group}>
+                <g key={group} className={groupStyle}>
                     <path />
                     <path strokeDasharray="4 2" />
-                    <path style={styles.heads} />
+                    <path className={headsStyle} />
                 </g>
             ))}
         </g>

@@ -1,9 +1,7 @@
-import type { Node } from '../model/graph';
-import { qualityMetrics } from '../model/qualityMetrics';
-import type { MetricReport } from '../model/report';
+import type { Metrics, Unit } from '../model/analysis';
+import { metricIds } from '../model/qualityMetrics';
 import { deprecatedMethods } from '../model/specialMethods';
-import type { View } from './nodeVisuals';
-import { metricValue, resolveThreshold, thresholdLevel } from './thresholds';
+import { resolveThreshold, thresholdLevel } from './thresholds';
 
 /** Text of an icon with an optional link. */
 export type IconDescription = { text: string; link?: { href: string } };
@@ -27,17 +25,15 @@ const thresholdTexts = {
 };
 
 /** Warning or error over all metrics; the first exceeded threshold ends the check. */
-const thresholdIcon = (node: Node, report: MetricReport): VisualIcon | undefined => {
+const thresholdIcon = (node: Unit, metrics: Metrics): VisualIcon | undefined => {
     let hasWarning = false;
     let hasError = false;
-    for (const id of Object.keys(qualityMetrics)) {
+    for (const id of metricIds) {
         const threshold = resolveThreshold(id, node);
-        // Known quirk: a truthiness check, so a threshold of 0 counts as none; resolveThreshold
-        // itself checks `!== undefined`.
-        if (!threshold) {
+        if (threshold === undefined) {
             continue;
         }
-        const level = thresholdLevel(metricValue(report, id), threshold);
+        const level = thresholdLevel(metrics[id] ?? Number.NaN, threshold);
         if (level === 'warn') {
             hasWarning = true;
         } else if (level === 'error') {
@@ -55,17 +51,21 @@ const thresholdIcon = (node: Node, report: MetricReport): VisualIcon | undefined
 };
 
 /**
- * Icons of a node in this order: thresholds, empty or helper function, JSX, inheritance,
- * deprecated lifecycle method.
+ * Icons of a unit in this order: thresholds, empty or helper function, JSX, inheritance,
+ * deprecated lifecycle method. None without metrics.
  */
-export const getNodeIcons = (node: Node, report: MetricReport, view: View): VisualIcon[] => {
+export const getNodeIcons = (node: Unit): VisualIcon[] => {
+    const { metrics } = node;
+    if (!metrics) {
+        return [];
+    }
     const icons: VisualIcon[] = [];
-    const threshold = thresholdIcon(node, report);
+    const threshold = thresholdIcon(node, metrics);
     if (threshold) {
         icons.push(threshold);
     }
 
-    if (report.sloc.logical === 0) {
+    if (metrics.logicalLoc === 0) {
         icons.push({
             icon: 'delete',
             class: 'warn',
@@ -86,7 +86,7 @@ export const getNodeIcons = (node: Node, report: MetricReport, view: View): Visu
         });
     }
 
-    if (node.returnsJSX && node.id !== 'render') {
+    if (node.type === 'innerFunction' && node.returnsJSX && node.id !== 'render') {
         icons.push({
             icon: 'content_cut',
             class: 'warn',
@@ -96,7 +96,7 @@ export const getNodeIcons = (node: Node, report: MetricReport, view: View): Visu
         });
     }
 
-    if (node.extends) {
+    if (node.type === 'component' && node.extends) {
         icons.push({
             icon: 'device_hub',
             class: 'warn',
@@ -107,7 +107,11 @@ export const getNodeIcons = (node: Node, report: MetricReport, view: View): Visu
         });
     }
 
-    if (view === 'component' && deprecatedMethods.includes(node.id)) {
+    if (
+        node.type === 'innerFunction' &&
+        node.kind === 'ClassComponent' &&
+        deprecatedMethods.includes(node.id)
+    ) {
         icons.push({
             icon: 'report',
             class: 'warn',

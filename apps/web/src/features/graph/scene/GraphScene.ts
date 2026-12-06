@@ -1,6 +1,5 @@
-import { defaultSettings, type Settings } from '@qualivis/core';
-import type { SelectableNode } from '../../../state/selection';
-import type { LayoutFactory, LayoutKey } from '../layout/createLayout';
+import type { Unit } from '@qualivis/core';
+import type { LayoutFactory } from '../layout/createLayout';
 import type { Shown } from '../model/graphModel';
 import { type SavedViews, saveView } from '../savedViews';
 import { browserMeasure, Camera, type CameraMeasure } from './camera';
@@ -14,14 +13,9 @@ import { checkNodeGroups } from './sceneIndex';
 import { createStore, type Store } from './store';
 import { drawnArea, type Viewport } from './zoomMath';
 
-export type SceneOptions = Pick<
-    Required<Settings>,
-    'fade' | 'highlightIndirectNodes' | 'autoZoom' | 'hideOverlappingLabels' | 'text'
->;
-
 /** What the graph does to the app state; the setters of atoms and of the model. */
 type SceneActions = {
-    selectNode: (node: SelectableNode) => void;
+    selectNode: (unit: Unit) => void;
     deselect: () => void;
     openComponent: (componentId: string) => void;
     removeNode: (nodeId: string) => void;
@@ -40,8 +34,6 @@ export type SceneEnv = {
     actions: SceneActions;
 };
 
-export type RunInput = { shown: Shown; method: LayoutKey };
-
 /**
  * Everything of the graph that is not React: camera, layout run, the writers of
  * positions, links and fading, label collision, dragging and the events of the nodes. React draws
@@ -59,7 +51,6 @@ export class GraphScene {
     private readonly labels: LabelScheduler;
     private readonly drag: NodeDrag;
     private readonly runContext: RunContext;
-    private options: SceneOptions = defaultSettings;
     private svg: SVGSVGElement | null = null;
     private layer: SVGGElement | null = null;
     private viewport: Viewport = { width: 0, height: 0 };
@@ -152,18 +143,12 @@ export class GraphScene {
         };
     };
 
-    configure(options: SceneOptions): void {
-        this.options = options;
-        this.labels.configure(options.text && options.hideOverlappingLabels);
-        this.run?.fading.configure(options);
-    }
-
     /**
-     * Lays out `shown` with the engine of `method` until the returned function stops it. Called
+     * Lays out `shown` until the returned function stops it. Called
      * after the commit, when the drawn nodes are the nodes of `shown`. A run still going is
      * stopped first, so that no engine is left running.
      */
-    startRun({ shown, method }: RunInput): () => void {
+    startRun(shown: Shown): () => void {
         this.stopRun();
         const { model, viewGraph, restored } = shown;
         const { layer, camera } = this;
@@ -173,7 +158,6 @@ export class GraphScene {
         }
         this.running.set(false);
         this.labels.reset();
-        camera.resetStyle(restored?.zoomStyle ?? {});
         // A restored view shows its zoom again; a new engine for the same graph keeps the zoom.
         if (restored && shown !== this.previousShown) {
             camera.moveTo(restored.transform);
@@ -184,7 +168,7 @@ export class GraphScene {
         }
 
         // The engine gives new nodes their start positions; only then can they be drawn.
-        const engine = this.env.createLayout(method, {
+        const engine = this.env.createLayout({
             nodes: model.nodes,
             links: model.links,
             constraints: model.constraints,
@@ -232,15 +216,14 @@ export class GraphScene {
         saveView(this.env.views, shown.viewGraph.graph, shown.model.nodes, {
             running: !run.ended,
             transform: camera.transform,
-            zoomStyle: camera.style,
-            ...shown.sizing,
+            sizeMetric: shown.sizeMetric,
         });
     }
 
     /** Fit once per run, unless a view restored at rest keeps its zoom. */
     private runEnded(run: LayoutRun, first: boolean): void {
         const restoredAtRest = run.shown.restored?.running === false;
-        if (first && this.options.autoZoom && !restoredAtRest) {
+        if (first && !restoredAtRest) {
             this.camera.zoomToFit();
         }
         this.labels.schedule();
@@ -262,7 +245,7 @@ export class GraphScene {
         deselect: () => this.env.actions.deselect(),
         remove: nodeId => this.env.actions.removeNode(nodeId),
         open: componentId => this.env.actions.openComponent(componentId),
-        fadeTo: nodeId => this.run?.fading.fadeTo(nodeId, this.options),
+        fadeTo: nodeId => this.run?.fading.fadeTo(nodeId),
         fadeIn: () => this.run?.fading.fadeIn(),
     };
 }

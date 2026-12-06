@@ -26,7 +26,7 @@ describe('useDebugConsole', () => {
 
         expect(info?.analysis).toMatchObject({
             status: 'done',
-            files: Object.keys(mini.fileMap).length,
+            files: new Set([...mini.components.values()].map(component => component.file)).size,
             appGraph: { nodes: mini.appGraph.nodes.length, links: mini.appGraph.links.length },
         });
         expect(info?.analysis.largestComponentGraphs.length).toBeGreaterThan(0);
@@ -45,8 +45,8 @@ describe('useDebugConsole', () => {
 
         const json = JSON.stringify(consoleOf()?.info());
 
-        for (const fileName of Object.keys(mini.fileMap)) {
-            expect(json).not.toContain(fileName);
+        for (const { file } of mini.components.values()) {
+            expect(json).not.toContain(file);
         }
         for (const node of mini.appGraph.nodes) {
             expect(json).not.toContain(`"${node.id}"`);

@@ -5,24 +5,25 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
     analyzeProject,
     buildViewModel,
-    defaultSettings,
     type Graph,
     graphSettings,
     previewCircles,
     previewDots,
     type View,
     type ViewModel,
+    type VisualNode,
 } from '../src/index';
 import { describeIconText } from '../src/rules/icons';
 import { loadFixture, snapshotPath, toSnapshotJson } from './loadFixture';
 
 const fixtures = ['mini', 'realworld'] as const;
 
+const functions = (node: VisualNode) => (node.unit.type === 'component' ? node.unit.functions : []);
+
 const describeView = (graph: Graph, view: View) => {
     const model: ViewModel = buildViewModel(graph, {
         view,
         sizeMetric: graphSettings.defaultSizeMetric,
-        nodeSizesBasedOnMetrics: defaultSettings.nodeSizesBasedOnMetrics,
     });
     return {
         hasCluster: model.hasCluster,
@@ -30,8 +31,6 @@ const describeView = (graph: Graph, view: View) => {
             id: node.id,
             width: node.width,
             height: node.height,
-            warn: node.warn,
-            error: node.error,
             cluster: node.cluster ?? null,
             icons: (node.icons ?? []).map(icon => ({
                 icon: icon.icon,
@@ -39,14 +38,14 @@ const describeView = (graph: Graph, view: View) => {
                 text: describeIconText(icon.description),
             })),
             ...(view === 'app' && {
-                previews: previewCircles(node.width, node.functions ?? []).map(circle => ({
+                previews: previewCircles(node.width, functions(node)).map(circle => ({
                     id: circle.id,
                     class: circle.className,
                     hidden: circle.hidden,
                     cx: circle.cx,
                     cy: circle.cy,
                 })),
-                dots: previewDots(node.width, node.functions ?? []) ?? null,
+                dots: previewDots(node.width, functions(node)) ?? null,
             }),
         })),
         links: model.links.map(link => [link.source.id, link.target.id, !!link.inherits]),
@@ -64,12 +63,8 @@ describe.each(fixtures)('view snapshot: %s', fixture => {
 
     it('gives the same app view and component views', async () => {
         const result = analyzeProject(loadFixture(fixture));
-        const components = Object.entries(result.fileMap).flatMap(([fileName, file]) =>
-            Object.entries(file.components ?? {}).flatMap(([name, component]) =>
-                component.graph?.nodes.length
-                    ? [[`${fileName}#${name}`, describeView(component.graph, 'component')]]
-                    : []
-            )
+        const components = [...result.components.values()].flatMap(({ id, graph }) =>
+            graph?.nodes.length ? [[id, describeView(graph, 'component')]] : []
         );
 
         await expect(

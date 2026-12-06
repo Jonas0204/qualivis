@@ -3,13 +3,12 @@
 // `pnpm test:update`.
 import { type AnalysisResult, analyzeProject, buildViewModel, graphSettings } from '@qualivis/core';
 import { cleanup } from '@testing-library/react';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createNodeSelection } from '../../../state/selection';
-import { selectionAtom } from '../../../state/selectionAtoms';
+import { createStore } from 'jotai';
+import { describe, expect, it } from 'vitest';
+import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { selectViewGraph } from '../../../state/selectViewGraph';
 import { loadFixture, snapshotPath, toSnapshotJson } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
-import { initial } from '../../../test/TestProvider';
 import { CodeQualityPanel } from '../CodeQualityPanel';
 
 const fixtures = ['mini', 'realworld'] as const;
@@ -46,13 +45,12 @@ const readPanels = (result: AnalysisResult, componentId: string | undefined) => 
     const { nodes } = buildViewModel(viewGraph.graph, {
         view: viewGraph.view,
         sizeMetric: graphSettings.defaultSizeMetric,
-        nodeSizesBasedOnMetrics: true,
     });
     return Object.fromEntries(
         nodes.map(node => {
-            const { container } = renderWithState(<CodeQualityPanel />, {
-                initialValues: [initial(selectionAtom, [createNodeSelection(node)])],
-            });
+            const store = createStore();
+            store.set(selectUnitAtom, node.unit);
+            const { container } = renderWithState(<CodeQualityPanel />, { store });
             const panel = readPanel(container);
             cleanup();
             return [node.id, panel];
@@ -61,20 +59,10 @@ const readPanels = (result: AnalysisResult, componentId: string | undefined) => 
 };
 
 describe.each(fixtures)('code quality panel snapshot: %s', fixture => {
-    beforeAll(() => {
-        // The view model logs nodes without a report.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
-    });
-    afterAll(() => {
-        vi.restoreAllMocks();
-    });
-
     it('shows the same panels in the app view and in every component view', async () => {
         const result = analyzeProject(loadFixture(fixture));
-        const componentIds = Object.entries(result.fileMap).flatMap(([fileName, file]) =>
-            Object.entries(file.components ?? {}).flatMap(([name, component]) =>
-                component.graph?.nodes.length ? [`${fileName}#${name}`] : []
-            )
+        const componentIds = [...result.components.values()].flatMap(component =>
+            component.graph?.nodes.length ? [component.id] : []
         );
 
         await expect(

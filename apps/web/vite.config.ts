@@ -2,7 +2,6 @@ import { fileURLToPath } from 'node:url';
 import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { reactAlias } from './reactAlias.ts';
 
 export default defineConfig({
     base: './',
@@ -18,8 +17,6 @@ export default defineConfig({
         alias: {
             // Patched escomplex packages still require('path'); give them the same POSIX module.
             path: fileURLToPath(import.meta.resolve('path-browserify')),
-            'common-components': fileURLToPath(new URL('../../common-components', import.meta.url)),
-            ...reactAlias,
         },
     },
     optimizeDeps: {

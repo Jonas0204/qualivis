@@ -65,6 +65,6 @@ export const nodeAt = (
     };
 };
 
-/** The label text of a node group (GraphNode), undefined without the setting "text". */
+/** The label text of a node group (GraphNode). */
 export const labelOf = (group: Element): SVGTSpanElement | undefined =>
     group.querySelector<SVGTSpanElement>(':scope > text > tspan') ?? undefined;

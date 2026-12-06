@@ -1,16 +1,10 @@
 import type { VisualLink, VisualNode } from '@qualivis/core';
 import { describe, expect, it } from 'vitest';
+import { visualNode } from '../../../../test/units';
 import { LinkWriter } from '../linkWriter';
 
-const node = (id: string, x: number, y: number): VisualNode => ({
-    id,
-    x,
-    y,
-    width: 48,
-    height: 48,
-    warn: false,
-    error: false,
-});
+const node = (id: string, x: number, y: number): VisualNode =>
+    visualNode(id, { x, y, width: 48, height: 48 });
 
 const svgElement = (name: string) => document.createElementNS('http://www.w3.org/2000/svg', name);
 

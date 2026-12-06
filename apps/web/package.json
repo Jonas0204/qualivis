@@ -11,8 +11,10 @@
         "test": "vitest run"
     },
     "dependencies": {
+        "@emotion/css": "catalog:",
         "@fontsource/material-icons": "catalog:",
         "@qualivis/core": "workspace:*",
+        "@qualivis/qualicomps": "workspace:*",
         "d3-force": "catalog:",
         "jotai": "catalog:",
         "path-browserify": "catalog:",

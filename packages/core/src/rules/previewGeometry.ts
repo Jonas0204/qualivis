@@ -1,5 +1,5 @@
 // Geometry of the main circle and the preview circles of app view nodes.
-import type { Node } from '../model/graph';
+import type { FunctionUnit } from '../model/analysis';
 import { graphSettings } from '../model/graphSettings';
 import type { View } from './nodeVisuals';
 
@@ -36,7 +36,7 @@ export type PreviewCircle = {
 const fullCircle = Math.PI * 2;
 
 /** Class of the preview circle of a function. */
-const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): string => {
+const previewClassName = (fn: FunctionUnit): string => {
     let className = `function ${fn.type}`;
     if (fn.returnsJSX) {
         className += ' jsx';
@@ -54,7 +54,7 @@ const previewClassName = (fn: Pick<Node, 'type' | 'returnsJSX' | 'special'>): st
  */
 export const previewCircles = (
     parentWidth: number,
-    functions: readonly Node[]
+    functions: readonly FunctionUnit[]
 ): PreviewCircle[] => {
     const r = outerRadius(parentWidth, 'app');
     return functions.map((fn, i) => ({
@@ -74,7 +74,7 @@ export type PreviewDots = { x: number; y: number; className: string };
  */
 export const previewDots = (
     parentWidth: number,
-    functions: readonly Node[]
+    functions: readonly FunctionUnit[]
 ): PreviewDots | undefined => {
     const r = outerRadius(parentWidth, 'app');
     const index = functions.findIndex(
@@ -87,6 +87,6 @@ export const previewDots = (
     return {
         x: r * Math.cos(indexAngle(index, r) - Math.PI * 0.5),
         y: r * Math.sin(indexAngle(index, r) - Math.PI * 0.5),
-        className: `function dots ${fn.type}`,
+        className: 'function dots innerFunction',
     };
 };

@@ -1,17 +1,11 @@
 import type { View, VisualLink, VisualNode } from '@qualivis/core';
 import { describe, expect, it } from 'vitest';
 import type { Rect } from '../../../../lib/isColliding';
+import { visualNode } from '../../../../test/units';
 import { bundleLinks, bundlePaths, linkSegments } from '../linkPaths';
 
-const node = (id: string, x: number, y: number): VisualNode => ({
-    id,
-    x,
-    y,
-    width: 48,
-    height: 48,
-    warn: false,
-    error: false,
-});
+const node = (id: string, x: number, y: number): VisualNode =>
+    visualNode(id, { x, y, width: 48, height: 48 });
 
 const a = node('a', 0, 0);
 const b = node('b', 100, 0);

@@ -2,6 +2,7 @@ import { buildViewModel, graphSettings, type ReactConstraint } from '@qualivis/c
 import type { ForceCenter, ForceCollide, ForceLink, ForceManyBody } from 'd3-force';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../../lib/perfStats';
+import { component, fn } from '../../../../test/units';
 import { createForceLayout, type ForceLayoutOptions } from '../forceLayout';
 import { createForceSimulation } from '../forceSolver';
 import type { LayoutEngine, LayoutLink, LayoutNode } from '../types';
@@ -358,11 +359,10 @@ describe('createForceLayout, flow rules', () => {
         const [app, ...methods] = nodes as [LayoutNode, ...LayoutNode[]];
         const links = methods.map(method => ({ source: app, target: method }));
         const { constraints } = buildViewModel(
-            { nodes, links: [] },
+            { nodes: [component('App'), ...methods.map(method => fn(method.id))], links: [] },
             {
                 view: 'component',
                 sizeMetric: graphSettings.defaultSizeMetric,
-                nodeSizesBasedOnMetrics: true,
             }
         );
         startLayout({ nodes, links, width: 800, height: 600, flow: flow(constraints) });

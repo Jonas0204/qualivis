@@ -1,9 +1,9 @@
+import { css } from '@emotion/css';
 import { findAppCandidates, type ProjectFiles, type WorkspacePackage } from '@qualivis/core';
-import { Icon } from 'common-components';
+import { QualiIcon } from '@qualivis/qualicomps';
 import { useAtomValue, useStore } from 'jotai';
-import { type ChangeEvent, type CSSProperties, type FocusEvent, useState } from 'react';
+import { type ChangeEvent, type FocusEvent, useState } from 'react';
 import { errorText } from '../../lib/errorText';
-import { useMediaQuery } from '../../lib/useMediaQuery';
 import { analysisErrorAtom } from '../../state/analysisAtoms';
 import { runAnalysis } from '../analysis/runAnalysis';
 import { logReadError } from './logReadError';
@@ -16,56 +16,72 @@ type AppChoice = { project: ProjectFiles; candidates: readonly WorkspacePackage[
 // React does not type the non-standard folder-selection attribute.
 const folderSelection = { webkitdirectory: '' };
 
-const narrowScreen = '(max-width: 599px)';
+const viewStyle = css`
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 16px;
+`;
 
-const styles = {
-    view: {
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100%',
-        padding: 16,
-    },
-    card: {
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        width: '100%',
-        height: '100%',
-        maxWidth: 640,
-        maxHeight: 400,
-        // Longhands, because cardHighlighted overrides the color (React warns about mixing).
-        borderWidth: 2,
-        borderStyle: 'dashed',
-        borderColor: 'var(--colorBorderStrong)',
-        borderRadius: 'var(--radiusLarge)',
-        backgroundColor: 'var(--colorSurface)',
-        color: 'var(--colorTextMuted)',
-        cursor: 'pointer',
-        textAlign: 'center',
-        userSelect: 'none',
-        transition: 'transform 150ms ease-out',
-    },
-    cardHighlighted: {
-        borderColor: 'var(--colorPrimary)',
-        color: 'var(--colorText)',
-        transform: 'scale(1.05)',
-    },
-    cardNarrow: { maxWidth: 'none', maxHeight: 'none', transform: 'none' },
-    hint: { fontSize: 20, marginTop: 24 },
-    fileInput: {
-        position: 'absolute',
-        width: 1,
-        height: 1,
-        overflow: 'hidden',
-        clipPath: 'inset(50%)',
-        whiteSpace: 'nowrap',
-    },
-    error: { margin: '16px 0 0', color: 'var(--colorDanger)', textAlign: 'center' },
-} satisfies Record<string, CSSProperties>;
+/** The drop zone; marked while hovered, focused with the keyboard or dragged over. */
+const cardStyle = css`
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: 640px;
+    max-height: 400px;
+    border: 2px dashed var(--colorBorderStrong);
+    border-radius: var(--radiusLarge);
+    background-color: var(--colorSurface);
+    color: var(--colorTextMuted);
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    transition: transform 150ms ease-out;
+
+    &[data-highlighted] {
+        border-color: var(--colorPrimary);
+        color: var(--colorText);
+        transform: scale(1.05);
+    }
+
+    /* On a narrow screen the card takes the whole view and does not grow. */
+    @media (max-width: 599px) {
+        max-width: none;
+        max-height: none;
+
+        &[data-highlighted] {
+            transform: none;
+        }
+    }
+`;
+
+const hintStyle = css`
+    margin-top: 24px;
+    font-size: 20px;
+`;
+
+/** Hidden, but reachable with the keyboard. */
+const fileInputStyle = css`
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+`;
+
+const errorStyle = css`
+    margin: 16px 0 0;
+    color: var(--colorDanger);
+    text-align: center;
+`;
 
 type UploadCardProps = {
     onProject: (project: ProjectFiles) => void;
@@ -76,7 +92,6 @@ const UploadCard = ({ onProject, onReadError }: UploadCardProps) => {
     const [isHovered, setIsHovered] = useState(false);
     const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
     const { isDraggingOver, dropHandlers } = useFileDrop(onProject, onReadError);
-    const isNarrow = useMediaQuery(narrowScreen);
     const isHighlighted = isHovered || isKeyboardFocused || isDraggingOver;
 
     const handleFolderSelected = ({ currentTarget: { files } }: ChangeEvent<HTMLInputElement>) => {
@@ -91,17 +106,14 @@ const UploadCard = ({ onProject, onReadError }: UploadCardProps) => {
 
     return (
         <label
-            style={{
-                ...styles.card,
-                ...(isHighlighted && styles.cardHighlighted),
-                ...(isNarrow && styles.cardNarrow),
-            }}
+            className={cardStyle}
+            data-highlighted={isHighlighted || undefined}
             onPointerEnter={() => setIsHovered(true)}
             onPointerLeave={() => setIsHovered(false)}
             {...dropHandlers}
         >
-            <Icon name="note_add" size={104} />
-            <span style={styles.hint}>
+            <QualiIcon name="note_add" size={104} />
+            <span className={hintStyle}>
                 Drag and drop <br />
                 or <br />
                 browse a folder
@@ -109,7 +121,7 @@ const UploadCard = ({ onProject, onReadError }: UploadCardProps) => {
             <input
                 type="file"
                 multiple
-                style={styles.fileInput}
+                className={fileInputStyle}
                 onChange={handleFolderSelected}
                 onFocus={handleFocus}
                 onBlur={() => setIsKeyboardFocused(false)}
@@ -156,7 +168,7 @@ export const UploadView = () => {
     };
 
     return (
-        <div style={styles.view}>
+        <div className={viewStyle}>
             {appChoice ? (
                 <ProjectChoice
                     candidates={appChoice.candidates}
@@ -167,7 +179,7 @@ export const UploadView = () => {
                 <UploadCard onProject={handleProject} onReadError={handleReadError} />
             )}
             {error && (
-                <p role="alert" style={styles.error}>
+                <p role="alert" className={errorStyle}>
                     {error}
                 </p>
             )}

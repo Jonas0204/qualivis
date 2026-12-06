@@ -1,5 +1,5 @@
 import pathBrowserify from 'path-browserify';
-import type { EscomplexReport } from '../../model/report';
+import type { EscomplexReport } from '../escomplexReport';
 import { mean, median, percent, round } from './mathUtils';
 
 /** A matrix of 0 and 1 as the columns with 1 in each row; rows without any are left out. */

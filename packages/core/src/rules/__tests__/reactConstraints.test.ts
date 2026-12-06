@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Node } from '../../model/graph';
 import { reactConstraints } from '../reactConstraints';
 
-const nodes = (...ids: string[]): Node[] => ids.map(id => ({ id }));
+const nodes = (...ids: string[]) => ids.map(id => ({ id }));
 
 describe('reactConstraints', () => {
     it('orders React methods like reactMethods, render last', () => {
@@ -15,10 +14,11 @@ describe('reactConstraints', () => {
         ]);
     });
 
-    it('makes no constraint towards the node at index 0', () => {
-        // indexes: render 0, constructor 1, componentDidMount 2 → the pair 2 → 0 is skipped
+    it('also makes a constraint towards the node at index 0', () => {
+        // indexes: render 0, constructor 1, componentDidMount 2
         expect(reactConstraints(nodes('render', 'constructor', 'componentDidMount'))).toEqual([
             { left: 1, right: 2 },
+            { left: 2, right: 0 },
         ]);
     });
 

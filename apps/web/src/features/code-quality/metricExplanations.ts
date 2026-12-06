@@ -1,3 +1,5 @@
+import type { MetricId } from '@qualivis/core';
+
 /**
  * What a metric of the code quality panel measures and how the analysis computes it. The
  * rules follow typhonjs-escomplex 0.1 with its default settings (sloc, cyclomatic,
@@ -17,8 +19,8 @@ const innerFunctions =
     'A function component counts its own body only: functions defined inside it, inline arrow ' +
     'functions too, have values of their own. A class component counts the whole class.';
 
-export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
-    'sloc.physical': {
+export const metricExplanations: Readonly<Record<MetricId, MetricExplanation>> = {
+    loc: {
         measures:
             'How many lines the component or function spans in its file, including comments ' +
             'and blank lines.',
@@ -28,7 +30,7 @@ export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
                 'class.',
         ],
     },
-    'sloc.jsx': {
+    jsxLoc: {
         measures: 'How many lines of the component are JSX markup.',
         formula: ['JSX lines = Σ (last line − first line + 1) of every root JSX element'],
         notes: [
@@ -37,7 +39,7 @@ export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
             'JSX outside the returned markup, e.g. in a variable, counts as well.',
         ],
     },
-    maxJsxNesting: {
+    jsxDepth: {
         measures: 'How deeply the JSX markup of the component is nested.',
         formula: [
             'nesting = largest depth of a root JSX element',
@@ -62,7 +64,7 @@ export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
             `${innerFunctions} A class component adds up its methods, each starting at 1.`,
         ],
     },
-    'halstead.difficulty': {
+    halsteadDifficulty: {
         measures:
             'How hard the code is to write or to understand, e.g. in a code review: many ' +
             'different operators and operands used again and again make it harder.',
@@ -78,7 +80,7 @@ export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
             innerFunctions,
         ],
     },
-    'halstead.bugs': {
+    halsteadBugs: {
         measures: 'An estimate of the number of errors in the code, derived from its size.',
         formula: [
             'B = V / 3000',
@@ -91,7 +93,7 @@ export const metricExplanations: Readonly<Record<string, MetricExplanation>> = {
             innerFunctions,
         ],
     },
-    paramCount: {
+    params: {
         measures: 'How many parameters the function takes, read from its signature.',
         formula: ['count = names in the parameter list'],
         notes: [

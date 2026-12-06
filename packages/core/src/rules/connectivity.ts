@@ -1,5 +1,5 @@
 // Which nodes and links stay visible when fading to a node, and the graph without removed nodes.
-import type { Graph } from '../model/graph';
+import type { Graph } from '../model/analysis';
 
 /** The ends of a link; the ids are unique in a graph. */
 export type LinkEnds = { source: { id: string }; target: { id: string } };
@@ -37,15 +37,11 @@ const reachedFrom = (
 };
 
 /**
- * Nodes linked to `nodeId`: sources of its incoming links, targets of its outgoing links and, with
- * `indirect`, every node reached from the outgoing ones along outgoing links (breadth-first,
- * without `nodeId` and without the outgoing nodes). Each id is listed once.
+ * Nodes linked to `nodeId`: sources of its incoming links, targets of its outgoing links and every
+ * node reached from the outgoing ones along outgoing links (breadth-first, without `nodeId` and
+ * without the outgoing nodes). Each id is listed once.
  */
-export const connectedNodes = (
-    nodeId: string,
-    links: readonly LinkEnds[],
-    { indirect }: { indirect: boolean }
-): Connections => {
+export const connectedNodes = (nodeId: string, links: readonly LinkEnds[]): Connections => {
     const incoming = new Set<string>();
     const outgoing = new Set<string>();
     for (const { source, target } of links) {
@@ -59,7 +55,7 @@ export const connectedNodes = (
     return {
         incoming: [...incoming],
         outgoing: [...outgoing],
-        indirect: indirect ? reachedFrom(nodeId, outgoing, links) : [],
+        indirect: reachedFrom(nodeId, outgoing, links),
     };
 };
 

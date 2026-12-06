@@ -1,26 +1,27 @@
 import { act } from '@testing-library/react';
+import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
-import type { NodeSelection } from '../../../state/selection';
-import { selectionAtom } from '../../../state/selectionAtoms';
+import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { fullScreenAtom } from '../../../state/viewAtoms';
 import { renderWithState } from '../../../test/renderWithState';
-import { initial } from '../../../test/TestProvider';
+import { fn, metrics } from '../../../test/units';
 import { GraphPage } from '../GraphPage';
 
-const selected: NodeSelection = {
-    id: 'render',
-    label: 'render',
-    type: 'innerFunction',
-    report: {
+const selected = fn('render', {
+    metrics: metrics({
+        loc: 34,
+        logicalLoc: 20,
         cyclomatic: 3,
-        paramCount: 0,
-        sloc: { physical: 34, logical: 20 },
-        halstead: { difficulty: 34.286, bugs: 0.373 },
-    },
-};
+        halsteadDifficulty: 34.286,
+        halsteadBugs: 0.373,
+    }),
+});
 
-const drawPage = () =>
-    renderWithState(<GraphPage />, { initialValues: [initial(selectionAtom, [selected])] });
+const drawPage = () => {
+    const store = createStore();
+    store.set(selectUnitAtom, selected);
+    return renderWithState(<GraphPage />, { store });
+};
 
 describe('GraphPage', () => {
     it('shows the graph and the code quality of the selection side by side', () => {

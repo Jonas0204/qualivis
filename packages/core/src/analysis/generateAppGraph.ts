@@ -1,14 +1,11 @@
-import type { FileMap, Import } from '../model/fileMap';
 import type { FileWithPath } from '../model/files';
-import type { Graph, Node } from '../model/graph';
 import { findByPathStart } from './findByPathStart';
-import { findReport } from './findReport';
+import type { FileMap, RawGraph as Graph, Import, RawNode as Node } from './traversalTypes';
 import { filterInvalidLinks, pushUniqueLink } from './traverseHelper';
 
 export function generateAppGraph(
   fileMap: FileMap,
-  componentFiles: FileWithPath[],
-  fullReport: any
+  componentFiles: FileWithPath[]
 ): Graph | undefined {
   const nodes: Node[] = [];
   const links = [];
@@ -19,25 +16,8 @@ export function generateAppGraph(
       return;
     }
     for (const [componentName, component] of Object.entries(file.components)) {
-      let functions;
-
-      if (component.graph) {
-        // remove the component node which is the first element
-        functions = [...component.graph.nodes.slice(1)].sort(previewCircleCompare as (a: Node, b: Node) => number);
-      }
-
-      nodes.push({
-        id: `${fileName}#${componentName}`,
-        label: componentName
-          .split('/')
-          .pop()!
-          .split('.')[0],
-        functions,
-        type: 'component',
-        kind: component.kind,
-        report: findReport(fullReport, fileMap, fileName, componentName),
-        extends: !!component.extends
-      });
+      // The node itself comes from buildResult.ts: here only its id.
+      nodes.push({ id: `${fileName}#${componentName}` });
 
       if (component.extends) {
         component.extends.source = getCompleteFilePath(
@@ -97,36 +77,6 @@ export function generateAppGraph(
   }
 
   return filterInvalidLinks({ nodes, links }, true);
-}
-
-/**
- * Sorts nodes by special functions and functions returning JSX:
- * [special, no jsx] -> [special, jsx] -> [no special, jsx] -> [no special, no jsx]
- */
-function previewCircleCompare(a: Node, b: Node) {
-  if (a.special && !b.special) {
-    return -1;
-  }
-
-  if (!a.special && b.special) {
-    return 1;
-  }
-
-  if (a.returnsJSX && a.special) {
-    return 1;
-  }
-
-  if (b.returnsJSX && b.special) {
-    return -1;
-  }
-
-  if (a.returnsJSX && !a.special) {
-    return -1;
-  }
-
-  if (b.returnsJSX && !b.special) {
-    return 1;
-  }
 }
 
 function getCompleteFilePath(importPath: string, fileName: string, componentFiles: FileWithPath[]) {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { Node } from '../../model/graph';
 import { computeClusters } from '../cluster';
 
-const fn = (id: string): Node => ({ id, type: 'innerFunction' });
-const component: Node = { id: 'App', type: 'component' };
+type Node = { id: string; unit: { type: 'component' | 'innerFunction' } };
+const fn = (id: string): Node => ({ id, unit: { type: 'innerFunction' } });
+const component: Node = { id: 'App', unit: { type: 'component' } };
 const link = (source: Node, target: Node) => ({ source, target });
 
 describe('computeClusters', () => {

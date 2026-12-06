@@ -120,36 +120,17 @@ export const wheelFactor = (deltaY: number, deltaMode: number, ctrlKey = false):
 /** Zoom level of the "{n}%" button. */
 export const zoomLevel = (k: number): number => Math.round(k * 100);
 
-/** Label size in px once labels would grow beyond 20 px on screen; undefined = leave it. */
-export const labelFontSize = (k: number): number | undefined =>
+/** Label size in px at scale k: 14 px, smaller once labels would grow beyond 20 px on screen. */
+export const labelFontSize = (k: number): number =>
     graphSettings.normalTextSize * k > graphSettings.maxTextSize
         ? graphSettings.maxTextSize / k
-        : undefined;
+        : graphSettings.normalTextSize;
 
-/** Link width once links would grow beyond 1.6 on screen; undefined = leave it. */
-export const linkStrokeWidth = (k: number): number | undefined =>
+/** Link width at scale k: 0.8, thinner once links would grow beyond 1.6 on screen. */
+export const linkStrokeWidth = (k: number): number =>
     graphSettings.linkStrokeWidth * k > graphSettings.maxLinkStrokeWidth
         ? graphSettings.maxLinkStrokeWidth / k
-        : undefined;
-
-/** Label size and link width set by zooming; undefined keeps the defaults (14 px, 0.8). */
-export type ZoomStyle = { labelFontSize?: number; linkStrokeWidth?: number };
-
-/**
- * Style after a zoom to scale k. Known quirk: zooming out again does not reset it; the smaller
- * size stays until the graph restarts.
- */
-export const nextZoomStyle = (current: ZoomStyle, k: number): ZoomStyle => {
-    const fontSize = labelFontSize(k);
-    const strokeWidth = linkStrokeWidth(k);
-    if (fontSize === undefined && strokeWidth === undefined) {
-        return current;
-    }
-    return {
-        labelFontSize: fontSize ?? current.labelFontSize,
-        linkStrokeWidth: strokeWidth ?? current.linkStrokeWidth,
-    };
-};
+        : graphSettings.linkStrokeWidth;
 
 /** `transform` attribute of the zoom group, written like d3 ZoomTransform.toString. */
 export const transformAttribute = ({ k, x, y }: ZoomTransform): string =>

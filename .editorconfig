@@ -13,7 +13,7 @@ trim_trailing_whitespace = true
 indent_size = 2
 
 # The analysis files that are not formatted yet keep two spaces (biome.json override).
-[packages/core/src/analysis/{findReport,generateAppGraph,isComponentFile,nestedStringAccess,parser,traverse,traverseClassComponent,traverseFunctionComponent,traverseHelper}.ts]
+[packages/core/src/analysis/{generateAppGraph,isComponentFile,parser,traverse,traverseClassComponent,traverseFunctionComponent,traverseHelper}.ts]
 indent_size = 2
 
 [*.md]

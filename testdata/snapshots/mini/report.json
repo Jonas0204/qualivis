@@ -274,10 +274,8 @@
             "paramCount": 2,
             "sloc": {
               "logical": 46,
-              "physical": 65,
-              "jsx": 10
-            },
-            "maxJsxNesting": 3
+              "physical": 65
+            }
           },
           "errors": [],
           "lineEnd": 72,
@@ -1155,10 +1153,8 @@
             "paramCount": 1,
             "sloc": {
               "logical": 4,
-              "physical": 9,
-              "jsx": 0
-            },
-            "maxJsxNesting": 0
+              "physical": 9
+            }
           },
           "errors": [],
           "lineEnd": 11,
@@ -1512,8 +1508,7 @@
           "paramCount": 2,
           "sloc": {
             "logical": 12,
-            "physical": 23,
-            "jsx": 4
+            "physical": 23
           },
           "errors": [],
           "lineEnd": 30,
@@ -1524,8 +1519,7 @@
             "onIncrement"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -1813,8 +1807,7 @@
           "paramCount": 0,
           "sloc": {
             "logical": 2,
-            "physical": 4,
-            "jsx": 1
+            "physical": 4
           },
           "errors": [],
           "lineEnd": 6,
@@ -1822,8 +1815,7 @@
           "name": "<anon method-1>",
           "paramNames": [],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -1978,10 +1970,8 @@
             "paramCount": 0,
             "sloc": {
               "logical": 4,
-              "physical": 16,
-              "jsx": 9
-            },
-            "maxJsxNesting": 6
+              "physical": 16
+            }
           },
           "errors": [],
           "lineEnd": 19,
@@ -2265,8 +2255,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 6,
-            "jsx": 1
+            "physical": 6
           },
           "errors": [],
           "lineEnd": 8,
@@ -2276,8 +2265,7 @@
             "todo"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -2472,8 +2460,7 @@
           "paramCount": 2,
           "sloc": {
             "logical": 6,
-            "physical": 13,
-            "jsx": 8
+            "physical": 13
           },
           "errors": [],
           "lineEnd": 17,
@@ -2484,8 +2471,7 @@
             "onReset"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,

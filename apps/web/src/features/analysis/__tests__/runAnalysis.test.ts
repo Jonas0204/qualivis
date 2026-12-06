@@ -9,14 +9,16 @@ import {
 import { createStore } from 'jotai';
 import { describe, expect, it, vi } from 'vitest';
 import { type AnalysisState, analysisAtom, analysisStatus } from '../../../state/analysisAtoms';
-import { selectionAtom, selectNodeAtom } from '../../../state/selectionAtoms';
-import { componentIdAtom, viewModeAtom } from '../../../state/viewAtoms';
+import { componentIdAtom } from '../../../state/componentIdAtom';
+import { selectedUnitsAtom, selectUnitAtom } from '../../../state/selectionAtoms';
+import { viewModeAtom } from '../../../state/viewAtoms';
 import { loadFixture } from '../../../test/fixtures';
+import { component } from '../../../test/units';
 import { runAnalysis } from '../runAnalysis';
 
 const files: SourceFile[] = [{ path: '/app/src/App.js', code: 'export default () => null;' }];
 const project: ProjectFiles = { sources: files, configs: [] };
-const fakeResult = { fileMap: {}, appGraph: { nodes: [], links: [] } } as unknown as AnalysisResult;
+const fakeResult: AnalysisResult = { components: new Map(), appGraph: { nodes: [], links: [] } };
 
 const recordAnalysisStates = (store: ReturnType<typeof createStore>) => {
     const states: AnalysisState[] = [];
@@ -31,7 +33,7 @@ describe('runAnalysis', () => {
     it('reports progress, stores the result and switches to the graph view', async () => {
         const store = createStore();
         store.set(componentIdAtom, '/app/src/Old.js');
-        store.set(selectNodeAtom, { id: '/app/src/Old.js#Old', type: 'component' });
+        store.set(selectUnitAtom, component('/app/src/Old.js#Old'));
         const states = recordAnalysisStates(store);
         const analyzeProject = async (
             _files: readonly SourceFile[],
@@ -53,7 +55,7 @@ describe('runAnalysis', () => {
         expect(store.get(analysisAtom).result).toBe(fakeResult);
         expect(store.get(viewModeAtom)).toBe('graph');
         expect(store.get(componentIdAtom)).toBeUndefined();
-        expect(store.get(selectionAtom)).toBeNull();
+        expect(store.get(selectedUnitsAtom)).toEqual([]);
     });
 
     it('analyses all source files without an app folder', async () => {
@@ -164,10 +166,10 @@ describe('runAnalysis', () => {
         // The back button of the browser, while the analysis runs.
         const running = runAnalysis({ sources: mini, configs: [] }, undefined, store);
         store.set(componentIdAtom, '/mini/src/App.js#App');
-        expect(store.get(selectionAtom)).toBeNull();
+        expect(store.get(selectedUnitsAtom)).toEqual([]);
         await running;
 
-        expect(store.get(selectionAtom)?.map(node => node.id)).toContain('/mini/src/App.js#App');
+        expect(store.get(selectedUnitsAtom).map(node => node.id)).toContain('/mini/src/App.js#App');
     });
 
     it('analyses the mini fixture with the real core', async () => {

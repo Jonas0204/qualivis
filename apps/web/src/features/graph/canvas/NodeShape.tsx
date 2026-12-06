@@ -1,12 +1,16 @@
-import { graphSettings, type Node } from '@qualivis/core';
-import { type CSSProperties, type SVGProps, useContext } from 'react';
+import { css } from '@emotion/css';
+import { graphSettings, type Unit } from '@qualivis/core';
+import { type SVGProps, useContext } from 'react';
 import { GraphDefsContext } from './graphDefsContext';
 
-type Shape = Pick<Node, 'type' | 'kind' | 'special' | 'returnsJSX'>;
+/** What the shape of a node depends on; the legend draws shapes without a unit. */
+type Shape =
+    | { type: 'component'; kind?: Unit['kind'] }
+    | { type: 'innerFunction'; special?: boolean; returnsJSX?: boolean };
 
 /** Colour family of a node; `special` (React methods) only applies to inner functions. */
-const family = ({ type, special }: Shape) =>
-    type === 'component' ? 'component' : special ? 'special' : 'function';
+const family = (shape: Shape) =>
+    shape.type === 'component' ? 'component' : shape.special ? 'special' : 'function';
 
 const color = (shape: Shape, variant = '') => `var(--qv-graph-${family(shape)}${variant})`;
 
@@ -14,23 +18,14 @@ type NodeShapeProps = {
     node: Shape;
     radius: number;
     selected?: boolean;
-    /** Ring colour of a metric warning or error. */
-    ring?: 'warn' | 'error';
-    /** Cluster colours; they win over type, selection and ring. */
+    /** Cluster colours; they win over type and selection. */
     fill?: string;
     stroke?: string;
 };
 
-export const NodeShape = ({
-    node,
-    radius,
-    selected = false,
-    ring,
-    fill,
-    stroke,
-}: NodeShapeProps) => {
+export const NodeShape = ({ node, radius, selected = false, fill, stroke }: NodeShapeProps) => {
     const { hatch } = useContext(GraphDefsContext);
-    const ringStyle = { stroke: stroke ?? (ring ? `var(--qv-${ring})` : color(node)) };
+    const ringStyle = { stroke: stroke ?? color(node) };
     const hatched = node.type === 'component' && node.kind === 'ClassComponent';
 
     return (
@@ -53,7 +48,7 @@ export const NodeShape = ({
                 }
                 style={ringStyle}
             />
-            {node.returnsJSX && (
+            {node.type === 'innerFunction' && node.returnsJSX && (
                 <circle
                     r={radius - 3}
                     fill="none"
@@ -65,7 +60,9 @@ export const NodeShape = ({
     );
 };
 
-type PreviewShapeProps = Omit<SVGProps<SVGCircleElement>, 'ref'> & { fn: Shape };
+type PreviewShapeProps = Omit<SVGProps<SVGCircleElement>, 'ref'> & {
+    fn: Extract<Shape, { type: 'innerFunction' }>;
+};
 
 /** A function as small circle around its app view node; the legend draws it node-sized, too. */
 export const PreviewShape = ({ fn, style, ...circle }: PreviewShapeProps) => (
@@ -79,10 +76,10 @@ export const PreviewShape = ({ fn, style, ...circle }: PreviewShapeProps) => (
     />
 );
 
-/** The "..." where the preview circles no longer fit; coloured like a preview of the node type. */
-export const previewDotsStyle = (type: Node['type']): CSSProperties => ({
-    fill: color({ type }, '-preview'),
-    stroke: color({ type }),
-    fontSize: 8,
-    textAnchor: 'middle',
-});
+/** The "..." where the preview circles no longer fit; coloured like a function preview. */
+export const previewDotsStyle = css`
+    fill: ${color({ type: 'innerFunction' }, '-preview')};
+    stroke: ${color({ type: 'innerFunction' })};
+    font-size: 8px;
+    text-anchor: middle;
+`;
