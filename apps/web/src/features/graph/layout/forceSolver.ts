@@ -18,8 +18,8 @@ export type ForceSolverOptions = {
     width: number;
     height: number;
     /**
-     * "Vertical flow layout" on: the flow rules (flow.ts) with the order of the React methods in
-     * a component view (core `reactConstraints`, empty in the app view).
+     * The flow rules (flow.ts) with the order of the React methods in a component view (core
+     * `reactConstraints`, empty in the app view). The app always sets it.
      */
     flow?: { constraints: readonly ReactConstraint[] };
     /** The collision force with a grid (gridCollide.ts) instead of d3's: for large graphs. */
@@ -97,8 +97,8 @@ export const freedAfterDrag = (pin: boolean, flow: ForceSolverOptions['flow']): 
     !pin || flow !== undefined;
 
 /**
- * The force layout with dragging, and with `flow` the setting "Vertical flow layout" (on by
- * default): the flow rules correct the positions after every tick. "At rest" is d3's alpha below
+ * The force layout with dragging; with `flow` the flow rules correct the positions after every
+ * tick. "At rest" is d3's alpha below
  * its minimum.
  */
 export const createForceSolver = (options: ForceSolverOptions): LayoutSolver => {

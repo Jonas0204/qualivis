@@ -54,8 +54,9 @@ export const GraphActions = ({ scene, view, cluster, sizeMetric }: GraphActionsP
     return (
         <>
             <div className={leftStyle}>
-                {componentId !== undefined && (
-                    // Not in a project with one component, which shows its graph without an id.
+                {view === 'component' && componentId !== undefined && (
+                    // Not in a project with one component, which shows its graph without an id,
+                    // nor for an id the analysis does not know, which shows the app view.
                     <ActionButton
                         tooltip="Back to app graph"
                         icon="arrow_back"

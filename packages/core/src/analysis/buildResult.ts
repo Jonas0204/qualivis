@@ -42,7 +42,7 @@ const previewRank = (fn: FunctionUnit): number =>
 
 const toFunction = (node: RawNode, metrics: Metrics | undefined): FunctionUnit => ({
     id: node.id,
-    label: node.label ?? node.id,
+    label: node.label || node.id,
     type: 'innerFunction',
     // Every function node of a component graph has the kind of its component.
     kind: node.kind ?? 'FunctionComponent',
@@ -64,7 +64,7 @@ const toGraph = (
     if (first) {
         nodes.unshift({
             id: first.id,
-            label: first.label ?? first.id,
+            label: first.label || first.id,
             type: 'component',
             kind: component.kind,
             metrics: componentMetrics,

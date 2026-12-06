@@ -13,6 +13,9 @@ urlVersionAtom.onMount = setVersion => {
     return () => window.removeEventListener('popstate', bump);
 };
 
+const readComponentId = () =>
+    new URLSearchParams(window.location.search).get(componentParam) ?? undefined;
+
 /**
  * The component of the component view: `?id=` of the URL, the only place it is kept. Opening or
  * leaving a component view adds a history entry, so the browser's back and forward buttons go
@@ -21,10 +24,11 @@ urlVersionAtom.onMount = setVersion => {
 export const componentIdAtom = atom(
     get => {
         get(urlVersionAtom);
-        return new URLSearchParams(window.location.search).get(componentParam) ?? undefined;
+        return readComponentId();
     },
-    (get, set, componentId: string | undefined) => {
-        if (componentId === get(componentIdAtom)) {
+    (_get, set, componentId: string | undefined) => {
+        // From the URL itself: unmounted, the atom may not have seen back and forward.
+        if (componentId === readComponentId()) {
             return;
         }
         const url = new URL(window.location.href);

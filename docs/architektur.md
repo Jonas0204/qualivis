@@ -21,11 +21,12 @@ apps/web (@qualivis/web)   React 19, Vite 8, Jotai 3
 `AnalysisResult` (`packages/core/src/model/analysis.ts`):
 
 - `components`: Map von `"<pfad>#<Name>"` auf `Component` mit Datei, Name, `unit` und dem
-  Komponenten-Graphen (`graph`, fehlt ohne innere Funktionen).
+  Komponenten-Graphen (`graph`, fehlt nur bei einer `connect()`-Komponente).
 - `appGraph`: Komponenten und ihre Beziehungen (Komposition, Vererbung); leer bei einem Projekt
   mit nur einer Komponente.
 - Knoten sind `Unit`s: `ComponentUnit` oder `FunctionUnit` mit flachen `Metrics` (`loc`,
-  `cyclomatic`, `halsteadDifficulty` …). Die Units sind dieselben Objekte in allen Graphen.
+  `cyclomatic`, `halsteadDifficulty` …). Die Funktions-Units sind in allen Graphen dieselben
+  Objekte; eine Komponente hat im App-Graphen und in ihrem Komponenten-Graphen je eine eigene Unit.
 
 Intern läuft Babel (Parsen, `traverse*`) und typhonjs-escomplex (Metriken). Die escomplex-Daten
 werden einmal in `buildResult` auf `Metrics` abgebildet und nicht an die App weitergegeben;

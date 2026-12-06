@@ -38,4 +38,17 @@ describe('componentIdAtom', () => {
         expect(seen).toEqual(['a']);
         unsubscribe();
     });
+
+    it('writes the URL after back and forward while it was not mounted', () => {
+        const store = createStore();
+        store.set(componentIdAtom, 'a');
+        store.set(componentIdAtom, undefined);
+        expect(store.get(componentIdAtom)).toBeUndefined();
+        // Back to ?id=a while nothing reads the atom: no popstate listener.
+        window.history.replaceState(null, '', '/?id=a');
+
+        store.set(componentIdAtom, undefined);
+
+        expect(window.location.search).toBe('');
+    });
 });

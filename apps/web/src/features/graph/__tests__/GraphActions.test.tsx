@@ -17,11 +17,13 @@ type Overrides = Partial<{
     zoomPercent: number;
     layoutRunning: boolean;
     singleComponent: boolean;
+    /** An id in the URL that the analysis does not know: the app view. */
+    unknownId: boolean;
 }>;
 
 const draw = (view: View, overrides: Overrides = {}) => {
     // A project with one component shows its graph without an id.
-    const hasId = view === 'component' && !overrides.singleComponent;
+    const hasId = (view === 'component' && !overrides.singleComponent) || overrides.unknownId;
     const scene = {
         running: createStore(overrides.layoutRunning ?? false),
         percent: createStore(overrides.zoomPercent ?? 50),
@@ -91,6 +93,12 @@ describe('GraphActions', () => {
 
     it('has no back button in a project with one component', () => {
         const { queryByRole } = draw('component', { singleComponent: true });
+
+        expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
+    });
+
+    it('has no back button in the app view of an unknown id', () => {
+        const { queryByRole } = draw('app', { unknownId: true });
 
         expect(queryByRole('button', withTooltip('Back to app graph'))).toBeNull();
     });
