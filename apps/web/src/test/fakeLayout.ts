@@ -12,7 +12,7 @@ export type FakeEngine = LayoutEngine & {
     readonly started: boolean;
     readonly stopped: boolean;
     readonly halts: number;
-    /** The calls of `drag` and `dragEnd`, e.g. `drag a 10 20`, `dragEnd a false`. */
+    /** The calls of `drag` and `dragEnd`, e.g. `drag a 10 20`, `dragEnd a`. */
     readonly drags: string[];
 };
 
@@ -68,8 +68,8 @@ export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
             drag: (node, { x, y }) => {
                 drags.push(`drag ${node.id} ${x} ${y}`);
             },
-            dragEnd: (node, { pin }) => {
-                drags.push(`dragEnd ${node.id} ${pin}`);
+            dragEnd: node => {
+                drags.push(`dragEnd ${node.id}`);
             },
             tick: move => {
                 if (move) {

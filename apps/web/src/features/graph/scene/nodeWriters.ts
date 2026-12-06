@@ -1,5 +1,5 @@
 import type { VisualNode } from '@qualivis/core';
-import type { Rect } from '../../../lib/isColliding';
+import { contains, type Rect } from '../../../lib/geometry';
 import { formatRounded } from '../../../lib/round';
 import { fadedOpacity } from './fade';
 import { forEachNodeGroup } from './sceneIndex';
@@ -21,9 +21,6 @@ const writtenOf = (group: SVGElement): Written => {
     return state;
 };
 
-const inside = (x: number, y: number, area: Rect) =>
-    x >= area.x && x <= area.x + area.width && y >= area.y && y <= area.y + area.height;
-
 /**
  * Moves the node groups to the node positions. A node without position yet is hidden; with
  * `area`, so is every node outside of it (most of a large graph is out of sight while it is laid
@@ -36,7 +33,7 @@ export const writeNodePositions = (
 ): void => {
     forEachNodeGroup(layer, nodes, (group, { x, y }) => {
         const state = writtenOf(group);
-        const shown = x !== undefined && y !== undefined && (!area || inside(x, y, area));
+        const shown = x !== undefined && y !== undefined && (!area || contains(area, x, y));
         if (shown) {
             const transform = `translate(${formatRounded(x)}, ${formatRounded(y)})`;
             if (state.transform !== transform) {

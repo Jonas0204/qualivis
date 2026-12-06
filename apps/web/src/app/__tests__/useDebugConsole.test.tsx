@@ -1,9 +1,9 @@
 import { analyzeProject } from '@qualivis/core';
+import { loadFixture } from '@qualivis/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { countEvent, resetPerfStats } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
 import { doneAnalysis } from '../../test/doneAnalysis';
-import { loadFixture } from '../../test/fixtures';
 import { renderHookWithState } from '../../test/renderWithState';
 import { initial } from '../../test/TestProvider';
 import { type DebugConsole, useDebugConsole } from '../useDebugConsole';

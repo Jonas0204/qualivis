@@ -1,13 +1,12 @@
 import { render, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createStore } from 'jotai';
+import { createStore, type Store } from 'jotai';
 import type { ReactElement, ReactNode } from 'react';
-import type { StateStore } from '../state/stateStore';
 import { type InitialAtomValue, TestProvider } from './TestProvider';
 
-export type StateOptions = { store?: StateStore; initialValues?: readonly InitialAtomValue[] };
+export type StateOptions = { store?: Store; initialValues?: readonly InitialAtomValue[] };
 
-const createWrapper = (store: StateStore, initialValues: readonly InitialAtomValue[]) => {
+const createWrapper = (store: Store, initialValues: readonly InitialAtomValue[]) => {
     const Wrapper = ({ children }: { children: ReactNode }) => (
         <TestProvider store={store} initialValues={initialValues}>
             {children}

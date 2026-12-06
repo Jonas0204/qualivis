@@ -2,12 +2,12 @@
 // snapshots in testdata/snapshots. If a change is intended, update the files with
 // `pnpm test:update`.
 import { type AnalysisResult, analyzeProject, buildViewModel, graphSettings } from '@qualivis/core';
+import { loadFixture, snapshotPath, toSnapshotJson } from '@qualivis/core/testing';
 import { cleanup } from '@testing-library/react';
 import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
 import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { selectViewGraph } from '../../../state/selectViewGraph';
-import { loadFixture, snapshotPath, toSnapshotJson } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
 import { CodeQualityPanel } from '../CodeQualityPanel';
 

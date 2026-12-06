@@ -1,7 +1,6 @@
-import { Provider, type WritableAtom } from 'jotai';
+import { Provider, type Store, type WritableAtom } from 'jotai';
 import { useHydrateAtoms } from 'jotai/utils';
 import type { ReactNode } from 'react';
-import type { StateStore } from '../state/stateStore';
 
 /**
  * Any writable atom. With Jotai 3 and TS 7 `useHydrateAtoms` accepts neither `never[]` nor a Map
@@ -27,7 +26,7 @@ const HydrateAtoms = ({ initialValues, children }: HydrateAtomsProps) => {
 };
 
 type TestProviderProps = {
-    store?: StateStore;
+    store?: Store;
     initialValues?: readonly InitialAtomValue[];
     children: ReactNode;
 };

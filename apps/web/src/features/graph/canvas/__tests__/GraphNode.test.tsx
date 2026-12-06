@@ -1,8 +1,8 @@
 import type { Unit, VisualNode } from '@qualivis/core';
+import { component, fn, visualNode } from '@qualivis/core/testing';
 import type { ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderWithState } from '../../../../test/renderWithState';
-import { component, fn, visualNode } from '../../../../test/units';
 import { GraphNode } from '../GraphNode';
 
 const app = (extra: Parameters<typeof component>[1] = {}) =>

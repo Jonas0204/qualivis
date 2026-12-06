@@ -1,8 +1,8 @@
-import { buildViewModel, graphSettings, type ReactConstraint } from '@qualivis/core';
+import { buildViewModel, graphSettings } from '@qualivis/core';
+import { component, fn } from '@qualivis/core/testing';
 import type { ForceCenter, ForceCollide, ForceLink, ForceManyBody } from 'd3-force';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../../lib/perfStats';
-import { component, fn } from '../../../../test/units';
 import { createForceLayout, type ForceLayoutOptions } from '../forceLayout';
 import { createForceSimulation } from '../forceSolver';
 import type { LayoutEngine, LayoutLink, LayoutNode } from '../types';
@@ -15,10 +15,8 @@ const chain = (count: number): ForceLayoutOptions => {
         const source = nodes[index];
         return source ? [{ source, target }] : [];
     });
-    return { nodes, links, width: 800, height: 600 };
+    return { nodes, links, width: 800, height: 600, constraints: [] };
 };
-
-const flow = (constraints: readonly ReactConstraint[] = []) => ({ constraints });
 
 const chargeOf = (options: ForceLayoutOptions) => {
     const simulation = createForceSimulation(options).stop();
@@ -62,7 +60,8 @@ describe('createForceSimulation', () => {
         const center = simulation.force<ForceCenter<LayoutNode>>('center');
         const collide = simulation.force<ForceCollide<LayoutNode>>('collide');
 
-        expect(chargeOf(options)).toBe(-4000 + 8 * 200);
+        // Half the minimum charge: weaker repulsion, so the flow layout is more compact.
+        expect(chargeOf(options)).toBe(-200);
         expect(link?.distance()(firstLink, 0, options.links)).toBe(100);
         expect([center?.x(), center?.y()]).toEqual([400, 300]);
         expect(collide?.radius()(first, 0, options.nodes)).toBeCloseTo(28.8);
@@ -91,20 +90,9 @@ describe('createForceSimulation', () => {
             Math.hypot((pair[1]?.x ?? 0) - (pair[0]?.x ?? 0), (pair[1]?.y ?? 0) - (pair[0]?.y ?? 0))
         ).toBeGreaterThan(57);
     });
-
-    it('limits the charge to -400 for large graphs', () => {
-        expect(chargeOf(chain(25))).toBe(-400);
-    });
-
-    it('takes half the minimum charge in the flow layout', () => {
-        expect(chargeOf({ ...chain(8), flow: flow() })).toBe(-200);
-    });
 });
 
-describe.each([
-    ['force layout', undefined],
-    ['flow layout', flow()],
-])('createForceLayout, %s', (_name, flowOption) => {
+describe('createForceLayout', () => {
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
         resetPerfStats();
@@ -114,10 +102,8 @@ describe.each([
         vi.restoreAllMocks();
     });
 
-    const layoutOptions = (count: number) => ({ ...chain(count), flow: flowOption });
-
     it('ticks once in the first frame, 300 times in all, and reports the end once', () => {
-        const run = startLayout(layoutOptions(3));
+        const run = startLayout(chain(3));
 
         expect(run.ticks()).toBe(0);
         vi.advanceTimersToNextFrame();
@@ -131,7 +117,7 @@ describe.each([
     });
 
     it('ticks 240 times per second, several times in a frame and once per frame to listeners', () => {
-        const run = startLayout(layoutOptions(3));
+        const run = startLayout(chain(3));
 
         // The fake animation frames come every 16 ms, as on a 60 Hz display.
         vi.advanceTimersByTime(1000);
@@ -148,7 +134,7 @@ describe.each([
             clock += 10;
             return clock;
         });
-        const run = startLayout(layoutOptions(3));
+        const run = startLayout(chain(3));
 
         for (let frame = 0; frame < 10; frame++) {
             vi.advanceTimersToNextFrame();
@@ -159,10 +145,10 @@ describe.each([
     });
 
     it('gives the same positions for the same input', () => {
-        const first = layoutOptions(5);
+        const first = chain(5);
         startLayout(first);
         vi.runAllTimers();
-        const second = layoutOptions(5);
+        const second = chain(5);
         startLayout(second);
         vi.runAllTimers();
 
@@ -170,14 +156,14 @@ describe.each([
     });
 
     it('lays out a graph without nodes', () => {
-        const run = startLayout(layoutOptions(0));
+        const run = startLayout(chain(0));
         vi.runAllTimers();
 
         expect(run.ends()).toBe(1);
     });
 
     it('stops for good, also for dragging', () => {
-        const options = layoutOptions(3);
+        const options = chain(3);
         const run = startLayout(options);
         vi.advanceTimersToNextFrame();
         const [first] = options.nodes;
@@ -195,7 +181,7 @@ describe.each([
     });
 
     it('halts without a further tick and runs again when a node is dragged', () => {
-        const options = layoutOptions(3);
+        const options = chain(3);
         const run = startLayout(options);
         vi.advanceTimersToNextFrame();
         const halted = positions(options.nodes);
@@ -220,7 +206,7 @@ describe.each([
     });
 
     it('keeps restored positions at rest and reports the end without a tick', () => {
-        const options = layoutOptions(3);
+        const options = chain(3);
         for (const [index, each] of options.nodes.entries()) {
             Object.assign(each, { x: index * 100, y: index * 150 });
         }
@@ -237,7 +223,7 @@ describe.each([
     });
 
     it('goes on animating from restored positions', () => {
-        const options = layoutOptions(3);
+        const options = chain(3);
         for (const [index, each] of options.nodes.entries()) {
             Object.assign(each, { x: index * 200, y: index * 150 });
         }
@@ -250,7 +236,7 @@ describe.each([
     });
 
     it('reports ticks only to the listeners that are still there', () => {
-        const engine = createForceLayout(layoutOptions(3));
+        const engine = createForceLayout(chain(3));
         const removed = vi.fn();
         const kept = vi.fn();
         engine.onTick(removed)();
@@ -294,38 +280,19 @@ describe('createForceLayout on a fast display', () => {
 });
 
 describe('createForceLayout dragging', () => {
-    it('pins the dragged node to the pointer and releases it unless pinned', () => {
+    it('pins the dragged node to the pointer and releases it after dragging', () => {
         const options = chain(3);
-        const [first, second] = options.nodes;
-        if (!first || !second) {
+        const [first] = options.nodes;
+        if (!first) {
             throw new Error('chain too short');
         }
         const layout = createForceLayout(options);
 
         layout.drag(first, { x: 10, y: 20 });
         expect([first.fx, first.fy]).toEqual([10, 20]);
-        layout.dragEnd(first, { pin: false });
+        layout.dragEnd(first);
         expect([first.fx, first.fy]).toEqual([null, null]);
 
-        layout.drag(second, { x: 30, y: 40 });
-        layout.dragEnd(second, { pin: true });
-        expect([second.fx, second.fy]).toEqual([30, 40]);
-
-        layout.stop();
-    });
-
-    it('releases a dragged node even with Shift in the flow layout', () => {
-        const options = chain(3);
-        const [first] = options.nodes;
-        if (!first) {
-            throw new Error('chain too short');
-        }
-        const layout = createForceLayout({ ...options, flow: flow() });
-
-        layout.drag(first, { x: 10, y: 20 });
-        layout.dragEnd(first, { pin: true });
-
-        expect([first.fx, first.fy]).toEqual([null, null]);
         layout.stop();
     });
 });
@@ -339,7 +306,7 @@ describe('createForceLayout, flow rules', () => {
     });
 
     it('lets the links flow from top to bottom after every tick', () => {
-        const options = { ...chain(4), flow: flow() };
+        const options = chain(4);
         const run = startLayout(options);
         const check = () => {
             for (const { source, target } of options.links) {
@@ -365,7 +332,7 @@ describe('createForceLayout, flow rules', () => {
                 sizeMetric: graphSettings.defaultSizeMetric,
             }
         );
-        startLayout({ nodes, links, width: 800, height: 600, flow: flow(constraints) });
+        startLayout({ nodes, links, width: 800, height: 600, constraints });
         vi.runAllTimers();
 
         const x = (id: string) => nodes.find(each => each.id === id)?.x ?? Number.NaN;
@@ -381,7 +348,7 @@ describe('createForceLayout, flow rules', () => {
         const users = Array.from({ length: 30 }, (_, index) => node(`u${index}`));
         const nodes = [...users, ...shared];
         const links = users.flatMap(source => shared.map(target => ({ source, target })));
-        const run = startLayout({ nodes, links, width: 800, height: 600, flow: flow() });
+        const run = startLayout({ nodes, links, width: 800, height: 600, constraints: [] });
         vi.runAllTimers();
         const meanY = () => nodes.reduce((sum, each) => sum + (each.y ?? 0), 0) / nodes.length;
         const atRest = meanY();
@@ -392,14 +359,5 @@ describe('createForceLayout, flow rules', () => {
         vi.advanceTimersByTime(2000);
 
         expect(Math.abs(meanY() - atRest)).toBeLessThan(5);
-    });
-
-    it('leaves the plain force layout as it is, without the correction of the flow layout', () => {
-        expect(createForceSimulation(chain(4)).stop().force('drift')).toBeUndefined();
-        expect(
-            createForceSimulation({ ...chain(4), flow: flow() })
-                .stop()
-                .force('drift')
-        ).toBeDefined();
     });
 });

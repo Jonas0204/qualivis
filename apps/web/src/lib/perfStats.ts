@@ -1,7 +1,7 @@
 /**
  * Durations and counts of the work that matters for performance (layout ticks, frames, renders),
  * for the console helper `qualivis.info()` (useDebugConsole). Recording costs one
- * `performance.now()` and an array push, so it stays on in production builds.
+ * `performance.now()` and a write into a fixed buffer, so it stays on in production builds.
  */
 
 import { round } from './round';
@@ -9,7 +9,8 @@ import { round } from './round';
 /** Keeps the last values of a series for the percentiles; count, total and max cover all. */
 const keptValues = 5000;
 
-type Series = { values: number[]; count: number; total: number; max: number };
+/** `values` is a ring buffer: value number `count` goes to `count % keptValues`. */
+type Series = { values: Float64Array; count: number; total: number; max: number };
 
 export type SeriesSummary = {
     count: number;
@@ -32,16 +33,13 @@ const counts = new Map<string, number>();
 export const recordDuration = (name: string, ms: number): void => {
     let entry = series.get(name);
     if (!entry) {
-        entry = { values: [], count: 0, total: 0, max: 0 };
+        entry = { values: new Float64Array(keptValues), count: 0, total: 0, max: 0 };
         series.set(name, entry);
     }
+    entry.values[entry.count % keptValues] = ms;
     entry.count += 1;
     entry.total += ms;
     entry.max = Math.max(entry.max, ms);
-    entry.values.push(ms);
-    if (entry.values.length > keptValues) {
-        entry.values.shift();
-    }
 };
 
 /** Runs `work` and adds its duration to the series `name`. */
@@ -59,11 +57,12 @@ export const countEvent = (name: string): void => {
     counts.set(name, (counts.get(name) ?? 0) + 1);
 };
 
-const percentile = (sorted: readonly number[], share: number): number =>
+const percentile = (sorted: Float64Array, share: number): number =>
     sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * share))] ?? 0;
 
 const summarize = ({ values, count, total, max }: Series): SeriesSummary => {
-    const sorted = [...values].sort((a, b) => a - b);
+    // A typed array sorts by number.
+    const sorted = values.slice(0, Math.min(count, keptValues)).sort();
     return {
         count,
         totalMs: round(total),

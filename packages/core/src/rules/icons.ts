@@ -4,14 +4,10 @@ import { deprecatedMethods } from '../model/specialMethods';
 import { resolveThreshold, thresholdLevel } from './thresholds';
 
 /** Text of an icon with an optional link. */
-export type IconDescription = { text: string; link?: { href: string } };
+type IconDescription = { text: string; link?: { href: string } };
 
 /** An icon of a graph node with its hint text. */
 export type VisualIcon = { icon: string; class: 'warn' | 'error'; description: IconDescription };
-
-/** The description as plain text, with the link as "(see href)". */
-export const describeIconText = (d: IconDescription): string =>
-    d.link ? `${d.text} (see ${d.link.href})` : d.text;
 
 const thresholdTexts = {
     component: {

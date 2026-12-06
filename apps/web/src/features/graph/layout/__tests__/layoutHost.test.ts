@@ -9,6 +9,7 @@ const chain = (count: number, overrides: Partial<Start> = {}): Start => ({
     links: Array.from({ length: count - 1 }, (_, index) => [index, index + 1]),
     width: 800,
     height: 600,
+    constraints: [],
     atRest: false,
     ...overrides,
 });
@@ -132,7 +133,7 @@ describe('createLayoutHost', () => {
         handle(
             chain(3, {
                 links: [[0, 1]],
-                flow: { constraints: [{ left: 1, right: 2 }] },
+                constraints: [{ left: 1, right: 2 }],
             })
         );
         runToRest();
@@ -176,20 +177,9 @@ describe('createLayoutHost', () => {
         // The dragged node is pinned to the pointer.
         expect(xy(replies[0]).slice(0, 2)).toEqual([50, 60]);
 
-        handle({ type: 'dragEnd', node: 0, release: true });
+        handle({ type: 'dragEnd', node: 0 });
         runToRest();
         expect(replies.at(-1)?.type).toBe('end');
         expect(xy(replies.at(-1)).slice(0, 2)).not.toEqual([50, 60]);
-    });
-
-    it('keeps a node pinned that is not released after dragging', () => {
-        const { handle, replies, runToRest } = createHost();
-
-        handle(chain(3));
-        handle({ type: 'drag', node: 1, x: 700, y: 700 });
-        handle({ type: 'dragEnd', node: 1, release: false });
-        runToRest();
-
-        expect(xy(replies.at(-1)).slice(2, 4)).toEqual([700, 700]);
     });
 });

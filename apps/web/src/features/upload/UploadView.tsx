@@ -6,7 +6,6 @@ import { type ChangeEvent, type FocusEvent, useState } from 'react';
 import { errorText } from '../../lib/errorText';
 import { analysisErrorAtom } from '../../state/analysisAtoms';
 import { runAnalysis } from '../analysis/runAnalysis';
-import { logReadError } from './logReadError';
 import { ProjectChoice } from './ProjectChoice';
 import { readInputFiles } from './readInputFiles';
 import { useFileDrop } from './useFileDrop';
@@ -149,7 +148,7 @@ export const UploadView = () => {
     };
 
     const handleReadError = (readError: unknown) => {
-        logReadError(readError);
+        console.error('Reading files failed:', readError);
         setUploadError(`Reading files failed: ${errorText(readError)}`);
     };
 

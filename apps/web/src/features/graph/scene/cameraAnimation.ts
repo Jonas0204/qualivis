@@ -1,3 +1,5 @@
+import { createFrameTask } from '../../../lib/frameTask';
+import { lerp } from '../../../lib/geometry';
 import { interpolateTransform, transformAttribute, type ZoomTransform } from './zoomMath';
 
 /** What zooming changes at the zoom group: transform, label size (px) and link width. */
@@ -9,8 +11,8 @@ export type ZoomFrame = {
 
 export const interpolateFrame = (from: ZoomFrame, to: ZoomFrame, t: number): ZoomFrame => ({
     transform: interpolateTransform(from.transform, to.transform, t),
-    labelFontSize: from.labelFontSize + (to.labelFontSize - from.labelFontSize) * t,
-    linkStrokeWidth: from.linkStrokeWidth + (to.linkStrokeWidth - from.linkStrokeWidth) * t,
+    labelFontSize: lerp(from.labelFontSize, to.labelFontSize, t),
+    linkStrokeWidth: lerp(from.linkStrokeWidth, to.linkStrokeWidth, t),
 });
 
 /**
@@ -30,18 +32,14 @@ export const writeFrame = (group: SVGGElement, frame: ZoomFrame): void => {
  */
 export const animate = (duration: number, step: (t: number) => void): (() => void) => {
     let start: number | undefined;
-    let frame: number | undefined;
-    const next = (now: number) => {
+    const frame = createFrameTask(now => {
         start ??= now;
         const t = Math.min((now - start) / duration, 1);
-        frame = t < 1 ? requestAnimationFrame(next) : undefined;
-        step(t);
-    };
-    frame = requestAnimationFrame(next);
-    return () => {
-        if (frame !== undefined) {
-            cancelAnimationFrame(frame);
-            frame = undefined;
+        if (t < 1) {
+            frame.request();
         }
-    };
+        step(t);
+    });
+    frame.request();
+    return frame.cancel;
 };

@@ -13,10 +13,13 @@ import {
     type ViewModel,
     type VisualNode,
 } from '../src/index';
-import { describeIconText } from '../src/rules/icons';
 import { loadFixture, snapshotPath, toSnapshotJson } from './loadFixture';
 
 const fixtures = ['mini', 'realworld'] as const;
+
+/** The description of an icon as plain text, with the link as "(see href)". */
+const iconText = ({ text, link }: VisualNode['icons'][number]['description']) =>
+    link ? `${text} (see ${link.href})` : text;
 
 const functions = (node: VisualNode) => (node.unit.type === 'component' ? node.unit.functions : []);
 
@@ -35,7 +38,7 @@ const describeView = (graph: Graph, view: View) => {
             icons: (node.icons ?? []).map(icon => ({
                 icon: icon.icon,
                 class: icon.class,
-                text: describeIconText(icon.description),
+                text: iconText(icon.description),
             })),
             ...(view === 'app' && {
                 previews: previewCircles(node.width, functions(node)).map(circle => ({

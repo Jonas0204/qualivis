@@ -1,5 +1,6 @@
 import type { VisualLink } from '@qualivis/core';
-import type { Rect } from '../../../lib/isColliding';
+import { createFrameTask } from '../../../lib/frameTask';
+import type { Rect } from '../../../lib/geometry';
 import { recordDuration, timed } from '../../../lib/perfStats';
 import { runsInWorker } from '../layout/largeGraph';
 import type { LayoutEngine } from '../layout/types';
@@ -35,8 +36,15 @@ export class LayoutRun {
     readonly fading: Fading<VisualLink>;
     private readonly context: RunContext;
     private hasEnded = false;
-    private frame: number | undefined;
-    private headFrame: number | undefined;
+    /** Writes the positions of the latest tick. */
+    private readonly frame = createFrameTask(now => {
+        if (this.lastFrameAt !== undefined) {
+            recordDuration('layout.frameGap', now - this.lastFrameAt);
+        }
+        this.lastFrameAt = now;
+        timed('layout.frameWrite', () => this.write(this.area()));
+    });
+    private readonly headFrame = createFrameTask(() => this.context.links.writeHeads());
     private startedAt = 0;
     private lastFrameAt: number | undefined;
     private unsubscribe: (() => void) | undefined;
@@ -81,11 +89,8 @@ export class LayoutRun {
     stop(): void {
         this.unsubscribe?.();
         this.engine.stop();
-        this.cancelFrame();
-        if (this.headFrame !== undefined) {
-            cancelAnimationFrame(this.headFrame);
-            this.headFrame = undefined;
-        }
+        this.frame.cancel();
+        this.headFrame.cancel();
     }
 
     /**
@@ -93,22 +98,12 @@ export class LayoutRun {
      * with every move, and each write covers all links.
      */
     writeHeadsSoon(): void {
-        this.headFrame ??= requestAnimationFrame(() => {
-            this.headFrame = undefined;
-            this.context.links.writeHeads();
-        });
+        this.headFrame.request();
     }
 
     private tick(): void {
         this.context.running.set(true);
-        this.frame ??= requestAnimationFrame(now => {
-            this.frame = undefined;
-            if (this.lastFrameAt !== undefined) {
-                recordDuration('layout.frameGap', now - this.lastFrameAt);
-            }
-            this.lastFrameAt = now;
-            timed('layout.frameWrite', () => this.write(this.area()));
-        });
+        this.frame.request();
     }
 
     private end(): void {
@@ -117,7 +112,7 @@ export class LayoutRun {
         this.lastFrameAt = undefined;
         // The final positions at once, not in the next frame: what reacts to the end (zoom to
         // fit, the labels) measures the drawn graph.
-        this.cancelFrame();
+        this.frame.cancel();
         if (first) {
             recordDuration('layout.startToEnd', performance.now() - this.startedAt);
         }
@@ -140,12 +135,5 @@ export class LayoutRun {
     private area(): Rect | undefined {
         const { running, sight } = this.context;
         return running.get() && runsInWorker(this.shown.model.nodes) ? sight() : undefined;
-    }
-
-    private cancelFrame(): void {
-        if (this.frame !== undefined) {
-            cancelAnimationFrame(this.frame);
-            this.frame = undefined;
-        }
     }
 }

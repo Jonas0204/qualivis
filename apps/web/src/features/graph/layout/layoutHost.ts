@@ -15,12 +15,12 @@ export type LayoutRequest =
           links: [source: number, target: number][];
           width: number;
           height: number;
-          flow?: { constraints: readonly ReactConstraint[] };
+          constraints: readonly ReactConstraint[];
           /** A view restored at rest: the layout waits, e.g. for dragging. */
           atRest: boolean;
       }
     | { type: 'drag'; node: number; x: number; y: number }
-    | { type: 'dragEnd'; node: number; release: boolean }
+    | { type: 'dragEnd'; node: number }
     | { type: 'halt' }
     /** The page has taken the positions of the last `tick`; the next ones may come. */
     | { type: 'ack' };
@@ -114,8 +114,8 @@ export const createLayoutHost = ({
             const to = nodes[target];
             return from && to ? [{ source: from, target: to }] : [];
         });
-        const { width, height, flow } = request;
-        solver = createForceSolver({ nodes, links, width, height, flow, gridCollide: true });
+        const { width, height, constraints } = request;
+        solver = createForceSolver({ nodes, links, width, height, constraints, gridCollide: true });
         if (request.atRest) {
             solver.freeze();
         } else {
@@ -153,7 +153,7 @@ export const createLayoutHost = ({
             case 'dragEnd': {
                 const node = nodes[request.node];
                 if (node) {
-                    solver.release(node, request.release);
+                    solver.release(node);
                 }
                 break;
             }

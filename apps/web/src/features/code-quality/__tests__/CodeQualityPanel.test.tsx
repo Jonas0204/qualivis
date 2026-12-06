@@ -1,13 +1,12 @@
 import { analyzeProject, metricIds, type Unit } from '@qualivis/core';
+import { component, fn, loadFixture, metrics } from '@qualivis/core/testing';
 import { act, fireEvent } from '@testing-library/react';
 import { createStore } from 'jotai';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { analysisAtom } from '../../../state/analysisAtoms';
 import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { doneAnalysis } from '../../../test/doneAnalysis';
-import { loadFixture } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
-import { component, fn, metrics } from '../../../test/units';
 import { CodeQualityPanel } from '../CodeQualityPanel';
 import { metricExplanations } from '../metricExplanations';
 

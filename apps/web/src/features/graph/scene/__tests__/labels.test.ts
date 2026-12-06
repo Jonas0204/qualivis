@@ -1,6 +1,6 @@
 import type { VisualNode } from '@qualivis/core';
+import { visualNode } from '@qualivis/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { visualNode } from '../../../../test/units';
 import { LabelScheduler } from '../labels';
 
 const svgElement = (name: string) => document.createElementNS('http://www.w3.org/2000/svg', name);

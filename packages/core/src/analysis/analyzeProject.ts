@@ -3,7 +3,6 @@ import { buildResult } from './buildResult';
 import { analyzeModules } from './escomplex';
 import type { EscomplexReport } from './escomplexReport';
 import { generateAppGraph } from './generateAppGraph';
-import { hasSingleComponent } from './hasSingleComponent';
 import { isComponentFile } from './isComponentFile';
 import { parse } from './parser';
 import { sortFiles } from './sortFiles';
@@ -22,6 +21,15 @@ export type AnalyzeAsyncOptions = {
     onProgress?: (percent: number) => void;
     /** An AbortSignal: once aborted, the analysis stops at the next file and rejects. */
     signal?: { readonly aborted: boolean };
+};
+
+/**
+ * True if the project has exactly one file with exactly one component; the app graph is then
+ * skipped.
+ */
+const hasSingleComponent = (fileMap: FileMap): boolean => {
+    const [file, ...others] = Object.values(fileMap);
+    return others.length === 0 && Object.keys(file?.components ?? {}).length === 1;
 };
 
 /**

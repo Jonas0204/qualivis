@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isColliding, type Rect } from '../isColliding';
+import { contains, isColliding, lerp, type Rect } from '../geometry';
 
 const rect = (x: number, y: number, width = 10, height = 10): Rect => ({ x, y, width, height });
 
@@ -25,5 +25,21 @@ describe('isColliding', () => {
 
     it('is false for empty rectangles, as hidden elements measure', () => {
         expect(isColliding(rect(0, 0, 0, 0), rect(0, 0, 0, 0))).toBe(false);
+    });
+});
+
+describe('contains', () => {
+    it('is true for points in the area and on its border, false outside', () => {
+        const area = rect(0, 0);
+        expect(contains(area, 5, 5)).toBe(true);
+        expect(contains(area, 0, 10)).toBe(true);
+        expect(contains(area, 10.1, 5)).toBe(false);
+        expect(contains(area, 5, -0.1)).toBe(false);
+    });
+});
+
+describe('lerp', () => {
+    it('goes from the start to the end', () => {
+        expect([0, 0.25, 1].map(t => lerp(2, 6, t))).toEqual([2, 3, 6]);
     });
 });

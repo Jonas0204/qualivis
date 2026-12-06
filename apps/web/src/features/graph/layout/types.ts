@@ -35,8 +35,8 @@ export type LayoutSolver = {
     atRest(): boolean;
     /** Holds a node at a position while it is dragged; the first hold wakes the layout up. */
     hold(node: LayoutNode, x: number, y: number): void;
-    /** Ends dragging; `free` lets the node move again, otherwise it stays pinned. */
-    release(node: LayoutNode, free: boolean): void;
+    /** Ends dragging; the node moves freely again. */
+    release(node: LayoutNode): void;
     /** Comes to rest at once, without a further tick; holding wakes it up again. */
     freeze(): void;
 };
@@ -56,5 +56,5 @@ export type LayoutEngine = {
     onTick(listener: () => void): () => void;
     onEnd(listener: () => void): () => void;
     drag(node: LayoutNode, position: { x: number; y: number }): void;
-    dragEnd(node: LayoutNode, options: { pin: boolean }): void;
+    dragEnd(node: LayoutNode): void;
 };

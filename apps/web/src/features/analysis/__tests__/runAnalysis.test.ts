@@ -6,14 +6,13 @@ import {
     type ProjectFiles,
     type SourceFile,
 } from '@qualivis/core';
+import { component, loadFixture } from '@qualivis/core/testing';
 import { createStore } from 'jotai';
 import { describe, expect, it, vi } from 'vitest';
 import { type AnalysisState, analysisAtom, analysisStatus } from '../../../state/analysisAtoms';
 import { componentIdAtom } from '../../../state/componentIdAtom';
 import { selectedUnitsAtom, selectUnitAtom } from '../../../state/selectionAtoms';
 import { viewModeAtom } from '../../../state/viewAtoms';
-import { loadFixture } from '../../../test/fixtures';
-import { component } from '../../../test/units';
 import { runAnalysis } from '../runAnalysis';
 
 const files: SourceFile[] = [{ path: '/app/src/App.js', code: 'export default () => null;' }];

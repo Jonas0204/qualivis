@@ -1,7 +1,7 @@
 import { forceSimulation } from 'd3-force';
+import { createFrameTask } from '../../../lib/frameTask';
 import { recordDuration } from '../../../lib/perfStats';
 import type { ForceLayoutOptions } from './forceLayout';
-import { freedAfterDrag } from './forceSolver';
 import type { LayoutReply, LayoutRequest } from './layoutHost';
 import { createLayoutListeners } from './layoutListeners';
 import type { LayoutEngine, LayoutNode } from './types';
@@ -40,14 +40,15 @@ export const createWorkerLayout = (
     options: ForceLayoutOptions,
     startWorker: () => LayoutWorker = startLayoutWorker
 ): LayoutEngine => {
-    const { nodes, flow, restore } = options;
+    const { nodes, restore } = options;
     // The start positions of d3, at once: the graph is drawn before the worker answers.
     forceSimulation(nodes).stop();
     const indexOf = new Map(nodes.map((node, index) => [node, index]));
     const { notify, ...listeners } = createLayoutListeners();
     let worker: LayoutWorker | undefined = startWorker();
     let atRest = false;
-    let ackFrame: number | undefined;
+    // The next positions come when this frame is drawn: at most one message per frame.
+    const ack = createFrameTask(() => worker?.postMessage({ type: 'ack' }));
 
     const take = ({ type, positions, tickMs }: LayoutReply) => {
         nodes.forEach((node, index) => {
@@ -63,11 +64,7 @@ export const createWorkerLayout = (
             notify('end');
             return;
         }
-        // The next positions come when this frame is drawn: at most one message per frame.
-        ackFrame ??= requestAnimationFrame(() => {
-            ackFrame = undefined;
-            worker?.postMessage({ type: 'ack' });
-        });
+        ack.request();
     };
     worker.onmessage = event => {
         if (worker) {
@@ -110,7 +107,7 @@ export const createWorkerLayout = (
                 }),
                 width: options.width,
                 height: options.height,
-                flow,
+                constraints: options.constraints,
                 atRest,
             });
             // A layout restored at rest ends at once, as on the main thread.
@@ -122,10 +119,7 @@ export const createWorkerLayout = (
         stop: () => {
             worker?.terminate();
             worker = undefined;
-            if (ackFrame !== undefined) {
-                cancelAnimationFrame(ackFrame);
-                ackFrame = undefined;
-            }
+            ack.cancel();
             listeners.clear();
         },
         // The worker answers with the end.
@@ -146,17 +140,14 @@ export const createWorkerLayout = (
             node.fy = y;
             worker?.postMessage({ type: 'drag', node: index, x, y });
         },
-        dragEnd: (node, { pin }) => {
+        dragEnd: node => {
             const index = nodeIndex(node);
             if (index === undefined) {
                 return;
             }
-            const release = freedAfterDrag(pin, flow);
-            if (release) {
-                node.fx = null;
-                node.fy = null;
-            }
-            worker?.postMessage({ type: 'dragEnd', node: index, release });
+            node.fx = null;
+            node.fy = null;
+            worker?.postMessage({ type: 'dragEnd', node: index });
         },
     };
 };

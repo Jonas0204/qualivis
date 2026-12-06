@@ -18,10 +18,10 @@ export type ForceSolverOptions = {
     width: number;
     height: number;
     /**
-     * The flow rules (flow.ts) with the order of the React methods in a component view (core
-     * `reactConstraints`, empty in the app view). The app always sets it.
+     * The order of the React methods in a component view for the flow rules (flow.ts); core
+     * `reactConstraints`, empty in the app view.
      */
-    flow?: { constraints: readonly ReactConstraint[] };
+    constraints: readonly ReactConstraint[];
     /** The collision force with a grid (gridCollide.ts) instead of d3's: for large graphs. */
     gridCollide?: boolean;
 };
@@ -62,13 +62,10 @@ export const createForceSimulation = ({
     links,
     width,
     height,
-    flow,
     gridCollide = false,
 }: ForceSolverOptions): Simulation<LayoutNode, LayoutLink> => {
     // Half of minChargeForce: weaker repulsion, so the flow layout is more compact.
-    const charge = flow
-        ? graphSettings.minChargeForce / 2
-        : Math.min(-4000 + nodes.length * 200, graphSettings.minChargeForce);
+    const charge = graphSettings.minChargeForce / 2;
     const collisionRadius = (node: LayoutNode) => (node.width / 2) * 1.2;
 
     const simulation = forceSimulation(nodes)
@@ -86,33 +83,27 @@ export const createForceSimulation = ({
                 : forceCollide<LayoutNode>().radius(collisionRadius)
         );
     // After the other forces, so that it takes out what they added in this tick.
-    return flow ? simulation.force('drift', forceNoDrift(nodes)) : simulation;
+    return simulation.force('drift', forceNoDrift(nodes));
 };
 
 /**
- * Whether a dragged node is free again when the pointer lets go: unless Shift pinned it. Known
- * quirk: in the flow layout Shift does not pin the node.
- */
-export const freedAfterDrag = (pin: boolean, flow: ForceSolverOptions['flow']): boolean =>
-    !pin || flow !== undefined;
-
-/**
- * The force layout with dragging; with `flow` the flow rules correct the positions after every
- * tick. "At rest" is d3's alpha below
- * its minimum.
+ * The force layout with dragging; the flow rules correct the positions after every tick. "At
+ * rest" is d3's alpha below its minimum. A dragged node is free again when the pointer lets go.
  */
 export const createForceSolver = (options: ForceSolverOptions): LayoutSolver => {
     const simulation = createForceSimulation(options).stop();
-    const { flow } = options;
-    const applyRules =
-        flow &&
-        createFlowRules(options.nodes, options.links, flow.constraints, graphSettings.nodeGap);
+    const applyRules = createFlowRules(
+        options.nodes,
+        options.links,
+        options.constraints,
+        graphSettings.nodeGap
+    );
     let holding = false;
 
     return {
         tick: () => {
             simulation.tick();
-            applyRules?.();
+            applyRules();
         },
         atRest: () => simulation.alpha() < simulation.alphaMin(),
         // There is no start event: the simulation reheats on the first move.
@@ -124,12 +115,10 @@ export const createForceSolver = (options: ForceSolverOptions): LayoutSolver => 
             node.fx = x;
             node.fy = y;
         },
-        release: (node, free) => {
+        release: node => {
             simulation.alphaTarget(0);
-            if (free) {
-                node.fx = null;
-                node.fy = null;
-            }
+            node.fx = null;
+            node.fy = null;
             holding = false;
         },
         // Alpha 0, as after a normal end, so that dragging heats the simulation up the same way.

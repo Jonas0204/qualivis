@@ -1,6 +1,6 @@
 import type { VisualNode } from '@qualivis/core';
+import { visualNode } from '@qualivis/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { visualNode } from '../../../../test/units';
 import { writeNodeFade, writeNodePositions } from '../nodeWriters';
 
 const svgElement = <K extends keyof SVGElementTagNameMap>(name: K) =>

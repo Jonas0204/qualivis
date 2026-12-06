@@ -17,6 +17,22 @@ describe('perfStats', () => {
         });
     });
 
+    it('takes the percentiles from the last 5000 durations, count, total and max from all', () => {
+        recordDuration('tick', 1000);
+        for (let index = 0; index < 5000; index++) {
+            recordDuration('tick', 1);
+        }
+
+        expect(perfSnapshot().durations.tick).toEqual({
+            count: 5001,
+            totalMs: 6000,
+            meanMs: 1.2,
+            p50Ms: 1,
+            p95Ms: 1,
+            maxMs: 1000,
+        });
+    });
+
     it('times work, also when it throws, and counts events', () => {
         vi.spyOn(performance, 'now').mockReturnValueOnce(1).mockReturnValueOnce(3.5);
         expect(timed('work', () => 'done')).toBe('done');

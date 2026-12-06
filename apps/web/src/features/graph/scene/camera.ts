@@ -1,5 +1,5 @@
 import { graphSettings } from '@qualivis/core';
-import type { Rect } from '../../../lib/isColliding';
+import type { Rect } from '../../../lib/geometry';
 import { animate, interpolateFrame, writeFrame, type ZoomFrame } from './cameraAnimation';
 import { bindGestures } from './gestures';
 import { createStore } from './store';

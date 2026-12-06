@@ -1,6 +1,6 @@
 import type { VisualNode } from '@qualivis/core';
 import { debounce } from '../../../lib/debounce';
-import type { Rect } from '../../../lib/isColliding';
+import type { Rect } from '../../../lib/geometry';
 import { timed } from '../../../lib/perfStats';
 import { hiddenLabels, type LabelRect } from './labelCollision';
 import { forEachNodeGroup, labelOf } from './sceneIndex';

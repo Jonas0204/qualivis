@@ -1,5 +1,5 @@
 import { graphSettings, type View, type VisualLink } from '@qualivis/core';
-import type { Rect } from '../../../lib/isColliding';
+import type { Rect } from '../../../lib/geometry';
 import { fadedOpacity } from './fade';
 import {
     bundleLinks,
