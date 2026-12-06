@@ -1,7 +1,13 @@
+import { css } from '@emotion/css';
 import type { WorkspacePackage } from '@qualivis/core';
-import { Button, Card, Field, Select } from 'common-components';
+import { QualiButton, QualiCard, QualiField, QualiSelect } from '@qualivis/qualicomps';
 import { useState } from 'react';
-import styles from './ProjectChoice.module.css';
+
+const cardStyle = css`
+    /* As wide as the upload card. */
+    width: 100%;
+    max-width: 640px;
+`;
 
 type ProjectChoiceProps = {
     candidates: readonly WorkspacePackage[];
@@ -22,34 +28,34 @@ export const ProjectChoice = ({ candidates, onAnalyze, onCancel }: ProjectChoice
     ];
 
     return (
-        <Card
-            className={styles.card}
+        <QualiCard
+            className={cardStyle}
             title="Which folder is the app?"
             description="Only the files the app uses are analysed."
             footer={
                 <>
-                    <Button variant="outline" onClick={onCancel}>
+                    <QualiButton variant="outline" onClick={onCancel}>
                         Cancel
-                    </Button>
-                    <Button
+                    </QualiButton>
+                    <QualiButton
                         variant="primary"
                         onClick={() => onAnalyze(appDir === '' ? undefined : appDir)}
                     >
                         Analyze
-                    </Button>
+                    </QualiButton>
                 </>
             }
         >
-            <Field label="App folder">
+            <QualiField label="App folder">
                 {props => (
-                    <Select
+                    <QualiSelect
                         {...props}
                         value={appDir}
                         options={options}
                         onChange={event => setAppDir(event.currentTarget.value)}
                     />
                 )}
-            </Field>
-        </Card>
+            </QualiField>
+        </QualiCard>
     );
 };

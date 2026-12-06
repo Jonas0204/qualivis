@@ -1,10 +1,11 @@
 import type { VisualNode } from '@qualivis/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { visualNode } from '../../../../test/units';
 import { LabelScheduler } from '../labels';
 
 const svgElement = (name: string) => document.createElementNS('http://www.w3.org/2000/svg', name);
 
-const node = (id: string): VisualNode => ({ id, width: 20, height: 20, warn: false, error: false });
+const node = (id: string): VisualNode => visualNode(id);
 
 /** Three node groups with a label each, as GraphNode draws them. */
 const setup = (xs = [0, 10, 100]) => {
@@ -74,17 +75,12 @@ describe('LabelScheduler', () => {
         expect(changes).toHaveBeenCalledTimes(1);
     });
 
-    it('shows all labels on a reset and hides none while switched off', () => {
+    it('shows all labels on a reset', () => {
         const { scheduler } = setup();
         scheduler.schedule();
         vi.runAllTimers();
 
         scheduler.reset();
-        expect(scheduler.hidden.get().size).toBe(0);
-
-        scheduler.configure(false);
-        scheduler.schedule();
-        vi.runAllTimers();
         expect(scheduler.hidden.get().size).toBe(0);
     });
 });

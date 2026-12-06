@@ -2,7 +2,7 @@ import { Provider } from 'jotai';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
-import 'common-components/theme.css';
+import '@qualivis/qualicomps/theme.css';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/global.css';

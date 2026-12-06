@@ -1,7 +1,5 @@
 import * as t from '@babel/types';
-import type { Component, Import } from '../model/fileMap';
-import type { Graph } from '../model/graph';
-import { findReportWithGraph } from './findReport';
+import type { RawComponent as Component, RawGraph as Graph, Import } from './traversalTypes';
 import {
   addInnerFunctionToGraph,
   addThisExpressionLink,
@@ -16,7 +14,7 @@ import {
   pushUniqueDependencies
 } from './traverseHelper';
 
-export function traverseClassComponent(componentPath, name, fileName, asts, fullReport): Component {
+export function traverseClassComponent(componentPath, name, fileName, asts): Component {
   const graph: Graph = {
     nodes: [],
     links: []
@@ -110,18 +108,14 @@ export function traverseClassComponent(componentPath, name, fileName, asts, full
   componentPath.traverse(classComponentTraverse, { name });
   postProcessing(graph, aliases);
 
-  const componentReport = findReportWithGraph(graph, fullReport, fileName, name);
-  const report = componentReport.aggregate ? componentReport.aggregate : componentReport;
-
-  report.sloc.jsx = linesJSX;
-  report.maxJsxNesting = maxJSXNesting;
-
   return {
     graph,
     dependencies,
     extends: superClass,
     lineStart,
     lineEnd,
+    jsxLoc: linesJSX,
+    jsxDepth: maxJSXNesting,
     kind: 'ClassComponent'
   };
 }

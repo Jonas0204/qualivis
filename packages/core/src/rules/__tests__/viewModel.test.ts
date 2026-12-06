@@ -1,33 +1,19 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Graph, Node } from '../../model/graph';
-import type { MetricReport } from '../../model/report';
+import { describe, expect, it, vi } from 'vitest';
+import { component, fn, metrics } from '../../../test/units';
+import type { Graph, Link } from '../../model/analysis';
 import { computeClusters } from '../cluster';
 import type { VisualOptions } from '../nodeVisuals';
 import { buildViewModel } from '../viewModel';
 
 vi.mock('../cluster', { spy: true });
 
-const report = (physical: number): MetricReport => ({
-    cyclomatic: 1,
-    paramCount: 0,
-    maxJsxNesting: 1,
-    sloc: { physical, logical: 5, jsx: 2 },
-    halstead: { difficulty: 1, bugs: 0.01 },
-});
-
-const fn = (id: string): Node => ({ id, type: 'innerFunction', report: report(10) });
-
-const componentView: VisualOptions = {
-    view: 'component',
-    sizeMetric: 'sloc.physical',
-    nodeSizesBasedOnMetrics: true,
-};
+const componentView: VisualOptions = { view: 'component', sizeMetric: 'loc' };
 const appView: VisualOptions = { ...componentView, view: 'app' };
 
 /** A class component with React methods and two separate pairs of helper functions. */
 const componentGraph = (): Graph => ({
     nodes: [
-        { id: 'App', type: 'component', kind: 'ClassComponent', report: report(100) },
+        component('App', { kind: 'ClassComponent', metrics: metrics({ loc: 100 }) }),
         fn('render'),
         fn('constructor'),
         fn('componentDidMount'),
@@ -43,39 +29,27 @@ const componentGraph = (): Graph => ({
     ],
 });
 
-const appGraph = (): Graph => ({
+const appGraph = (links: Link[] = []): Graph => ({
     nodes: [
-        {
-            id: '/p/App.js#App',
-            type: 'component',
-            report: report(100),
-            functions: [fn('render')],
-        },
-        { id: '/p/Header.js#Header', type: 'component', report: report(50) },
+        component('/p/App.js#App', { metrics: metrics({ loc: 100 }), functions: [fn('render')] }),
+        component('/p/Header.js#Header', { metrics: metrics({ loc: 50 }), extends: true }),
     ],
-    links: [{ source: '/p/App.js#App', target: '/p/Header.js#Header' }],
+    links: [{ source: '/p/App.js#App', target: '/p/Header.js#Header' }, ...links],
 });
 
 const byId = <T extends { id: string }>(nodes: readonly T[], id: string): T | undefined =>
     nodes.find(node => node.id === id);
 
 describe('buildViewModel', () => {
-    // Missing link ends are logged; keep the test output clean.
-    beforeEach(() => {
-        vi.spyOn(console, 'error').mockImplementation(() => {});
-    });
-    afterEach(() => {
-        vi.restoreAllMocks();
-    });
-
-    it('works on a copy and leaves the graph unchanged', () => {
+    it('makes new nodes that point to the units and leaves the graph unchanged', () => {
         const graph = componentGraph();
         const before = JSON.stringify(graph);
 
         const model = buildViewModel(graph, componentView);
 
         expect(JSON.stringify(graph)).toBe(before);
-        expect(model.nodes[0]).not.toBe(graph.nodes[0]);
+        expect(model.nodes.map(node => node.unit)).toEqual(graph.nodes);
+        expect(model.nodes[0]?.unit).toBe(graph.nodes[0]);
         expect(model.nodes.map(node => node.id)).toEqual(graph.nodes.map(node => node.id));
     });
 
@@ -98,8 +72,15 @@ describe('buildViewModel', () => {
         // sqrt((16000 / 200) * 100 / π) for a component with 100 lines (threshold 200).
         expect(app?.width).toBeCloseTo(Math.sqrt(8000 / Math.PI), 12);
         expect(app?.height).toBe(app?.width);
-        expect(app?.warn).toBe(false);
-        expect(app?.error).toBe(false);
+    });
+
+    it('gives each node the icons of its unit', () => {
+        const model = buildViewModel(appGraph(), appView);
+
+        expect(byId(model.nodes, '/p/App.js#App')?.icons).toEqual([]);
+        expect(byId(model.nodes, '/p/Header.js#Header')?.icons.map(icon => icon.icon)).toEqual([
+            'device_hub',
+        ]);
     });
 
     it('clusters only the functions of a component view', () => {
@@ -131,24 +112,21 @@ describe('buildViewModel', () => {
         const app = byId(model.nodes, '/p/App.js#App');
 
         expect(app?.width).toBeCloseTo(Math.sqrt(8000 / Math.PI) + 14, 12);
-        expect(app?.functions?.map(node => node.id)).toEqual(['render']);
+        expect(app?.unit.type === 'component' && app.unit.functions.map(f => f.id)).toEqual([
+            'render',
+        ]);
         expect(model.nodes.every(node => node.cluster === undefined)).toBe(true);
         expect(model.hasCluster).toBe(false);
         expect(model.constraints).toEqual([]);
         expect(computeClusters).not.toHaveBeenCalled();
     });
 
-    it('leaves out a link with a missing end and logs it', () => {
-        const graph = appGraph();
-        graph.links.push(
+    it('leaves out a link with a missing end', () => {
+        const graph = appGraph([
             { source: '/p/App.js#App', target: 'missing' },
-            { source: 'gone', target: '/p/Header.js#Header' }
-        );
+            { source: 'gone', target: '/p/Header.js#Header' },
+        ]);
 
-        const model = buildViewModel(graph, appView);
-
-        expect(model.links).toHaveLength(1);
-        expect(console.error).toHaveBeenCalledWith('Did not find link target in nodes:', 'missing');
-        expect(console.error).toHaveBeenCalledWith('Did not find link source in nodes:', 'gone');
+        expect(buildViewModel(graph, appView).links).toHaveLength(1);
     });
 });

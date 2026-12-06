@@ -1,14 +1,9 @@
-import type {
-    LayoutFactory,
-    LayoutKey,
-    LayoutOptions,
-} from '../features/graph/layout/createLayout';
+import type { LayoutFactory, LayoutOptions } from '../features/graph/layout/createLayout';
 import { createLayoutListeners } from '../features/graph/layout/layoutListeners';
 import type { LayoutEngine, LayoutNode } from '../features/graph/layout/types';
 
 /** A layout engine that ticks and ends when the test says so. */
 export type FakeEngine = LayoutEngine & {
-    method: LayoutKey;
     options: LayoutOptions;
     /** Moves the nodes and reports a tick, like a step of the layout. */
     tick: (move?: (node: LayoutNode, index: number) => void) => void;
@@ -32,7 +27,7 @@ type FakeLayoutOptions = {
  */
 export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
     const engines: FakeEngine[] = [];
-    const createLayout: LayoutFactory = (method, options) => {
+    const createLayout: LayoutFactory = options => {
         const { notify, onTick, onEnd } = createLayoutListeners();
         options.nodes.forEach((node, index) => {
             node.x ??= index * 100;
@@ -44,7 +39,6 @@ export const fakeLayout = ({ endOnStart = false }: FakeLayoutOptions = {}) => {
         const drags: string[] = [];
         const end = () => notify('end');
         const engine: FakeEngine = {
-            method,
             options,
             get started() {
                 return started;

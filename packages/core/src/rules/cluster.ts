@@ -1,13 +1,13 @@
 import { jLouvain } from 'jlouvain';
-import type { Node } from '../model/graph';
 
 export type ClusterResult = { clusters: Record<string, number | undefined>; hasCluster: boolean };
 
 /** The fields of a node the clustering reads. */
-type ClusterNode = Pick<Node, 'id' | 'type'>;
+type ClusterNode = { id: string; unit: { type: 'component' | 'innerFunction' } };
 
 /** Components and render functions do not take part in the clustering. */
-const takesPart = (node: ClusterNode): boolean => node.type !== 'component' && node.id !== 'render';
+const takesPart = (node: ClusterNode): boolean =>
+    node.unit.type !== 'component' && node.id !== 'render';
 
 /** jLouvain keeps its communities in an object; `constructor` would hit Object.prototype. */
 const louvainId = (id: string): string => (id === 'constructor' ? '_constructor' : id);

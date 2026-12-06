@@ -38,20 +38,20 @@ describe('UploadView', () => {
 
         expect(container.firstChild).toMatchInlineSnapshot(`
           <div
-            style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; padding: 16px;"
+            class="css-67tk9t"
           >
             <label
-              style="position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: 100%; max-width: 640px; max-height: 400px; border-width: 2px; border-style: dashed; border-color: var(--colorBorderStrong); border-radius: var(--radiusLarge); background-color: var(--colorSurface); color: var(--colorTextMuted); cursor: pointer; text-align: center; user-select: none; transition: transform 150ms ease-out;"
+              class="css-141vp23"
             >
               <span
                 aria-hidden="true"
-                class="cc-icon"
+                class="qc-icon css-1lyiklk"
                 style="font-size: 104px;"
               >
                 note_add
               </span>
               <span
-                style="font-size: 20px; margin-top: 24px;"
+                class="css-5qri9h"
               >
                 Drag and drop 
                 <br />
@@ -60,8 +60,8 @@ describe('UploadView', () => {
                 browse a folder
               </span>
               <input
+                class="css-7s6mwn"
                 multiple=""
-                style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;"
                 type="file"
                 webkitdirectory=""
               />
@@ -181,12 +181,12 @@ describe('UploadView', () => {
         const { card } = drawUpload();
 
         fireEvent.pointerEnter(card);
-        expect(card.style.transform).toBe('scale(1.05)');
+        expect(card.hasAttribute('data-highlighted')).toBe(true);
         fireEvent.pointerLeave(card);
-        expect(card.style.transform).toBe('');
+        expect(card.hasAttribute('data-highlighted')).toBe(false);
 
         fireEvent.dragEnter(card);
-        expect(card.style.transform).toBe('scale(1.05)');
+        expect(card.hasAttribute('data-highlighted')).toBe(true);
     });
 
     it('reaches the folder selection with the keyboard and marks the card while focused', async () => {
@@ -194,9 +194,9 @@ describe('UploadView', () => {
 
         await user.tab();
         expect(document.activeElement).toBe(input);
-        expect(card.style.transform).toBe('scale(1.05)');
+        expect(card.hasAttribute('data-highlighted')).toBe(true);
 
         await user.tab();
-        expect(card.style.transform).toBe('');
+        expect(card.hasAttribute('data-highlighted')).toBe(false);
     });
 });

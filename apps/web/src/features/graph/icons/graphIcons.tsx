@@ -1,4 +1,4 @@
-import type { IconSet } from 'common-components';
+import type { IconSet } from '@qualivis/qualicomps';
 import { NodeShape } from '../canvas/NodeShape';
 import { FunctionIcon } from './FunctionIcon';
 import { LinkIcon } from './LinkIcon';
@@ -7,7 +7,7 @@ import { LinkIcon } from './LinkIcon';
 const viewBox = '-13 -13 26 26';
 
 /**
- * The symbols of the graph as own icons for the Icon of common-components (IconProvider). The names
+ * The symbols of the graph as own icons for the QualiIcon of qualicomps (QualiIconProvider). The names
  * start with `graph_`, so that they never cover a Material icon (Material has `link`). `_preview` is
  * the form of the app view, where inner functions are small preview circles. The symbols use the
  * defs of the graph (GraphDefsContext).

@@ -1,15 +1,12 @@
-import { graphSettings, previewCircles, previewDots, type VisualNode } from '@qualivis/core';
+import { type FunctionUnit, graphSettings, previewCircles, previewDots } from '@qualivis/core';
 import { PreviewShape, previewDotsStyle } from './NodeShape';
 
-type PreviewCirclesProps = { node: VisualNode };
+type PreviewCirclesProps = { width: number; functions: readonly FunctionUnit[] };
 
 /** The functions of an app view node as small circles around it, and "..." where they no longer fit. */
-export const PreviewCircles = ({ node }: PreviewCirclesProps) => {
-    const functions = node.functions ?? [];
-    const circles = previewCircles(node.width, functions);
-    const dots = previewDots(node.width, functions);
-    // The "..." sits at the first hidden circle and takes the colours of its function.
-    const dotsType = functions[circles.findIndex(circle => circle.hidden)]?.type;
+export const PreviewCircles = ({ width, functions }: PreviewCirclesProps) => {
+    const circles = previewCircles(width, functions);
+    const dots = previewDots(width, functions);
 
     return (
         <>
@@ -36,7 +33,7 @@ export const PreviewCircles = ({ node }: PreviewCirclesProps) => {
                 );
             })}
             {dots && (
-                <text x={dots.x} y={dots.y} opacity={0.5} style={previewDotsStyle(dotsType)}>
+                <text x={dots.x} y={dots.y} opacity={0.5} className={previewDotsStyle}>
                     ...
                 </text>
             )}

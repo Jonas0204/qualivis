@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { qualityMetrics, sizeConstant, warningThreshold } from '../qualityMetrics';
-import { defaultSettings } from '../settings';
 import { reactMethods } from '../specialMethods';
 
 describe('qualityMetrics', () => {
     it('lists the seven metrics in their order (drives icon and panel order)', () => {
         expect(Object.keys(qualityMetrics)).toEqual([
-            'sloc.physical',
-            'sloc.jsx',
-            'maxJsxNesting',
+            'loc',
+            'jsxLoc',
+            'jsxDepth',
             'cyclomatic',
-            'halstead.difficulty',
-            'halstead.bugs',
-            'paramCount',
+            'halsteadDifficulty',
+            'halsteadBugs',
+            'params',
         ]);
     });
 
@@ -27,21 +26,5 @@ describe('reactMethods', () => {
         expect(reactMethods[0]).toBe('constructor');
         expect(reactMethods.at(-1)).toBe('render');
         expect(reactMethods).toHaveLength(16);
-    });
-});
-
-describe('defaultSettings', () => {
-    it('has the default settings', () => {
-        expect(defaultSettings).toEqual({
-            flowLayout: true,
-            hideOverlappingLabels: true,
-            fade: true,
-            highlightIndirectNodes: true,
-            currentSizeMetricErrorHighlighting: false,
-            autoZoom: true,
-            nodeSizesBasedOnMetrics: true,
-            text: true,
-            fullScreen: false,
-        });
     });
 });

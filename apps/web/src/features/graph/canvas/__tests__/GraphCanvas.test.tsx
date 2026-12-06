@@ -1,27 +1,20 @@
-import type { VisualNode } from '@qualivis/core';
+import type { Unit, VisualNode } from '@qualivis/core';
 import { act } from '@testing-library/react';
+import { createStore as createStateStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
-import type { NodeSelection } from '../../../../state/selection';
-import { selectionAtom } from '../../../../state/selectionAtoms';
+import { selectUnitAtom } from '../../../../state/selectionAtoms';
 import { renderWithState } from '../../../../test/renderWithState';
 import { svgMarkup } from '../../../../test/svgSnapshot';
-import { initial } from '../../../../test/TestProvider';
+import { component, fn, visualNode } from '../../../../test/units';
 import { createStore } from '../../scene/store';
 import { GraphCanvas } from '../GraphCanvas';
 
-const placed = (id: string, extra: Partial<VisualNode> = {}): VisualNode => ({
-    id,
-    width: 48,
-    height: 48,
-    warn: false,
-    error: false,
-    type: 'component',
-    ...extra,
-});
+const placed = (unit: Unit, extra: Partial<VisualNode> = {}): VisualNode =>
+    visualNode(unit.id, { width: 48, height: 48, ...extra }, unit);
 
 const nodes = [
-    placed('/app/src/App.js#App', { label: 'App', kind: 'ClassComponent' }),
-    placed('/app/src/Footer.js#Footer'),
+    placed(component('/app/src/App.js#App', { label: 'App', kind: 'ClassComponent' })),
+    placed(component('/app/src/Footer.js#Footer')),
 ];
 
 /** A scene that binds nothing: the canvas draws only the structure. */
@@ -37,31 +30,30 @@ const draw = ({
     scene = sceneStub(),
     shown = nodes,
     showCluster = false,
-    selected = null,
+    selected,
 }: {
     scene?: ReturnType<typeof sceneStub>;
     shown?: VisualNode[];
     showCluster?: boolean;
-    selected?: NodeSelection[] | null;
-} = {}) =>
-    renderWithState(
-        <GraphCanvas
-            scene={scene}
-            nodes={shown}
-            view="component"
-            options={{ text: true, currentSizeMetricErrorHighlighting: false }}
-            showCluster={showCluster}
-        />,
-        { initialValues: [initial(selectionAtom, selected)] }
+    selected?: Unit;
+} = {}) => {
+    const store = createStateStore();
+    if (selected) {
+        store.set(selectUnitAtom, selected);
+    }
+    return renderWithState(
+        <GraphCanvas scene={scene} nodes={shown} view="component" showCluster={showCluster} />,
+        { store }
     ).container;
+};
 
 describe('GraphCanvas', () => {
     it('draws defs, the empty link paths and one group per node, hatching class components', () => {
-        const svg = draw({ selected: [{ id: '/app/src/Footer.js#Footer' }] }).querySelector('svg');
+        const svg = draw({ selected: nodes[1]?.unit }).querySelector('svg');
         const markup = svgMarkup(svg as Element).replace(/(qv-arrowhead|qv-hatch)-[\w-]+/g, '$1');
 
         expect(markup).toMatchInlineSnapshot(`
-          "<svg aria-label="Component graph" class="qv-graph" role="img">
+          "<svg aria-label="Component graph" class="qv-graph css-1yw3ffv" role="img">
             <defs>
               <marker id="qv-arrowhead" markerHeight="8" markerWidth="8" orient="auto" refX="9" refY="0" viewBox="-0 -5 10 10">
                 <path d="M 0,-5 L 10 ,0 L 0,5" fill="#999" stroke="none" />
@@ -71,33 +63,33 @@ describe('GraphCanvas', () => {
               </pattern>
             </defs>
             <g class="zoom-group">
-              <g class="links" style="fill: none; stroke-opacity: 0.6; stroke-width: var(--qv-link-stroke-width, 0.8); stroke: rgb(153, 153, 153)">
-                <g style="transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+              <g class="links css-1pbrpyo">
+                <g class="css-19tqyao">
                   <path />
                   <path stroke-dasharray="4 2" />
-                  <path style="fill: rgb(153, 153, 153); stroke: none" />
+                  <path class="css-rk5pmo" />
                 </g>
-                <g style="transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+                <g class="css-19tqyao">
                   <path />
                   <path stroke-dasharray="4 2" />
-                  <path style="fill: rgb(153, 153, 153); stroke: none" />
+                  <path class="css-rk5pmo" />
                 </g>
               </g>
               <g class="nodes">
-                <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+                <g class="node css-9va8bw">
                   <circle r="24" style="fill: var(--qv-node-fill, var(--qv-graph-component-fill))" />
                   <circle data-part="overlay" fill="url(#qv-hatch)" r="24" stroke-width="1" style="stroke: var(--qv-graph-component)" />
-                  <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+                  <text class="css-1vyrm9p">
                     <tspan>
                       App
                     </tspan>
                     <tspan dy="1.2em" x="0" />
                   </text>
                 </g>
-                <g class="node" style="cursor: pointer; outline: none; transition: opacity 250ms cubic-bezier(0.65, 0, 0.35, 1)">
+                <g class="node css-9va8bw">
                   <circle r="24" style="fill: var(--qv-node-fill, var(--qv-graph-component-selected))" />
                   <circle data-part="overlay" fill="transparent" r="24" stroke-width="2" style="stroke: var(--qv-graph-component)" />
-                  <text style="dominant-baseline: central; fill: var(--colorText); font-size: var(--qv-label-font-size, 14px); pointer-events: none; text-anchor: middle">
+                  <text class="css-1vyrm9p">
                     <tspan>
                       /app/src/Footer.js#Footer
                     </tspan>
@@ -120,7 +112,7 @@ describe('GraphCanvas', () => {
     });
 
     it('paints the clusters of the component view only with cluster colours on', () => {
-        const clustered = [placed('a', { type: 'innerFunction', cluster: 0 }), placed('b')];
+        const clustered = [placed(fn('a'), { cluster: 0 }), placed(component('b'))];
         const fills = (container: HTMLElement) =>
             Array.from(
                 container.querySelectorAll<SVGCircleElement>('g.node > circle:first-of-type'),

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewGraph } from '../../../../state/selectViewGraph';
 import { fakeLayout } from '../../../../test/fakeLayout';
+import { visualNode } from '../../../../test/units';
 import type { Shown } from '../../model/graphModel';
 import { LayoutRun } from '../layoutRun';
 import { LinkWriter } from '../linkWriter';
@@ -9,9 +10,9 @@ import { createStore } from '../store';
 const shown: Shown = {
     viewGraph: { view: 'component' } as ViewGraph,
     removedIds: [],
-    sizing: { sizeMetric: 'sloc.physical', nodeSizesBasedOnMetrics: true },
+    sizeMetric: 'loc',
     model: {
-        nodes: [{ id: 'a', width: 10, height: 10, warn: false, error: false, type: 'component' }],
+        nodes: [visualNode('a', { width: 10, height: 10 })],
         links: [],
         hasCluster: false,
         constraints: [],
@@ -21,7 +22,7 @@ const shown: Shown = {
 
 const setup = ({ endOnStart = false } = {}) => {
     const layout = fakeLayout({ endOnStart });
-    layout.createLayout('force', { ...shown.model, width: 100, height: 100 });
+    layout.createLayout({ ...shown.model, width: 100, height: 100 });
     const engine = layout.last();
     const calls: string[] = [];
     const running = createStore(false);

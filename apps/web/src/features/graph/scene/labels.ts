@@ -31,26 +31,15 @@ export class LabelScheduler {
     private readonly drawn: () => DrawnNodes | undefined;
     private readonly measure: LabelMeasure;
     private readonly measureSoon = debounce(() => this.measureNow(), wait);
-    private enabled = true;
 
     constructor(drawn: () => DrawnNodes | undefined, measure = browserLabelMeasure) {
         this.drawn = drawn;
         this.measure = measure;
     }
 
-    /** Settings "text" and "hide overlapping labels": without either nothing is hidden. */
-    configure(enabled: boolean): void {
-        this.enabled = enabled;
-        if (!enabled) {
-            this.reset();
-        }
-    }
-
     /** At every end of the layout (also after dragging) and when the zoom level changes. */
     schedule(): void {
-        if (this.enabled) {
-            this.measureSoon();
-        }
+        this.measureSoon();
     }
 
     /** A new layout run shows every label. */

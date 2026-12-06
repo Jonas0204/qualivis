@@ -1,4 +1,4 @@
-import type { ReactConstraint, Settings } from '@qualivis/core';
+import type { ReactConstraint } from '@qualivis/core';
 import { createForceLayout, type ForceLayoutOptions } from './forceLayout';
 import { runsInWorker } from './largeGraph';
 import type { LayoutEngine } from './types';
@@ -9,22 +9,14 @@ export type LayoutOptions = Omit<ForceLayoutOptions, 'flow' | 'gridCollide'> & {
     constraints: readonly ReactConstraint[];
 };
 
-/** The layout method; the graph knows only this key, so a new method changes only `layout/`. */
-export type LayoutKey = 'force' | 'flow';
-
-/** The method of the settings: "Vertical flow layout" (`flowLayout`) adds the flow rules. */
-export const layoutKey = ({ flowLayout }: Required<Pick<Settings, 'flowLayout'>>): LayoutKey =>
-    flowLayout ? 'flow' : 'force';
-
-export type LayoutFactory = (method: LayoutKey, options: LayoutOptions) => LayoutEngine;
+export type LayoutFactory = (options: LayoutOptions) => LayoutEngine;
 
 /**
- * The engine of the method: the force layout, with the flow rules and
- * the React method order for `flow`. A large graph is laid out in a web worker, where the browser
- * has them (not in the tests).
+ * The force layout with the vertical flow rules and the React method order. A large graph is laid
+ * out in a web worker, where the browser has them (not in the tests).
  */
-export const createLayout: LayoutFactory = (method, { constraints, ...options }) => {
-    const forceOptions = method === 'flow' ? { ...options, flow: { constraints } } : options;
+export const createLayout: LayoutFactory = ({ constraints, ...options }) => {
+    const forceOptions = { ...options, flow: { constraints } };
     return runsInWorker(options.nodes) && typeof Worker !== 'undefined'
         ? createWorkerLayout(forceOptions)
         : createForceLayout(forceOptions);

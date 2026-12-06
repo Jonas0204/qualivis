@@ -1,10 +1,22 @@
+import { css, cx } from '@emotion/css';
 import type { View, VisualNode } from '@qualivis/core';
 import { type ReactNode, useId } from 'react';
 import type { GraphScene } from '../scene/GraphScene';
 import { GraphDefs } from './GraphDefs';
 import { GraphLinks } from './GraphLinks';
-import { type GraphNodeOptions, GraphNodes } from './GraphNodes';
+import { GraphNodes } from './GraphNodes';
 import { GraphDefsContext } from './graphDefsContext';
+
+/** The SVG fills the graph area. */
+const svgStyle = css`
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    /* d3-zoom and d3-drag set this, so touch input pans and drags instead of scrolling */
+    touch-action: none;
+`;
 
 type GraphCanvasProps = {
     scene: Pick<
@@ -13,7 +25,6 @@ type GraphCanvasProps = {
     >;
     nodes: readonly VisualNode[];
     view: View;
-    options: GraphNodeOptions;
     /** Cluster colours ("Toggle cluster"); off by default. */
     showCluster: boolean;
     /** Drawn after the SVG with the ids of its defs, e.g. the legend. */
@@ -24,14 +35,7 @@ type GraphCanvasProps = {
  * SVG of the graph. React draws which nodes there are and how they look; the scene binds the
  * layers and writes where everything is (zoom, positions, links, fading).
  */
-export const GraphCanvas = ({
-    scene,
-    nodes,
-    view,
-    options,
-    showCluster,
-    children,
-}: GraphCanvasProps) => {
+export const GraphCanvas = ({ scene, nodes, view, showCluster, children }: GraphCanvasProps) => {
     // Unique ids per graph, so that two graphs in one document do not share their defs. Only
     // letters, digits, "_" and "-", so the ids also work in url(#…).
     const id = useId().replace(/[^\w-]/g, '');
@@ -41,17 +45,16 @@ export const GraphCanvas = ({
 
     return (
         <GraphDefsContext value={defIds}>
-            <svg ref={bindSvg} className="qv-graph" role="img" aria-label="Component graph">
+            <svg
+                ref={bindSvg}
+                className={cx('qv-graph', svgStyle)}
+                role="img"
+                aria-label="Component graph"
+            >
                 <GraphDefs />
                 <g ref={bindZoomGroup} className="zoom-group">
                     <GraphLinks bind={bindLinks} />
-                    <GraphNodes
-                        scene={scene}
-                        nodes={nodes}
-                        view={view}
-                        options={options}
-                        showCluster={showCluster}
-                    />
+                    <GraphNodes scene={scene} nodes={nodes} view={view} showCluster={showCluster} />
                 </g>
             </svg>
             {children}

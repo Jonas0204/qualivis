@@ -1,11 +1,12 @@
-import { analyzeProject, defaultSettings, type VisualNode } from '@qualivis/core';
+import { analyzeProject, type VisualNode } from '@qualivis/core';
 import { act, fireEvent } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { perfSnapshot, resetPerfStats } from '../../../lib/perfStats';
 import { analysisAtom } from '../../../state/analysisAtoms';
-import { selectionAtom } from '../../../state/selectionAtoms';
-import { componentIdAtom, fullScreenAtom, showResultAtom } from '../../../state/viewAtoms';
+import { componentIdAtom } from '../../../state/componentIdAtom';
+import { selectedUnitsAtom, selectUnitAtom } from '../../../state/selectionAtoms';
+import { fullScreenAtom } from '../../../state/viewAtoms';
 import { doneAnalysis } from '../../../test/doneAnalysis';
 import { fakeLayout } from '../../../test/fakeLayout';
 import { loadFixture } from '../../../test/fixtures';
@@ -13,7 +14,7 @@ import { chooseOption } from '../../../test/nativeSelect';
 import { renderWithState } from '../../../test/renderWithState';
 import { svgMarkup } from '../../../test/svgSnapshot';
 import { type InitialAtomValue, initial } from '../../../test/TestProvider';
-import { type GraphOptions, GraphView } from '../GraphView';
+import { GraphView } from '../GraphView';
 
 const result = analyzeProject(loadFixture('mini'));
 const done = initial(analysisAtom, doneAnalysis(result));
@@ -41,29 +42,23 @@ const zoomOf = (container: HTMLElement) => {
 const measureLabel = () => ({ x: 0, y: 0, width: 40, height: 14 });
 
 const draw = ({
-    settings = defaultSettings,
     initialValues = [done],
     strict = false,
 }: {
-    settings?: GraphOptions;
     initialValues?: InitialAtomValue[];
     strict?: boolean;
 } = {}) => {
     const layout = fakeLayout();
-    const ui = (shown: GraphOptions) => (
+    const ui = (
         <GraphView
             createLayout={layout.createLayout}
-            settings={shown}
             measure={measure}
             measureLabel={measureLabel}
         />
     );
-    const rendered = renderWithState(
-        strict ? <StrictMode>{ui(settings)}</StrictMode> : ui(settings),
-        {
-            initialValues,
-        }
-    );
+    const rendered = renderWithState(strict ? <StrictMode>{ui}</StrictMode> : ui, {
+        initialValues,
+    });
     const { container } = rendered;
     const svg = () => container.querySelector<SVGSVGElement>('svg.qv-graph');
     const groups = () => Array.from(container.querySelectorAll<SVGGElement>('g.node'));
@@ -91,7 +86,6 @@ const draw = ({
             groups().filter(each => each.querySelector(':scope > title') !== null).length,
         /** Opacity of the group of the links that fade. */
         linkFade: () => container.querySelector<SVGGElement>('g.links > g + g')?.style.opacity,
-        rerender: (next: GraphOptions) => rendered.rerender(ui(next)),
     };
 };
 
@@ -135,12 +129,11 @@ describe('GraphView', () => {
         expect(zoom()).toEqual({ ...fitted, x: 67.5 });
     });
 
-    it('keeps the zoom at the end without "auto zoom", but fits in on full screen', () => {
-        const { layout, store, zoom } = draw({ settings: { ...defaultSettings, autoZoom: false } });
-
+    it('fits in again on full screen', () => {
+        const { layout, store, svg, zoom } = draw();
         end(layout.last());
         wait(300);
-        expect(zoom()).toEqual(unzoomed);
+        pan(svg() as Element, 10, 0);
 
         act(() => store.set(fullScreenAtom, true));
         wait(300);
@@ -220,12 +213,12 @@ describe('GraphView', () => {
         const { store, svg, overlay, opacities, linkFade } = draw();
 
         fireEvent.click(overlay('App'));
-        expect(store.get(selectionAtom)?.map(node => node.id)).toEqual([appId]);
+        expect(store.get(selectedUnitsAtom).map(node => node.id)).toEqual([appId]);
         expect(opacities()).toContain('0.1');
         expect(linkFade()).toBe('0.1');
 
         fireEvent.click(svg() as Element);
-        expect(store.get(selectionAtom)).toBeNull();
+        expect(store.get(selectedUnitsAtom)).toEqual([]);
         expect(opacities().every(opacity => opacity === '')).toBe(true);
         expect(linkFade()).toBe('');
     });
@@ -237,9 +230,9 @@ describe('GraphView', () => {
 
         fireEvent.click(preview, { ctrlKey: true });
 
-        const [selected] = store.get(selectionAtom) ?? [];
+        const [selected] = store.get(selectedUnitsAtom);
         expect(selected?.id).toBe(preview.querySelector('title')?.textContent);
-        expect(selected?.icons).toBeUndefined();
+        expect(selected?.type).toBe('innerFunction');
         expect(opacities()).toContain('0.1');
         expect(groups()).toHaveLength(count);
     });
@@ -271,15 +264,15 @@ describe('GraphView', () => {
         // The same groups at the same positions, without fading or selection.
         expect(groups()).toEqual(kept);
         expect(groups().map(each => each.getAttribute('transform'))).toEqual(transforms);
-        expect(store.get(selectionAtom)).toBeNull();
+        expect(store.get(selectedUnitsAtom)).toEqual([]);
         expect(layout.engines).toHaveLength(2);
         // Index contract: each group still belongs to its node, for clicks and labels.
         const nodes = layout.last().options.nodes as VisualNode[];
         expect(groups().map(each => each.querySelector('text > tspan')?.textContent)).toEqual(
-            nodes.map(node => node.label || node.id)
+            nodes.map(node => node.unit.label)
         );
         fireEvent.click(groups()[0]?.querySelector('[data-part="overlay"]') as Element);
-        expect(store.get(selectionAtom)?.[0]?.id).toBe(nodes[0]?.id);
+        expect(store.get(selectedUnitsAtom)[0]?.id).toBe(nodes[0]?.id);
 
         // Another graph shows all nodes again.
         act(() => store.set(componentIdAtom, appId));
@@ -287,23 +280,21 @@ describe('GraphView', () => {
         expect(groups()).toHaveLength(before.length);
     });
 
-    it('hides overlapping labels 250 ms after the end, all shown again on a restart', () => {
-        // Without zoom to fit, whose zoom changes would measure again later.
-        const { layout, getByRole, groups, hiddenLabels } = draw({
-            settings: { ...defaultSettings, autoZoom: false },
-        });
+    it('hides overlapping labels after the end and zoom, all shown again on a restart', () => {
+        const { layout, getByRole, groups, hiddenLabels } = draw();
 
         end(layout.last());
-        wait(249);
+        // The zoom to fit measures again at every zoom step, 250 ms after the last one.
+        wait(300);
         expect(hiddenLabels()).toBe(0);
-        wait(1);
+        wait(300);
         expect(hiddenLabels()).toBe(groups().length - 1);
 
         chooseOption(getByRole('combobox', { description: 'Node size metric' }), 'Halstead Bugs');
         expect(hiddenLabels()).toBe(0);
     });
 
-    it('restarts without fading, hidden labels and zoom sizes, with the same groups', () => {
+    it('restarts without fading and hidden labels, with the same groups and zoom sizes', () => {
         const { layout, svg, getByRole, groups, overlay, opacities, hiddenLabels, container } =
             draw();
         end(layout.last());
@@ -312,7 +303,8 @@ describe('GraphView', () => {
         wait(300);
         fireEvent.click(overlay('App'));
         const zoomGroup = container.querySelector<SVGGElement>('g.zoom-group');
-        expect(zoomGroup?.style.getPropertyValue('--qv-label-font-size')).not.toBe('14px');
+        const fontSize = zoomGroup?.style.getPropertyValue('--qv-label-font-size');
+        expect(fontSize).not.toBe('14px');
         const before = groups();
 
         const select = getByRole('combobox', { description: 'Node size metric' });
@@ -322,15 +314,15 @@ describe('GraphView', () => {
         expect(groups()).toEqual(before);
         expect(opacities().every(opacity => opacity === '')).toBe(true);
         expect(hiddenLabels()).toBe(0);
-        expect(zoomGroup?.style.getPropertyValue('--qv-label-font-size')).toBe('14px');
+        expect(zoomGroup?.style.getPropertyValue('--qv-label-font-size')).toBe(fontSize);
         // B3: the action bar stays, and so does the focus.
         expect(document.activeElement).toBe(select);
         // jsdom has no popover for the tooltip of the focused select.
         act(() => select.blur());
     });
 
-    it('shows a view again as it was left, also after an engine change', () => {
-        const { layout, store, svg, zoom, rerender } = draw();
+    it('shows a view again as it was left', () => {
+        const { layout, store, svg, zoom } = draw();
         end(layout.last());
         wait(300);
         pan(svg() as Element, 10, 0);
@@ -344,17 +336,6 @@ describe('GraphView', () => {
         end(layout.last());
         wait(300);
         expect(zoom()).toEqual(left);
-
-        // Another engine keeps the zoom it has, not the saved one.
-        pan(svg() as Element, 10, 0);
-        const [old, current] = layout.engines.slice(-2);
-        rerender({ ...defaultSettings, flowLayout: false });
-        expect(layout.last().method).toBe('force');
-        expect(zoom()).toEqual({ ...fitted, x: 77.5 });
-        // The old engine stops; the new one goes on with the same node objects.
-        expect(old?.stopped).toBe(true);
-        expect(current?.stopped).toBe(true);
-        expect(layout.last().options.nodes).toBe(current?.options.nodes);
     });
 
     it('drags a node without panning and without fading; a restart lets go of it', () => {
@@ -398,10 +379,10 @@ describe('GraphView', () => {
         const index = groups().findIndex(each => each.style.opacity === '0.1');
         const faded = groups()[index];
         const written = [faded?.getAttribute('transform'), faded?.style.opacity];
-        const id = layout.last().options.nodes[index]?.id ?? '';
+        const node = layout.last().options.nodes[index] as VisualNode;
         resetPerfStats();
 
-        act(() => store.set(selectionAtom, [{ id }]));
+        act(() => store.set(selectUnitAtom, node.unit));
 
         // Only the node selected before and the one selected now.
         expect(perfSnapshot().counts).toEqual({ 'render.GraphNodes': 1, 'render.GraphNode': 2 });
@@ -412,10 +393,10 @@ describe('GraphView', () => {
         const { store } = draw({
             initialValues: [initial(componentIdAtom, appId)],
         });
-        expect(store.get(selectionAtom)).toBeNull();
+        expect(store.get(selectedUnitsAtom)).toEqual([]);
 
-        act(() => store.set(showResultAtom, result));
+        act(() => store.set(analysisAtom, doneAnalysis(result)));
 
-        expect(store.get(selectionAtom)?.map(node => node.id)).toContain(appId);
+        expect(store.get(selectedUnitsAtom).map(node => node.id)).toContain(appId);
     });
 });

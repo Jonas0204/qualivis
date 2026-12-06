@@ -6,8 +6,6 @@
         "id": "/realworld/src/components/App.js#App",
         "width": 48.961549778946534,
         "height": 48.961549778946534,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -39,8 +37,6 @@
         "id": "/realworld/src/components/Article/ArticleActions.js#ArticleActions",
         "width": 40.70232471249818,
         "height": 40.70232471249818,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -58,8 +54,6 @@
         "id": "/realworld/src/components/Article/ArticleMeta.js#ArticleMeta",
         "width": 37.12489154112443,
         "height": 37.12489154112443,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -69,8 +63,6 @@
         "id": "/realworld/src/components/Article/Comment.js#Comment",
         "width": 41.17496892263898,
         "height": 41.17496892263898,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -80,8 +72,6 @@
         "id": "/realworld/src/components/Article/CommentContainer.js#CommentContainer",
         "width": 42.98858567652461,
         "height": 42.98858567652461,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -91,8 +81,6 @@
         "id": "/realworld/src/components/Article/CommentInput.js#CommentInput",
         "width": 48.225434710991614,
         "height": 48.225434710991614,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -131,8 +119,6 @@
         "id": "/realworld/src/components/Article/CommentList.js#CommentList",
         "width": 34.80628379144039,
         "height": 34.80628379144039,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -142,8 +128,6 @@
         "id": "/realworld/src/components/Article/DeleteButton.js#DeleteButton",
         "width": 33.544100476116796,
         "height": 33.544100476116796,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -161,8 +145,6 @@
         "id": "/realworld/src/components/Article/index.js#Article",
         "width": 57.70193722368317,
         "height": 57.70193722368317,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -200,8 +182,6 @@
         "id": "/realworld/src/components/ArticleList.js#ArticleList",
         "width": 42.54598585844434,
         "height": 42.54598585844434,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -211,8 +191,6 @@
         "id": "/realworld/src/components/ArticlePreview.js#ArticlePreview",
         "width": 52.09846559899868,
         "height": 52.09846559899868,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -230,8 +208,6 @@
         "id": "/realworld/src/components/Editor.js#Editor",
         "width": 74.55518052848385,
         "height": 74.55518052848385,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -304,8 +280,6 @@
         "id": "/realworld/src/components/Header.js#LoggedOutView",
         "width": 40.70232471249818,
         "height": 40.70232471249818,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -315,8 +289,6 @@
         "id": "/realworld/src/components/Header.js#LoggedInView",
         "width": 45.107266900175006,
         "height": 45.107266900175006,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -326,8 +298,6 @@
         "id": "/realworld/src/components/Header.js#Header",
         "width": 35.409489393833255,
         "height": 35.409489393833255,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -345,8 +315,6 @@
         "id": "/realworld/src/components/Home/Banner.js#Banner",
         "width": 33.544100476116796,
         "height": 33.544100476116796,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -356,8 +324,6 @@
         "id": "/realworld/src/components/Home/MainView.js#YourFeedTab",
         "width": 35.99615936929358,
         "height": 35.99615936929358,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -375,8 +341,6 @@
         "id": "/realworld/src/components/Home/MainView.js#GlobalFeedTab",
         "width": 34.18506017616129,
         "height": 34.18506017616129,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -394,8 +358,6 @@
         "id": "/realworld/src/components/Home/MainView.js#TagFilterTab",
         "width": 32.19456736586892,
         "height": 32.19456736586892,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -405,8 +367,6 @@
         "id": "/realworld/src/components/Home/MainView.js#MainView",
         "width": 40.22116233420989,
         "height": 40.22116233420989,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -416,8 +376,6 @@
         "id": "/realworld/src/components/Home/Tags.js#Tags",
         "width": 42.09641467760257,
         "height": 42.09641467760257,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -427,8 +385,6 @@
         "id": "/realworld/src/components/Home/index.js#Home",
         "width": 46.703535245865034,
         "height": 46.703535245865034,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -466,8 +422,6 @@
         "id": "/realworld/src/components/ListErrors.js#ListErrors",
         "width": 37.66908109081279,
         "height": 37.66908109081279,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -485,8 +439,6 @@
         "id": "/realworld/src/components/ListPagination.js#ListPagination",
         "width": 48.225434710991614,
         "height": 48.225434710991614,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -504,8 +456,6 @@
         "id": "/realworld/src/components/Login.js#Login",
         "width": 56.52058505622813,
         "height": 56.52058505622813,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -564,8 +514,6 @@
         "id": "/realworld/src/components/Profile.js#EditProfileSettings",
         "width": 31.480774889473267,
         "height": 31.480774889473267,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -575,8 +523,6 @@
         "id": "/realworld/src/components/Profile.js#FollowUserButton",
         "width": 42.09641467760257,
         "height": 42.09641467760257,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -594,8 +540,6 @@
         "id": "/realworld/src/components/Profile.js#Profile",
         "width": 62.13830046250071,
         "height": 62.13830046250071,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -640,8 +584,6 @@
         "id": "/realworld/src/components/ProfileFavorites.js#ProfileFavorites",
         "width": 43.42452872043851,
         "height": 43.42452872043851,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -679,8 +621,6 @@
         "id": "/realworld/src/components/Register.js#Register",
         "width": 59.97366250648702,
         "height": 59.97366250648702,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -746,8 +686,6 @@
         "id": "/realworld/src/components/Settings.js#SettingsForm",
         "width": 68.11516379806011,
         "height": 68.11516379806011,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -806,8 +744,6 @@
         "id": "/realworld/src/components/Settings.js#Settings",
         "width": 42.09641467760257,
         "height": 42.09641467760257,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -1013,8 +949,6 @@
           "id": "App",
           "width": 34.961549778946534,
           "height": 34.961549778946534,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1022,8 +956,6 @@
           "id": "componentWillReceiveProps",
           "width": 29.854106607209232,
           "height": 29.854106607209232,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1037,8 +969,6 @@
           "id": "componentWillMount",
           "width": 31.915382432114615,
           "height": 31.915382432114615,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1052,8 +982,6 @@
           "id": "render",
           "width": 49.61447826143744,
           "height": 49.61447826143744,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1083,8 +1011,6 @@
           "id": "ArticleActions#12",
           "width": 26.702324712498182,
           "height": 26.702324712498182,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1092,8 +1018,6 @@
           "id": "del#14",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1113,8 +1037,6 @@
           "id": "ArticleMeta#5",
           "width": 23.12489154112443,
           "height": 23.12489154112443,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1128,8 +1050,6 @@
           "id": "Comment#5",
           "width": 27.17496892263898,
           "height": 27.17496892263898,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1143,8 +1063,6 @@
           "id": "CommentContainer#6",
           "width": 28.988585676524604,
           "height": 28.988585676524604,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1158,8 +1076,6 @@
           "id": "CommentInput",
           "width": 34.225434710991614,
           "height": 34.225434710991614,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1167,8 +1083,6 @@
           "id": "constructor",
           "width": 47.873073648171925,
           "height": 47.873073648171925,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1176,8 +1090,6 @@
           "id": "setBody",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1185,8 +1097,6 @@
           "id": "createComment",
           "width": 29.854106607209232,
           "height": 29.854106607209232,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1194,8 +1104,6 @@
           "id": "render",
           "width": 46.06588659617807,
           "height": 46.06588659617807,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1230,8 +1138,6 @@
           "id": "CommentList#4",
           "width": 20.806283791440396,
           "height": 20.806283791440396,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1245,8 +1151,6 @@
           "id": "DeleteButton#11",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1254,8 +1158,6 @@
           "id": "del#12",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1275,8 +1177,6 @@
           "id": "Article",
           "width": 43.70193722368317,
           "height": 43.70193722368317,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1290,8 +1190,6 @@
           "id": "componentWillMount",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1305,8 +1203,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1314,8 +1210,6 @@
           "id": "render",
           "width": 72.54463075632825,
           "height": 72.54463075632825,
-          "warn": false,
-          "error": true,
           "cluster": null,
           "icons": [
             {
@@ -1351,8 +1245,6 @@
           "id": "ArticleList#5",
           "width": 28.54598585844434,
           "height": 28.54598585844434,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1366,8 +1258,6 @@
           "id": "ArticlePreview#21",
           "width": 38.09846559899868,
           "height": 38.09846559899868,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1375,8 +1265,6 @@
           "id": "handleClick#27",
           "width": 31.915382432114615,
           "height": 31.915382432114615,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1396,8 +1284,6 @@
           "id": "Editor",
           "width": 60.555180528483845,
           "height": 60.555180528483845,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1411,8 +1297,6 @@
           "id": "constructor",
           "width": 69.55796338302048,
           "height": 69.55796338302048,
-          "warn": true,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1426,8 +1310,6 @@
           "id": "watchForEnter",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1435,8 +1317,6 @@
           "id": "removeTagHandler",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1444,8 +1324,6 @@
           "id": "submitForm",
           "width": 45.1351666838205,
           "height": 45.1351666838205,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1453,8 +1331,6 @@
           "id": "componentWillReceiveProps",
           "width": 33.851375012865375,
           "height": 33.851375012865375,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1468,8 +1344,6 @@
           "id": "componentWillMount",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1483,8 +1357,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1492,8 +1364,6 @@
           "id": "render",
           "width": 83.4288689716309,
           "height": 83.4288689716309,
-          "warn": false,
-          "error": true,
           "cluster": null,
           "icons": [
             {
@@ -1554,8 +1424,6 @@
           "id": "LoggedOutView#4",
           "width": 26.702324712498182,
           "height": 26.702324712498182,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1569,8 +1437,6 @@
           "id": "LoggedInView#33",
           "width": 31.10726690017501,
           "height": 31.10726690017501,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1584,8 +1450,6 @@
           "id": "Header",
           "width": 21.409489393833255,
           "height": 21.409489393833255,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1593,8 +1457,6 @@
           "id": "render",
           "width": 36.85270927694245,
           "height": 36.85270927694245,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1614,8 +1476,6 @@
           "id": "Banner#3",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1629,8 +1489,6 @@
           "id": "YourFeedTab#7",
           "width": 21.996159369293583,
           "height": 21.996159369293583,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1638,8 +1496,6 @@
           "id": "clickHandler#9",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1659,8 +1515,6 @@
           "id": "GlobalFeedTab#27",
           "width": 20.185060176161283,
           "height": 20.185060176161283,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1668,8 +1522,6 @@
           "id": "clickHandler#28",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1689,8 +1541,6 @@
           "id": "TagFilterTab#44",
           "width": 18.19456736586892,
           "height": 18.19456736586892,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1704,8 +1554,6 @@
           "id": "MainView#68",
           "width": 26.221162334209897,
           "height": 26.221162334209897,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1719,8 +1567,6 @@
           "id": "Tags#4",
           "width": 28.096414677602564,
           "height": 28.096414677602564,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1734,8 +1580,6 @@
           "id": "Home",
           "width": 32.703535245865034,
           "height": 32.703535245865034,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1749,8 +1593,6 @@
           "id": "componentWillMount",
           "width": 31.915382432114615,
           "height": 31.915382432114615,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1764,8 +1606,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1773,8 +1613,6 @@
           "id": "render",
           "width": 47.873073648171925,
           "height": 47.873073648171925,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1804,8 +1642,6 @@
           "id": "ListErrors",
           "width": 23.66908109081279,
           "height": 23.66908109081279,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1813,8 +1649,6 @@
           "id": "render",
           "width": 41.20258154914023,
           "height": 41.20258154914023,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1834,8 +1668,6 @@
           "id": "ListPagination#11",
           "width": 34.225434710991614,
           "height": 34.225434710991614,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1843,8 +1675,6 @@
           "id": "setPage#21",
           "width": 29.854106607209232,
           "height": 29.854106607209232,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1864,8 +1694,6 @@
           "id": "Login",
           "width": 42.52058505622813,
           "height": 42.52058505622813,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1879,8 +1707,6 @@
           "id": "constructor",
           "width": 33.851375012865375,
           "height": 33.851375012865375,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1888,8 +1714,6 @@
           "id": "changeEmail",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1897,8 +1721,6 @@
           "id": "changePassword",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1906,8 +1728,6 @@
           "id": "submitForm",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1915,8 +1735,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -1924,8 +1742,6 @@
           "id": "render",
           "width": 68.32675169625924,
           "height": 68.32675169625924,
-          "warn": true,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -1976,8 +1792,6 @@
           "id": "EditProfileSettings#13",
           "width": 17.480774889473267,
           "height": 17.480774889473267,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -1991,8 +1805,6 @@
           "id": "FollowUserButton#26",
           "width": 28.096414677602564,
           "height": 28.096414677602564,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2000,8 +1812,6 @@
           "id": "handleClick#38",
           "width": 31.915382432114615,
           "height": 31.915382432114615,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -2021,8 +1831,6 @@
           "id": "Profile",
           "width": 48.13830046250071,
           "height": 48.13830046250071,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2036,8 +1844,6 @@
           "id": "componentWillMount",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2051,8 +1857,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2060,8 +1864,6 @@
           "id": "renderTabs",
           "width": 51.708829458264105,
           "height": 51.708829458264105,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2075,8 +1877,6 @@
           "id": "render",
           "width": 68.94510594435215,
           "height": 68.94510594435215,
-          "warn": true,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2117,8 +1917,6 @@
           "id": "ProfileFavorites",
           "width": 29.42452872043851,
           "height": 29.42452872043851,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2126,8 +1924,6 @@
           "id": "componentWillMount",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2141,8 +1937,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2150,8 +1944,6 @@
           "id": "renderTabs",
           "width": 51.708829458264105,
           "height": 51.708829458264105,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2182,8 +1974,6 @@
           "id": "Register",
           "width": 45.97366250648702,
           "height": 45.97366250648702,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2197,8 +1987,6 @@
           "id": "constructor",
           "width": 35.682482323055424,
           "height": 35.682482323055424,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2206,8 +1994,6 @@
           "id": "changeEmail",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2215,8 +2001,6 @@
           "id": "changePassword",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2224,8 +2008,6 @@
           "id": "changeUsername",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2233,8 +2015,6 @@
           "id": "submitForm",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2242,8 +2022,6 @@
           "id": "componentWillUnmount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2251,8 +2029,6 @@
           "id": "render",
           "width": 74.84820637019111,
           "height": 74.84820637019111,
-          "warn": false,
-          "error": true,
           "cluster": null,
           "icons": [
             {
@@ -2308,8 +2084,6 @@
           "id": "SettingsForm",
           "width": 54.1151637980601,
           "height": 54.1151637980601,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2323,8 +2097,6 @@
           "id": "constructor",
           "width": 59.708213214418464,
           "height": 59.708213214418464,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2332,8 +2104,6 @@
           "id": "updateState",
           "width": 25.2313252202016,
           "height": 25.2313252202016,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2341,8 +2111,6 @@
           "id": "submitForm",
           "width": 35.682482323055424,
           "height": 35.682482323055424,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2350,8 +2118,6 @@
           "id": "componentWillMount",
           "width": 35.682482323055424,
           "height": 35.682482323055424,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2365,8 +2131,6 @@
           "id": "componentWillReceiveProps",
           "width": 35.682482323055424,
           "height": 35.682482323055424,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -2380,8 +2144,6 @@
           "id": "render",
           "width": 72.54463075632825,
           "height": 72.54463075632825,
-          "warn": false,
-          "error": true,
           "cluster": null,
           "icons": [
             {
@@ -2432,8 +2194,6 @@
           "id": "Settings",
           "width": 28.096414677602564,
           "height": 28.096414677602564,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -2441,8 +2201,6 @@
           "id": "render",
           "width": 49.61447826143744,
           "height": 49.61447826143744,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }

@@ -1,24 +1,16 @@
-// Public API of @qualivis/core: only what the web app and the CLI need. Knip reports an export
-// here that nothing uses (includeEntryExports in knip.json).
-export type { AnalysisResult, AnalyzeAsyncOptions, SourceFile } from './analysis/analyzeProject';
+// Public API of @qualivis/core: only what the web app needs. Knip reports an export here that
+// nothing uses (includeEntryExports in knip.json).
+export type { AnalyzeAsyncOptions, SourceFile } from './analysis/analyzeProject';
 export { analyzeProject, analyzeProjectAsync } from './analysis/analyzeProject';
-export { findReport } from './analysis/findReport';
-export { hasSingleComponent } from './analysis/hasSingleComponent';
 export { isComponentFile } from './analysis/isComponentFile';
-export * from './model/clusterColors';
-export type * from './model/fileMap';
-export * from './model/files';
-export type * from './model/graph';
+export type * from './model/analysis';
 export * from './model/graphSettings';
 export * from './model/qualityMetrics';
-export type * from './model/report';
-export * from './model/settings';
-export * from './model/specialMethods';
-export type * from './model/types';
 export { clusterPaint } from './rules/color';
 export type { LinkEnds } from './rules/connectivity';
 export { connectedNodes, isLinkHighlighted, withoutNodes } from './rules/connectivity';
 export type { VisualIcon } from './rules/icons';
+export { getNodeIcons } from './rules/icons';
 export { linkEnd } from './rules/linkGeometry';
 export type { MetricRow } from './rules/metricRows';
 export { metricRows } from './rules/metricRows';

@@ -4,14 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { doneAnalysis } from '../../test/doneAnalysis';
 import { loadFixture } from '../../test/fixtures';
 import { analysisAtom } from '../analysisAtoms';
-import { selectionAtom, selectNodeAtom } from '../selectionAtoms';
-import {
-    componentIdAtom,
-    fullScreenAtom,
-    showResultAtom,
-    viewGraphAtom,
-    viewModeAtom,
-} from '../viewAtoms';
+import { componentIdAtom } from '../componentIdAtom';
+import { selectedUnitsAtom, selectUnitAtom } from '../selectionAtoms';
+import { fullScreenAtom, viewGraphAtom, viewModeAtom } from '../viewAtoms';
 
 describe('viewAtoms', () => {
     it('starts on the upload view with no component selected and not in full screen', () => {
@@ -36,11 +31,20 @@ describe('the selection of a component view', () => {
 
     const storeWithResult = () => {
         const store = createStore();
-        store.set(showResultAtom, result);
+        store.set(analysisAtom, doneAnalysis(result));
         return store;
     };
     const selectedIds = (store: ReturnType<typeof createStore>) =>
-        store.get(selectionAtom)?.map(({ id }) => id);
+        store.get(selectedUnitsAtom).map(({ id }) => id);
+    const unit = (id: string) => {
+        const found = [...result.components.values()]
+            .flatMap(component => [component.unit, ...(component.graph?.nodes ?? [])])
+            .find(each => each.label === id || each.id === id);
+        if (!found) {
+            throw new Error(`no unit ${id}`);
+        }
+        return found;
+    };
 
     it('is the file of the component, set together with the view', () => {
         const store = storeWithResult();
@@ -55,9 +59,9 @@ describe('the selection of a component view', () => {
     it('is the file of the component when the result comes later', () => {
         const store = createStore();
         store.set(componentIdAtom, app);
-        expect(selectedIds(store)).toBeUndefined();
+        expect(selectedIds(store)).toEqual([]);
 
-        store.set(showResultAtom, result);
+        store.set(analysisAtom, doneAnalysis(result));
 
         expect(selectedIds(store)).toEqual([app]);
     });
@@ -65,7 +69,7 @@ describe('the selection of a component view', () => {
     it('stays when the view is left or set again', () => {
         const store = storeWithResult();
         store.set(componentIdAtom, app);
-        store.set(selectNodeAtom, { id: 'render' });
+        store.set(selectUnitAtom, unit('render'));
 
         store.set(componentIdAtom, app);
         expect(selectedIds(store)).toEqual(['render']);
@@ -76,11 +80,11 @@ describe('the selection of a component view', () => {
 
     it('stays for an unknown component, which shows the app view', () => {
         const store = storeWithResult();
-        store.set(selectNodeAtom, { id: 'a' });
+        store.set(selectUnitAtom, unit('/mini/src/components/Footer.js#Footer'));
 
         store.set(componentIdAtom, '/mini/src/Nope.js#Nope');
 
-        expect(selectedIds(store)).toEqual(['a']);
+        expect(selectedIds(store)).toEqual(['/mini/src/components/Footer.js#Footer']);
     });
 });
 
@@ -102,7 +106,7 @@ describe('viewGraphAtom', () => {
         const componentGraph = store.get(viewGraphAtom);
         expect(componentGraph?.view).toBe('component');
         expect(componentGraph?.graph.nodes.map(node => node.id)).toEqual(
-            result.fileMap['/mini/src/App.js']?.components?.App?.graph?.nodes.map(node => node.id)
+            result.components.get('/mini/src/App.js#App')?.graph?.nodes.map(node => node.id)
         );
     });
 

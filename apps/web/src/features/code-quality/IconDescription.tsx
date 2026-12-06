@@ -1,5 +1,5 @@
 import type { VisualIcon } from '@qualivis/core';
-import { Alert } from 'common-components';
+import { QualiAlert } from '@qualivis/qualicomps';
 
 const variantOf = { warn: 'warning', error: 'danger' } as const;
 
@@ -10,7 +10,7 @@ const variantOf = { warn: 'warning', error: 'danger' } as const;
 export const IconDescription = ({ icon }: { icon: VisualIcon }) => {
     const { text, link } = icon.description;
     return (
-        <Alert variant={variantOf[icon.class]} icon={icon.icon}>
+        <QualiAlert variant={variantOf[icon.class]} icon={icon.icon}>
             {text}
             {link && (
                 <>
@@ -21,6 +21,6 @@ export const IconDescription = ({ icon }: { icon: VisualIcon }) => {
                     {')'}
                 </>
             )}
-        </Alert>
+        </QualiAlert>
     );
 };

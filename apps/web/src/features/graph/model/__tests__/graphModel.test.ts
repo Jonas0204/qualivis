@@ -18,7 +18,7 @@ beforeAll(() => {
 });
 
 const show = (state: GraphModelState, viewGraph: ViewGraph, saved: SavedViews = new WeakMap()) =>
-    graphModel(state, { type: 'show', viewGraph, nodeSizesBasedOnMetrics: true, saved });
+    graphModel(state, { type: 'show', viewGraph, saved });
 
 /** The model after a layout: every node somewhere. */
 const laidOut = (state: GraphModelState) => {
@@ -44,7 +44,7 @@ describe('graphModel', () => {
         expect(app.graph.nodes.every(node => !('x' in node))).toBe(true);
     });
 
-    it('shows a view again with its positions when the nodes and their sizes fit', () => {
+    it('shows a view again with its positions when the nodes and their size metric fit', () => {
         const before = laidOut(show(initialGraphModel, app));
         const nodes = before.shown?.model.nodes ?? [];
         const saved: SavedViews = new WeakMap([
@@ -54,9 +54,7 @@ describe('graphModel', () => {
                     positions: new Map(nodes.map(node => [node.id, node])),
                     running: false,
                     transform: { k: 2, x: 0, y: 0 },
-                    zoomStyle: {},
                     sizeMetric: graphSettings.defaultSizeMetric,
-                    nodeSizesBasedOnMetrics: true,
                 },
             ],
         ]);
@@ -65,23 +63,18 @@ describe('graphModel', () => {
         expect(again.shown?.restored).toBe(saved.get(app.graph));
         expect(positions(again)).toEqual(positions(before));
 
-        const otherSizes = graphModel(before, {
-            type: 'show',
-            viewGraph: app,
-            nodeSizesBasedOnMetrics: false,
-            saved,
-        });
-        expect(otherSizes.shown?.restored).toBeUndefined();
+        const otherMetric = graphModel(before, { type: 'sizeBy', metric: 'cyclomatic' });
+        expect(show(otherMetric, app, saved).shown?.restored).toBeUndefined();
     });
 
     it('resets a component-only metric for the component view and keeps it on clear', () => {
         const jsx = graphModel(show(initialGraphModel, app), {
             type: 'sizeBy',
-            metric: 'sloc.jsx',
+            metric: 'jsxLoc',
         });
 
         expect(graphModel(jsx, { type: 'clear' })).toEqual({
-            sizeMetric: 'sloc.jsx',
+            sizeMetric: 'jsxLoc',
             shown: undefined,
         });
         expect(show(jsx, component).sizeMetric).toBe(graphSettings.defaultSizeMetric);

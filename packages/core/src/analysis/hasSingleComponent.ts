@@ -1,4 +1,4 @@
-import type { FileMap } from '../model/fileMap';
+import type { FileMap } from './traversalTypes';
 
 /**
  * True if the project has exactly one file with exactly one component; the app graph is then

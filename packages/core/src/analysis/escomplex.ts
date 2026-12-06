@@ -1,7 +1,7 @@
 import pathBrowserify from 'path-browserify';
 import _ESComplexProject from 'typhonjs-escomplex-project/dist/ESComplexProject';
-import type { EscomplexReport } from '../model/report';
 import { calculateProjectMetrics, type ProjectReport } from './basicMetrics/projectMetrics';
+import type { EscomplexReport } from './escomplexReport';
 import { cjsDefault } from './interop';
 
 const ESComplexProject = cjsDefault(_ESComplexProject);

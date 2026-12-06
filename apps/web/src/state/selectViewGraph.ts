@@ -1,47 +1,24 @@
-import {
-    type AnalysisResult,
-    type Component,
-    type FileMap,
-    type Graph,
-    hasSingleComponent,
-    type View,
-} from '@qualivis/core';
+import type { AnalysisResult, Graph, View } from '@qualivis/core';
 
 /** The graph of a view as the analysis has it (no copy) and the view it is shown in. */
 export type ViewGraph = { graph: Graph; view: View };
 
-/** The file and the name of a component id `<file>#<component>`. */
-export const splitComponentId = (componentId: string) => {
-    const [fileName = '', componentName = ''] = componentId.split('#');
-    return { fileName, componentName };
-};
-
-/** The component of an id; own keys only, so URL ids like `#constructor` find nothing. */
-export const findComponent = (fileMap: FileMap, componentId: string): Component | undefined => {
-    const { fileName, componentName } = splitComponentId(componentId);
-    const components = Object.hasOwn(fileMap, fileName) ? fileMap[fileName]?.components : undefined;
-    return components && Object.hasOwn(components, componentName)
-        ? components[componentName]
-        : undefined;
-};
-
 /**
- * The graph to show, and its view: the component
- * graph for `componentId`, the only component's graph, or the app graph. An unknown componentId
- * shows the app graph as app view (useUrlState also removes it from the URL).
+ * The graph to show, and its view: the component graph for `componentId`, the only component's
+ * graph (the app graph is then empty), or the app graph. An id the analysis does not know, or one
+ * of a component without a graph, shows the app graph.
  */
 export const selectViewGraph = (
-    { fileMap, appGraph }: AnalysisResult,
+    { components, appGraph }: AnalysisResult,
     componentId: string | undefined
 ): ViewGraph | undefined => {
-    const component = componentId ? findComponent(fileMap, componentId) : undefined;
-    if (component) {
-        return component.graph ? { graph: component.graph, view: 'component' } : undefined;
+    const graph = componentId === undefined ? undefined : components.get(componentId)?.graph;
+    if (graph) {
+        return { graph, view: 'component' };
     }
-    // if only one component show its graph instead of the app graph
-    if (hasSingleComponent(fileMap)) {
-        const graph = Object.values(Object.values(fileMap)[0]?.components ?? {})[0]?.graph;
-        return graph ? { graph, view: 'component' } : undefined;
+    if (appGraph.nodes.length === 0) {
+        const only = components.values().next().value?.graph;
+        return only ? { graph: only, view: 'component' } : undefined;
     }
     return { graph: appGraph, view: 'app' };
 };

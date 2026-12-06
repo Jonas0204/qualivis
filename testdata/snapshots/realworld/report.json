@@ -2202,10 +2202,8 @@
             "paramCount": 1,
             "sloc": {
               "logical": 16,
-              "physical": 48,
-              "jsx": 21
-            },
-            "maxJsxNesting": 3
+              "physical": 48
+            }
           },
           "errors": [],
           "lineEnd": 80,
@@ -3013,8 +3011,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 6,
-            "physical": 28,
-            "jsx": 15
+            "physical": 28
           },
           "errors": [],
           "lineEnd": 39,
@@ -3024,8 +3021,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -3308,8 +3304,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 21,
-            "jsx": 16
+            "physical": 21
           },
           "errors": [],
           "lineEnd": 25,
@@ -3319,8 +3314,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -3538,8 +3532,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 4,
-            "physical": 29,
-            "jsx": 22
+            "physical": 29
           },
           "errors": [],
           "lineEnd": 33,
@@ -3549,8 +3542,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -3737,8 +3729,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 4,
-            "physical": 33,
-            "jsx": 24
+            "physical": 33
           },
           "errors": [],
           "lineEnd": 38,
@@ -3748,8 +3739,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -3974,10 +3964,8 @@
             "paramCount": 2,
             "sloc": {
               "logical": 19,
-              "physical": 46,
-              "jsx": 21
-            },
-            "maxJsxNesting": 4
+              "physical": 46
+            }
           },
           "errors": [],
           "lineEnd": 56,
@@ -4580,8 +4568,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 17,
-            "jsx": 13
+            "physical": 17
           },
           "errors": [],
           "lineEnd": 20,
@@ -4591,8 +4578,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -4930,8 +4916,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 5,
-            "physical": 15,
-            "jsx": 3
+            "physical": 15
           },
           "errors": [],
           "lineEnd": 25,
@@ -4941,8 +4926,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -5297,10 +5281,8 @@
             "paramCount": 1,
             "sloc": {
               "logical": 19,
-              "physical": 75,
-              "jsx": 51
-            },
-            "maxJsxNesting": 8
+              "physical": 75
+            }
           },
           "errors": [],
           "lineEnd": 95,
@@ -5998,8 +5980,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 7,
-            "physical": 32,
-            "jsx": 18
+            "physical": 32
           },
           "errors": [],
           "lineEnd": 36,
@@ -6009,8 +5990,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -6468,8 +6448,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 8,
-            "physical": 57,
-            "jsx": 39
+            "physical": 57
           },
           "errors": [],
           "lineEnd": 77,
@@ -6479,8 +6458,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 6
+          "nestedMethods": []
         },
         {
           "cyclomatic": 2,
@@ -6941,10 +6919,8 @@
             "paramCount": 7,
             "sloc": {
               "logical": 63,
-              "physical": 144,
-              "jsx": 78
-            },
-            "maxJsxNesting": 12
+              "physical": 144
+            }
           },
           "errors": [],
           "lineEnd": 176,
@@ -8212,10 +8188,8 @@
             "paramCount": 0,
             "sloc": {
               "logical": 3,
-              "physical": 18,
-              "jsx": 12
-            },
-            "maxJsxNesting": 4
+              "physical": 18
+            }
           },
           "errors": [],
           "lineEnd": 89,
@@ -8385,8 +8359,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 28,
-            "jsx": 21
+            "physical": 28
           },
           "errors": [],
           "lineEnd": 31,
@@ -8396,8 +8369,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         },
         {
           "cyclomatic": 2,
@@ -8446,8 +8418,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 38,
-            "jsx": 30
+            "physical": 38
           },
           "errors": [],
           "lineEnd": 70,
@@ -8457,8 +8428,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -8629,8 +8599,7 @@
           "paramCount": 2,
           "sloc": {
             "logical": 4,
-            "physical": 15,
-            "jsx": 8
+            "physical": 15
           },
           "errors": [],
           "lineEnd": 17,
@@ -8641,8 +8610,7 @@
             "token"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -8869,10 +8837,8 @@
             "paramCount": 0,
             "sloc": {
               "logical": 11,
-              "physical": 42,
-              "jsx": 23
-            },
-            "maxJsxNesting": 7
+              "physical": 42
+            }
           },
           "errors": [],
           "lineEnd": 71,
@@ -9607,8 +9573,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 5,
-            "physical": 19,
-            "jsx": 7
+            "physical": 19
           },
           "errors": [],
           "lineEnd": 25,
@@ -9618,8 +9583,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -9713,8 +9677,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 16,
-            "jsx": 8
+            "physical": 16
           },
           "errors": [],
           "lineEnd": 42,
@@ -9724,8 +9687,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -9814,8 +9776,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 13,
-            "jsx": 5
+            "physical": 13
           },
           "errors": [],
           "lineEnd": 56,
@@ -9825,8 +9786,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 3
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -10015,8 +9975,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 1,
-            "physical": 27,
-            "jsx": 23
+            "physical": 27
           },
           "errors": [],
           "lineEnd": 94,
@@ -10026,8 +9985,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         }
       ],
       "aggregateAverage": {
@@ -10213,8 +10171,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 7,
-            "physical": 31,
-            "jsx": 21
+            "physical": 31
           },
           "errors": [],
           "lineEnd": 34,
@@ -10224,8 +10181,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 4
+          "nestedMethods": []
         },
         {
           "cyclomatic": 1,
@@ -10546,10 +10502,8 @@
             "paramCount": 1,
             "sloc": {
               "logical": 10,
-              "physical": 22,
-              "jsx": 11
-            },
-            "maxJsxNesting": 4
+              "physical": 22
+            }
           },
           "errors": [],
           "lineEnd": 24,
@@ -11058,8 +11012,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 10,
-            "physical": 46,
-            "jsx": 25
+            "physical": 46
           },
           "errors": [],
           "lineEnd": 56,
@@ -11069,8 +11022,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 6
+          "nestedMethods": []
         },
         {
           "cyclomatic": 2,
@@ -11500,10 +11452,8 @@
             "paramCount": 5,
             "sloc": {
               "logical": 23,
-              "physical": 71,
-              "jsx": 49
-            },
-            "maxJsxNesting": 8
+              "physical": 71
+            }
           },
           "errors": [],
           "lineEnd": 95,
@@ -12516,10 +12466,8 @@
             "paramCount": 0,
             "sloc": {
               "logical": 16,
-              "physical": 91,
-              "jsx": 61
-            },
-            "maxJsxNesting": 7
+              "physical": 91
+            }
           },
           "errors": [],
           "lineEnd": 167,
@@ -12872,8 +12820,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 3,
-            "physical": 12,
-            "jsx": 5
+            "physical": 12
           },
           "errors": [],
           "lineEnd": 24,
@@ -12883,8 +12830,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         },
         {
           "cyclomatic": 4,
@@ -12938,8 +12884,7 @@
           "paramCount": 1,
           "sloc": {
             "logical": 10,
-            "physical": 31,
-            "jsx": 7
+            "physical": 31
           },
           "errors": [],
           "lineEnd": 56,
@@ -12949,8 +12894,7 @@
             "props"
           ],
           "maxNestedMethodDepth": 0,
-          "nestedMethods": [],
-          "maxJsxNesting": 2
+          "nestedMethods": []
         },
         {
           "cyclomatic": 2,
@@ -13503,10 +13447,8 @@
             "paramCount": 1,
             "sloc": {
               "logical": 12,
-              "physical": 34,
-              "jsx": 17
-            },
-            "maxJsxNesting": 4
+              "physical": 34
+            }
           },
           "errors": [],
           "lineEnd": 51,
@@ -14190,10 +14132,8 @@
             "paramCount": 7,
             "sloc": {
               "logical": 28,
-              "physical": 83,
-              "jsx": 58
-            },
-            "maxJsxNesting": 8
+              "physical": 83
+            }
           },
           "errors": [],
           "lineEnd": 111,
@@ -15307,10 +15247,8 @@
             "paramCount": 4,
             "sloc": {
               "logical": 47,
-              "physical": 115,
-              "jsx": 58
-            },
-            "maxJsxNesting": 5
+              "physical": 115
+            }
           },
           "errors": [],
           "lineEnd": 125,
@@ -15803,10 +15741,8 @@
             "paramCount": 0,
             "sloc": {
               "logical": 2,
-              "physical": 31,
-              "jsx": 25
-            },
-            "maxJsxNesting": 6
+              "physical": 31
+            }
           },
           "errors": [],
           "lineEnd": 169,

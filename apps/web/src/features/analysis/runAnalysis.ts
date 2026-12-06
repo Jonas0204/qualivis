@@ -2,9 +2,10 @@ import { analyzeProjectAsync, analyzeWorkspaceAsync, type ProjectFiles } from '@
 import { errorText } from '../../lib/errorText';
 import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
-import { deselectAtom } from '../../state/selectionAtoms';
+import { componentIdAtom } from '../../state/componentIdAtom';
+import { resetSelectionAtom } from '../../state/selectionAtoms';
 import type { StateStore } from '../../state/stateStore';
-import { componentIdAtom, showResultAtom, viewModeAtom } from '../../state/viewAtoms';
+import { viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {
     /** Without an app folder: all source files to the analysis. */
@@ -44,7 +45,7 @@ export const runAnalysis = async (
     store.set(viewModeAtom, 'graph');
     store.set(componentIdAtom, undefined);
     // Nothing stays selected from the project before.
-    store.set(deselectAtom);
+    store.set(resetSelectionAtom);
 
     const options = {
         signal,
@@ -63,7 +64,7 @@ export const runAnalysis = async (
             return;
         }
         recordDuration('analysis', performance.now() - startedAt);
-        store.set(showResultAtom, result);
+        store.set(analysisAtom, { progress: undefined, result, error: undefined });
     } catch (error) {
         if (signal.aborted) {
             return;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadFixture } from '../../../test/loadFixture';
-import { type AnalysisResult, analyzeProjectAsync } from '../../analysis/analyzeProject';
+import { analyzeProjectAsync } from '../../analysis/analyzeProject';
 import { isComponentFile } from '../../analysis/isComponentFile';
-import type { Graph } from '../../model/graph';
+import type { AnalysisResult, Graph } from '../../model/analysis';
 import { analyzeWorkspaceAsync } from '../analyzeWorkspace';
 import type { ProjectFiles } from '../projectFiles';
 import { isConfigFile } from '../projectFiles';
@@ -35,15 +35,6 @@ describe('analyzeWorkspaceAsync in the monorepo fixture', () => {
             'Page → Header',
             'Root → Page',
         ]);
-    });
-
-    it('puts the original code back into the file map', async () => {
-        const { fileMap } = await analyzeWorkspaceAsync(project, {
-            appDir: '/monorepo/apps/web-a',
-        });
-        const header = '/monorepo/apps/web-a/components/page/Header.tsx';
-        expect(fileMap[header]?.code).toBe(files.find(({ path }) => path === header)?.code);
-        expect(fileMap[header]?.code).toContain("from '@demo/ui/components/button/Button'");
     });
 
     it('gives Other → Swatch for app web-b', async () => {

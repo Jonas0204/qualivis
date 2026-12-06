@@ -59,14 +59,13 @@ export type DebugConsole = {
 type WindowWithConsole = Window & { qualivis?: DebugConsole };
 
 const graphSizes = (result: AnalysisResult | undefined) => {
-    const components = Object.values(result?.fileMap ?? {}).flatMap(file =>
-        Object.values(file.components ?? {}).map(component => ({
-            nodes: component.graph?.nodes.length ?? 0,
-            links: component.graph?.links.length ?? 0,
-        }))
-    );
+    const all = [...(result?.components.values() ?? [])];
+    const components = all.map(({ graph }) => ({
+        nodes: graph?.nodes.length ?? 0,
+        links: graph?.links.length ?? 0,
+    }));
     return {
-        files: Object.keys(result?.fileMap ?? {}).length,
+        files: new Set(all.map(component => component.file)).size,
         components: components.length,
         appGraph: {
             nodes: result?.appGraph.nodes.length ?? 0,

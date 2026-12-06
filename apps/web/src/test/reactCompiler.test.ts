@@ -12,7 +12,7 @@ const babel = require('@babel/core') as {
 const compilerPlugin = require.resolve('babel-plugin-react-compiler');
 
 const src = join(import.meta.dirname, '..');
-const commonComponents = join(src, '../../../common-components');
+const qualicomps = join(src, '../../../packages/qualicomps');
 
 /** The sources of a folder: no tests and no test helpers. */
 const sources = (dir: string): string[] =>
@@ -25,7 +25,7 @@ const sources = (dir: string): string[] =>
         return /\.tsx?$/.test(entry.name) ? [path] : [];
     });
 
-/** Relative to the app; files of common-components start with `../../../common-components/`. */
+/** Relative to the app; files of qualicomps start with `../../../packages/qualicomps/`. */
 const name = (file: string) => relative(src, file).split(sep).join('/');
 
 type Detail = { reason?: unknown; options?: { reason?: unknown } };
@@ -68,15 +68,13 @@ const compile = (file: string) => {
 
 describe('React Compiler', () => {
     // A component or hook it skips runs without memoization, silently.
-    it('compiles every component and hook of the app and of common-components', () => {
-        const results = [...sources(src), ...sources(join(commonComponents, 'components'))].map(
-            compile
-        );
+    it('compiles every component and hook of the app and of qualicomps', () => {
+        const results = [...sources(src), ...sources(join(qualicomps, 'components'))].map(compile);
 
         // These two hand a ref to the trigger they draw; they keep their useCallback.
         expect(results.flatMap(({ found }) => found)).toEqual([
-            expect.stringContaining('common-components/components/Popover/Popover.tsx'),
-            expect.stringContaining('common-components/components/Tooltip/Tooltip.tsx'),
+            expect.stringContaining('qualicomps/components/QualiPopover/QualiPopover.tsx'),
+            expect.stringContaining('qualicomps/components/QualiTooltip/QualiTooltip.tsx'),
         ]);
         // It compiles at all: a setup that compiles nothing reports no problem either.
         expect(results.flatMap(({ compiled }) => compiled)).toEqual(
@@ -85,7 +83,7 @@ describe('React Compiler', () => {
                 'features/graph/canvas/GraphNodes.tsx',
                 'features/graph/model/useGraphModel.ts',
                 'features/graph/scene/useGraphScene.ts',
-                '../../../common-components/components/Accordion/Accordion.tsx',
+                '../../../packages/qualicomps/components/QualiAccordion/QualiAccordion.tsx',
             ])
         );
     });

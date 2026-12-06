@@ -65,7 +65,7 @@
         },
         {
             "includes": [
-                "packages/core/src/analysis/{findReport,generateAppGraph,isComponentFile,nestedStringAccess,parser,traverse,traverseClassComponent,traverseFunctionComponent,traverseHelper}.ts"
+                "packages/core/src/analysis/{generateAppGraph,isComponentFile,parser,traverse,traverseClassComponent,traverseFunctionComponent,traverseHelper}.ts"
             ],
             "formatter": { "enabled": false },
             "linter": {

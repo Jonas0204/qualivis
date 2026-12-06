@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { FileMap } from '../../model/fileMap';
 import { findByPathStart } from '../findByPathStart';
 import { generateAppGraph } from '../generateAppGraph';
+import type { FileMap } from '../traversalTypes';
 
 describe('findByPathStart', () => {
     const find = (paths: readonly string[], start: string) =>
@@ -61,7 +61,7 @@ describe('generateAppGraph', () => {
             '/app/b.js': component(),
         } as unknown as FileMap;
 
-        generateAppGraph(fileMap, [], { modules: [] });
+        generateAppGraph(fileMap, []);
 
         expect(error.mock.calls.flat().filter(text => /^File path/.test(text))).toEqual([
             'File path not found: /app/Missing (/app/a.js)',

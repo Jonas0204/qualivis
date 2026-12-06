@@ -1,5 +1,4 @@
-import type { VisualNode } from '@qualivis/core';
-import type { SelectableNode } from '../../../state/selection';
+import type { Unit, VisualNode } from '@qualivis/core';
 import { type NodeHit, nodeAt } from './sceneIndex';
 
 /** What clicks and the pointer do to the graph; the scene connects it to the current run. */
@@ -7,7 +6,7 @@ export type InteractionHandlers = {
     /** The drawn nodes; undefined while no layout runs. */
     nodes: () => readonly VisualNode[] | undefined;
     drag: (node: VisualNode, event: PointerEvent) => void;
-    select: (node: SelectableNode) => void;
+    select: (unit: Unit) => void;
     deselect: () => void;
     remove: (nodeId: string) => void;
     open: (componentId: string) => void;
@@ -15,23 +14,26 @@ export type InteractionHandlers = {
     fadeIn: () => void;
 };
 
+/** The functions of an app view node (its preview circles). */
+const functionsOf = ({ unit }: VisualNode) => (unit.type === 'component' ? unit.functions : []);
+
 /**
- * Clicks on a node: a preview circle selects its function (raw graph nodes have no icons), the
- * overlay circle selects the node or removes it with Ctrl; each fades to the node, only the
- * removal does not: the node is gone and the layout restarts.
+ * Clicks on a node: a preview circle selects its function, the overlay circle selects the node
+ * or removes it with Ctrl; each fades to the node, only the removal does not: the node is gone
+ * and the layout restarts.
  */
 const click = (hit: NodeHit, event: MouseEvent, handlers: InteractionHandlers) => {
     const { node } = hit;
-    const fn = hit.fn === undefined ? undefined : node.functions?.[hit.fn];
+    const fn = hit.fn === undefined ? undefined : functionsOf(node)[hit.fn];
     if (fn) {
-        handlers.select({ id: fn.id, label: fn.label, type: fn.type, report: fn.report });
+        handlers.select(fn);
     } else if (hit.overlay && event.ctrlKey) {
         // Also no deselect by the background.
         event.stopPropagation();
         handlers.remove(node.id);
         return;
     } else if (hit.overlay) {
-        handlers.select(node);
+        handlers.select(node.unit);
     }
     handlers.fadeTo(node.id);
 };
@@ -73,14 +75,13 @@ export const bindNodeEvents = (layer: SVGGElement, handlers: InteractionHandlers
         },
         { signal }
     );
-    // A component of the app graph with
-    // inner functions opens its component view (useUrlState adds `?id=`). Components without a
-    // graph have no functions; there nothing happens.
+    // A component of the app graph with inner functions opens its component view. Components
+    // without a graph have no functions; there nothing happens.
     layer.addEventListener(
         'dblclick',
         event => {
             const node = hitOf(event.target)?.node;
-            if (node?.id.startsWith('/') && (node.functions?.length ?? 0) >= 1) {
+            if (node?.id.startsWith('/') && functionsOf(node).length >= 1) {
                 handlers.open(node.id);
             }
         },

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Graph } from '../../model/graph';
+import { fn } from '../../../test/units';
+import type { Graph } from '../../model/analysis';
 import { connectedNodes, isLinkHighlighted, type LinkEnds, withoutNodes } from '../connectivity';
 
 const link = (source: string, target: string): LinkEnds => ({
@@ -12,22 +13,18 @@ const chain = [link('a', 'b'), link('b', 'c'), link('c', 'd'), link('e', 'c')];
 
 describe('connectedNodes', () => {
     it('finds incoming, outgoing and indirect nodes along outgoing links', () => {
-        expect(connectedNodes('b', chain, { indirect: true })).toEqual({
+        expect(connectedNodes('b', chain)).toEqual({
             incoming: ['a'],
             outgoing: ['c'],
             indirect: ['d'],
         });
     });
 
-    it('finds no indirect nodes without the setting', () => {
-        expect(connectedNodes('b', chain, { indirect: false }).indirect).toEqual([]);
-    });
-
     it('stops in a cycle and leaves out the focus and nodes already found', () => {
         // a → b → c → a and c → b: from b the search reaches a, then b and c again.
         const cycle = [link('a', 'b'), link('b', 'c'), link('c', 'a'), link('c', 'b')];
 
-        expect(connectedNodes('b', cycle, { indirect: true })).toEqual({
+        expect(connectedNodes('b', cycle)).toEqual({
             incoming: ['a', 'c'],
             outgoing: ['c'],
             indirect: ['a'],
@@ -43,7 +40,7 @@ describe('connectedNodes', () => {
             link('c', 'd'),
         ];
 
-        expect(connectedNodes('a', twice, { indirect: true })).toEqual({
+        expect(connectedNodes('a', twice)).toEqual({
             incoming: [],
             outgoing: ['b', 'c'],
             indirect: ['d'],
@@ -59,12 +56,12 @@ describe('connectedNodes', () => {
             link('c', 'e'),
         ];
 
-        expect(connectedNodes('a', tree, { indirect: true }).indirect).toEqual(['d', 'e', 'f']);
+        expect(connectedNodes('a', tree).indirect).toEqual(['d', 'e', 'f']);
     });
 });
 
 describe('isLinkHighlighted', () => {
-    const { outgoing, indirect } = connectedNodes('b', chain, { indirect: true });
+    const { outgoing, indirect } = connectedNodes('b', chain);
     const outgoingAndIndirect = new Set([...outgoing, ...indirect]);
 
     it('keeps links that touch the focus', () => {
@@ -83,7 +80,7 @@ describe('isLinkHighlighted', () => {
 
 describe('withoutNodes', () => {
     const graph: Graph = {
-        nodes: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+        nodes: [fn('a'), fn('b'), fn('c')],
         links: [
             { source: 'a', target: 'b' },
             { source: 'b', target: 'c' },
@@ -93,7 +90,7 @@ describe('withoutNodes', () => {
 
     it('drops the nodes and every link that touches them', () => {
         expect(withoutNodes(graph, ['b'])).toEqual({
-            nodes: [{ id: 'a' }, { id: 'c' }],
+            nodes: [fn('a'), fn('c')],
             links: [{ source: 'a', target: 'c' }],
         });
     });

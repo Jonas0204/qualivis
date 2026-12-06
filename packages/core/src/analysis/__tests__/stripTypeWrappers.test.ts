@@ -13,6 +13,6 @@ describe('type-only expressions', () => {
             '};',
         ].join('\n');
         const result = analyzeProject([{ path: '/app/src/sum.ts', code }]);
-        expect(result.report).toBeDefined();
+        expect(result.components.size).toBe(0);
     });
 });

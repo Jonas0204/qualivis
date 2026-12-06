@@ -34,27 +34,27 @@ const nonComponentFiles: SourceFile[] = [
 describe('analyzeProject', () => {
     it('returns an empty result for an empty project', () => {
         const result = analyzeProject([]);
-        expect(result.fileMap).toEqual({});
+        expect(result.components.size).toBe(0);
         expect(result.appGraph).toEqual({ nodes: [], links: [] });
     });
 
     it('leaves out files without components', () => {
-        expect(Object.keys(analyzeProject([...nonComponentFiles, child]).fileMap)).toEqual([
-            '/p/src/Child.js',
+        expect([...analyzeProject([...nonComponentFiles, child]).components.keys()]).toEqual([
+            '/p/src/Child.js#Child',
         ]);
     });
 
     it('skips the app graph for a single component but builds its component graph', () => {
-        const { fileMap, appGraph } = analyzeProject([child]);
+        const { components, appGraph } = analyzeProject([child]);
         expect(appGraph).toEqual({ nodes: [], links: [] });
-        expect(Object.keys(fileMap)).toEqual(['/p/src/Child.js']);
-        expect(fileMap['/p/src/Child.js']?.components?.Child?.graph?.nodes.length).toBeGreaterThan(
-            0
-        );
+        expect([...components.keys()]).toEqual(['/p/src/Child.js#Child']);
+        expect(components.get('/p/src/Child.js#Child')?.graph?.nodes.length).toBeGreaterThan(0);
     });
 
     it('links a component to the component it renders in the app graph', () => {
-        const { appGraph } = analyzeProject([app, child]);
+        const { appGraph, components } = analyzeProject([app, child]);
+        // The nodes of the app graph are the units of the components.
+        expect(appGraph.nodes[1]).toBe(components.get('/p/src/Child.js#Child')?.unit);
         expect(appGraph.nodes.map(n => n.id)).toEqual([
             '/p/src/App.js#App',
             '/p/src/Child.js#Child',
@@ -70,14 +70,15 @@ describe('analyzeProject', () => {
             code: "import Card from './Card';\nexport default function App() { return <Card />; }",
         };
         const analyzeCard = (code: string) => {
-            const { fileMap, appGraph } = analyzeProject([
+            const { components, appGraph } = analyzeProject([
                 importer,
                 { path: '/p/src/Card.js', code },
             ]);
+            const card = [...components.values()].filter(({ file }) => file === '/p/src/Card.js');
             return {
-                components: Object.keys(fileMap['/p/src/Card.js']?.components ?? {}),
+                components: card.map(({ name }) => name),
                 links: appGraph.links.map(link => link.target),
-                graph: fileMap['/p/src/Card.js']?.components?.default?.graph,
+                graph: components.get('/p/src/Card.js#default')?.graph,
             };
         };
 
@@ -101,11 +102,11 @@ describe('analyzeProject', () => {
             expect(links).toEqual(['/p/src/Card.js#Card']);
         });
 
-        it('has its inner functions and reports in the component graph', () => {
+        it('has its inner functions and metrics in the component graph', () => {
             const { graph } = analyzeCard(
                 'export default function () {\n  const open = () => 1;\n  return <a onClick={open} />;\n}'
             );
-            expect(graph?.nodes.map(node => [node.id, Boolean(node.report)])).toEqual([
+            expect(graph?.nodes.map(node => [node.id, Boolean(node.metrics)])).toEqual([
                 ['default#1', true],
                 ['open#2', true],
             ]);

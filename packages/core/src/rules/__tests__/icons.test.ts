@@ -1,43 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import type { Node } from '../../model/graph';
-import type { MetricReport } from '../../model/report';
+import { component as componentUnit, fn as functionUnit, metrics } from '../../../test/units';
+import type { FunctionUnit, Metrics, Unit } from '../../model/analysis';
 import { describeIconText, getNodeIcons } from '../icons';
 
-/** A report far below every threshold; `sloc.logical` is not 0. */
-const report = (
-    values: { physical?: number; logical?: number; cyclomatic?: number } = {}
-): MetricReport => ({
-    cyclomatic: values.cyclomatic ?? 1,
-    paramCount: 0,
-    maxJsxNesting: 1,
-    sloc: { physical: values.physical ?? 10, logical: values.logical ?? 5, jsx: 2 },
-    halstead: { difficulty: 1, bugs: 0.01 },
-});
+const fn = (extra: Partial<FunctionUnit> = {}, values: Partial<Metrics> = {}) =>
+    functionUnit('handleClick', { metrics: metrics(values), ...extra });
 
-const fn = (extra: Partial<Node> = {}): Node => ({
-    id: 'handleClick',
-    type: 'innerFunction',
-    kind: 'FunctionComponent',
-    ...extra,
-});
+const component = (extra: Partial<Unit> = {}, values: Partial<Metrics> = {}) =>
+    componentUnit('App', { metrics: metrics(values), ...(extra as object) });
 
-const component = (extra: Partial<Node> = {}): Node => ({
-    id: 'App',
-    type: 'component',
-    kind: 'FunctionComponent',
-    ...extra,
-});
-
-const iconNames = (node: Node, r: MetricReport, view: 'app' | 'component' = 'component') =>
-    getNodeIcons(node, r, view).map(icon => `${icon.icon}/${icon.class}`);
+const iconNames = (node: Unit) => getNodeIcons(node).map(icon => `${icon.icon}/${icon.class}`);
 
 describe('getNodeIcons', () => {
     it('gives no icons for a node below every threshold', () => {
-        expect(getNodeIcons(fn(), report(), 'component')).toEqual([]);
+        expect(getNodeIcons(fn())).toEqual([]);
     });
 
     it('warns at 80 % of a threshold (cyclomatic 7 of 8)', () => {
-        expect(getNodeIcons(fn(), report({ cyclomatic: 7 }), 'component')).toEqual([
+        expect(getNodeIcons(fn({}, { cyclomatic: 7 }))).toEqual([
             {
                 icon: 'warning',
                 class: 'warn',
@@ -49,7 +29,7 @@ describe('getNodeIcons', () => {
     });
 
     it('reports an error for a function at its threshold', () => {
-        const [icon] = getNodeIcons(fn(), report({ cyclomatic: 8 }), 'component');
+        const [icon] = getNodeIcons(fn({}, { cyclomatic: 8 }));
         expect(icon).toEqual({
             icon: 'warning',
             class: 'error',
@@ -60,11 +40,11 @@ describe('getNodeIcons', () => {
     });
 
     it('uses the component texts for components', () => {
-        const [warn] = getNodeIcons(component(), report({ physical: 160 }), 'app');
+        const [warn] = getNodeIcons(component({}, { loc: 160 }));
         expect(warn?.description.text).toBe(
             'This component almost exceeds at least one metric threshold. A solution might be to split it into smaller components.'
         );
-        const [error] = getNodeIcons(component(), report({ physical: 200 }), 'app');
+        const [error] = getNodeIcons(component({}, { loc: 200 }));
         expect(error?.description.text).toBe(
             'This component exceeds at least one metric threshold. A solution might be to split it into smaller components.'
         );
@@ -72,21 +52,17 @@ describe('getNodeIcons', () => {
 
     it('shows only the error when an error comes before a warning', () => {
         // sloc.physical 250 ≥ 200 (error), cyclomatic 25 ≥ 24 = 0.8 × 30 (warning, checked later)
-        expect(iconNames(component(), report({ physical: 250, cyclomatic: 25 }))).toEqual([
-            'warning/error',
-        ]);
+        expect(iconNames(component({}, { loc: 250, cyclomatic: 25 }))).toEqual(['warning/error']);
     });
 
     it('shows only the error when a warning comes before an error', () => {
         // sloc.physical 170 (warning), cyclomatic 30 (error, checked later)
-        expect(iconNames(component(), report({ physical: 170, cyclomatic: 30 }))).toEqual([
-            'warning/error',
-        ]);
+        expect(iconNames(component({}, { loc: 170, cyclomatic: 30 }))).toEqual(['warning/error']);
     });
 
     it('marks empty functions, and then not as helper functions', () => {
         const classFunction = fn({ kind: 'ClassComponent', isUsingThis: false, returnsJSX: false });
-        expect(getNodeIcons(classFunction, report({ logical: 0 }), 'component')).toEqual([
+        expect(getNodeIcons({ ...classFunction, metrics: metrics({ logicalLoc: 0 }) })).toEqual([
             {
                 icon: 'delete',
                 class: 'warn',
@@ -97,7 +73,7 @@ describe('getNodeIcons', () => {
 
     it('suggests a helper for a class function without this and without JSX', () => {
         const classFunction = fn({ kind: 'ClassComponent', isUsingThis: false, returnsJSX: false });
-        expect(getNodeIcons(classFunction, report(), 'component')).toEqual([
+        expect(getNodeIcons(classFunction)).toEqual([
             {
                 icon: 'content_cut',
                 class: 'warn',
@@ -109,23 +85,21 @@ describe('getNodeIcons', () => {
     });
 
     it('suggests no helper when the function uses this or is not a class function', () => {
-        expect(iconNames(fn({ kind: 'ClassComponent', isUsingThis: true }), report())).toEqual([]);
-        expect(iconNames(fn({ kind: 'FunctionComponent', isUsingThis: false }), report())).toEqual(
-            []
-        );
-        expect(iconNames(component({ kind: 'ClassComponent' }), report())).toEqual([]);
+        expect(iconNames(fn({ kind: 'ClassComponent', isUsingThis: true }))).toEqual([]);
+        expect(iconNames(fn({ kind: 'FunctionComponent', isUsingThis: false }))).toEqual([]);
+        expect(iconNames(component({ kind: 'ClassComponent' }))).toEqual([]);
     });
 
     it('suggests a component instead of a helper for a class function returning JSX', () => {
         const jsxFunction = fn({ kind: 'ClassComponent', isUsingThis: false, returnsJSX: true });
-        const texts = getNodeIcons(jsxFunction, report(), 'component').map(i => i.description.text);
+        const texts = getNodeIcons(jsxFunction).map(i => i.description.text);
         expect(texts).toEqual([
             'Functions returning JSX should be components (except for the render function in class components)',
         ]);
     });
 
     it('suggests a component for functions returning JSX, except render', () => {
-        expect(getNodeIcons(fn({ returnsJSX: true }), report(), 'component')).toEqual([
+        expect(getNodeIcons(fn({ returnsJSX: true }))).toEqual([
             {
                 icon: 'content_cut',
                 class: 'warn',
@@ -134,11 +108,11 @@ describe('getNodeIcons', () => {
                 },
             },
         ]);
-        expect(iconNames(fn({ id: 'render', returnsJSX: true }), report())).toEqual([]);
+        expect(iconNames(fn({ id: 'render', returnsJSX: true }))).toEqual([]);
     });
 
     it('recommends composition over inheritance', () => {
-        expect(getNodeIcons(component({ extends: true }), report(), 'app')).toEqual([
+        expect(getNodeIcons(component({ extends: true }))).toEqual([
             {
                 icon: 'device_hub',
                 class: 'warn',
@@ -150,9 +124,9 @@ describe('getNodeIcons', () => {
         ]);
     });
 
-    it('marks deprecated lifecycle methods only in the component view', () => {
+    it('marks deprecated lifecycle methods of class components', () => {
         const method = fn({ id: 'componentWillMount', kind: 'ClassComponent', isUsingThis: true });
-        expect(getNodeIcons(method, report(), 'component')).toEqual([
+        expect(getNodeIcons(method)).toEqual([
             {
                 icon: 'report',
                 class: 'warn',
@@ -164,33 +138,36 @@ describe('getNodeIcons', () => {
                 },
             },
         ]);
-        expect(getNodeIcons(method, report(), 'app')).toEqual([]);
+        expect(getNodeIcons({ ...method, kind: 'FunctionComponent' })).toEqual([]);
     });
 
     it('keeps the order of several icons', () => {
-        const node = fn({
-            id: 'componentWillMount',
-            kind: 'ClassComponent',
-            returnsJSX: true,
-            extends: true,
-        });
-        expect(iconNames(node, report({ logical: 0, cyclomatic: 9 }))).toEqual([
+        const node = fn(
+            { id: 'componentWillMount', kind: 'ClassComponent', returnsJSX: true },
+            { logicalLoc: 0, cyclomatic: 9 }
+        );
+        expect(iconNames(node)).toEqual([
             'warning/error',
             'delete/warn',
             'content_cut/warn',
-            'device_hub/warn',
             'report/warn',
         ]);
+        expect(iconNames(component({ extends: true }, { loc: 250 }))).toEqual([
+            'warning/error',
+            'device_hub/warn',
+        ]);
+    });
+
+    it('gives no icons without metrics', () => {
+        expect(getNodeIcons(component({ extends: true, metrics: undefined }))).toEqual([]);
     });
 });
 
 describe('describeIconText', () => {
     it('appends the link to the text', () => {
-        const [inheritance] = getNodeIcons(component({ extends: true }), report(), 'app');
+        const [inheritance] = getNodeIcons(component({ extends: true }));
         const [deprecated] = getNodeIcons(
-            fn({ id: 'componentWillMount', kind: 'ClassComponent', isUsingThis: true }),
-            report(),
-            'component'
+            fn({ id: 'componentWillMount', kind: 'ClassComponent', isUsingThis: true })
         );
         expect(inheritance && describeIconText(inheritance.description)).toBe(
             'Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)'

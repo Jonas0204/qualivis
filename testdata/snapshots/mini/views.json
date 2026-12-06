@@ -6,8 +6,6 @@
         "id": "/mini/src/App.js#App",
         "width": 54.68428945128219,
         "height": 54.68428945128219,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -88,8 +86,6 @@
         "id": "/mini/src/base/BaseWidget.js#BaseWidget",
         "width": 29.13879513212096,
         "height": 29.13879513212096,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -114,8 +110,6 @@
         "id": "/mini/src/components/Counter.tsx#Counter",
         "width": 38.20103697319962,
         "height": 38.20103697319962,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [
@@ -147,8 +141,6 @@
         "id": "/mini/src/components/Footer.js#Footer",
         "width": 24.092530088080643,
         "height": 24.092530088080643,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -158,8 +150,6 @@
         "id": "/mini/src/components/Header.js#Header",
         "width": 34.18506017616129,
         "height": 34.18506017616129,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [
           {
@@ -183,8 +173,6 @@
         "id": "/mini/src/components/TodoItem.js#TodoItem",
         "width": 26.360774464742065,
         "height": 26.360774464742065,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -194,8 +182,6 @@
         "id": "/mini/src/components/TodoList.jsx#TodoList",
         "width": 32.19456736586892,
         "height": 32.19456736586892,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -205,8 +191,6 @@
         "id": "/mini/src/components/TodoList.jsx#ConnectedTodoList",
         "width": 20,
         "height": 20,
-        "warn": false,
-        "error": false,
         "cluster": null,
         "icons": [],
         "previews": [],
@@ -259,8 +243,6 @@
           "id": "App",
           "width": 40.68428945128219,
           "height": 40.68428945128219,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -268,8 +250,6 @@
           "id": "constructor",
           "width": 31.915382432114615,
           "height": 31.915382432114615,
-          "warn": false,
-          "error": false,
           "cluster": 0,
           "icons": []
         },
@@ -277,8 +257,6 @@
           "id": "helper",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": 1,
           "icons": [
             {
@@ -292,8 +270,6 @@
           "id": "componentDidMount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": 2,
           "icons": []
         },
@@ -301,8 +277,6 @@
           "id": "componentWillMount",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": 3,
           "icons": [
             {
@@ -316,8 +290,6 @@
           "id": "handleIncrement",
           "width": 29.854106607209232,
           "height": 29.854106607209232,
-          "warn": false,
-          "error": false,
           "cluster": 0,
           "icons": []
         },
@@ -325,8 +297,6 @@
           "id": "loadTodos",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": 2,
           "icons": []
         },
@@ -334,8 +304,6 @@
           "id": "computeTotal",
           "width": 29.854106607209232,
           "height": 29.854106607209232,
-          "warn": false,
-          "error": false,
           "cluster": 4,
           "icons": [
             {
@@ -354,8 +322,6 @@
           "id": "emptyMethod",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": 5,
           "icons": [
             {
@@ -369,8 +335,6 @@
           "id": "renderTitle",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": 6,
           "icons": [
             {
@@ -384,8 +348,6 @@
           "id": "render",
           "width": 33.218583234445866,
           "height": 33.218583234445866,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -445,8 +407,6 @@
           "id": "BaseWidget",
           "width": 15.138795132120961,
           "height": 15.138795132120961,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -454,8 +414,6 @@
           "id": "shouldComponentUpdate",
           "width": 19.544100476116796,
           "height": 19.544100476116796,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -463,8 +421,6 @@
           "id": "render",
           "width": 15.957691216057308,
           "height": 15.957691216057308,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -495,8 +451,6 @@
           "id": "Counter#8",
           "width": 24.201036973199617,
           "height": 24.201036973199617,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -504,8 +458,6 @@
           "id": "handleClick#11",
           "width": 22.56758334191025,
           "height": 22.56758334191025,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -513,8 +465,6 @@
           "id": "formatValue#16",
           "width": 27.63953195770684,
           "height": 27.63953195770684,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -522,8 +472,6 @@
           "id": "renderBadge#23",
           "width": 11.283791670955125,
           "height": 11.283791670955125,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": [
             {
@@ -559,8 +507,6 @@
           "id": "Footer#3",
           "width": 10.092530088080641,
           "height": 10.092530088080641,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -574,8 +520,6 @@
           "id": "Header",
           "width": 20.185060176161283,
           "height": 20.185060176161283,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         },
@@ -583,8 +527,6 @@
           "id": "render",
           "width": 34.472552972176075,
           "height": 34.472552972176075,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -604,8 +546,6 @@
           "id": "TodoItem#3",
           "width": 12.360774464742066,
           "height": 12.360774464742066,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }
@@ -619,8 +559,6 @@
           "id": "TodoList#5",
           "width": 18.19456736586892,
           "height": 18.19456736586892,
-          "warn": false,
-          "error": false,
           "cluster": null,
           "icons": []
         }

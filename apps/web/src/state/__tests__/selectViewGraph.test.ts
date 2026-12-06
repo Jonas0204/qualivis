@@ -31,12 +31,12 @@ describe('selectViewGraph', () => {
         const selected = selectViewGraph(mini, '/mini/src/App.js#App');
 
         expect(selected?.view).toBe('component');
-        expect(selected?.graph).toBe(mini.fileMap['/mini/src/App.js']?.components?.App?.graph);
+        expect(selected?.graph).toBe(mini.components.get('/mini/src/App.js#App')?.graph);
     });
 
     it('shows the graph of the only component instead of the empty app graph', () => {
         const selected = selectViewGraph(singleComponent, undefined);
-        const component = singleComponent.fileMap['/app/src/App.js']?.components?.App;
+        const component = singleComponent.components.get('/app/src/App.js#App');
 
         expect(singleComponent.appGraph.nodes).toEqual([]);
         expect(selected?.view).toBe('component');

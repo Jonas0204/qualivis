@@ -1,19 +1,19 @@
-import { nestedStringAccess } from '../analysis/nestedStringAccess';
-import type { Node } from '../model/graph';
-import { qualityMetrics, warningThreshold } from '../model/qualityMetrics';
-import type { MetricReport } from '../model/report';
+import type { Unit } from '../model/analysis';
+import { type MetricId, qualityMetrics, warningThreshold } from '../model/qualityMetrics';
 
 /**
- * Threshold of a quality metric for a node: `${type}.${label || id}` first (checked with
- * `!== undefined`), then `${type}`.
+ * Threshold of a quality metric for a unit: inner functions named render have their own where
+ * there is one; undefined when the unit has none (component-only metrics for functions).
  */
 export const resolveThreshold = (
-    metricId: string,
-    node: Pick<Node, 'type' | 'label' | 'id'>
+    metricId: MetricId,
+    unit: Pick<Unit, 'type' | 'label'>
 ): number | undefined => {
-    const thresholds = qualityMetrics[metricId]?.thresholds;
-    const custom = thresholds?.[`${node.type}.${node.label || node.id}`];
-    return custom !== undefined ? custom : thresholds?.[`${node.type}`];
+    const { thresholds } = qualityMetrics[metricId];
+    if (unit.type === 'component') {
+        return thresholds.component;
+    }
+    return (unit.label === 'render' ? thresholds.render : undefined) ?? thresholds.innerFunction;
 };
 
 export type ThresholdLevel = 'ok' | 'warn' | 'error';
@@ -24,10 +24,3 @@ export type ThresholdLevel = 'ok' | 'warn' | 'error';
  */
 export const thresholdLevel = (value: number, threshold: number): ThresholdLevel =>
     value >= threshold ? 'error' : value >= threshold * warningThreshold ? 'warn' : 'ok';
-
-/**
- * Value of a metric such as `sloc.physical` in a report. Like `nestedStringAccess`, it
- * throws when an intermediate object is missing.
- */
-export const metricValue = (report: MetricReport, metricId: string): number =>
-    nestedStringAccess(report, metricId) as unknown as number;

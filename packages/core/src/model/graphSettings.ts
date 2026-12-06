@@ -1,3 +1,5 @@
+import type { MetricId } from './qualityMetrics';
+
 export const graphSettings = {
     fadeOpacity: 0.1,
     selectedCircleStrokeWidth: 2,
@@ -13,6 +15,6 @@ export const graphSettings = {
     circleStrokeWidth: 1,
     minChargeForce: -400,
     linkDistance: 100,
-    defaultSizeMetric: 'sloc.physical',
+    defaultSizeMetric: 'loc' as MetricId,
     nodeGap: 100,
 };

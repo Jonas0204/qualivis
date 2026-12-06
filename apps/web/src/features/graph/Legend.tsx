@@ -1,6 +1,6 @@
+import { css } from '@emotion/css';
 import type { View } from '@qualivis/core';
-import { Icon, IconProvider } from 'common-components';
-import type { CSSProperties } from 'react';
+import { QualiIcon, QualiIconProvider } from '@qualivis/qualicomps';
 import { type GraphIconName, graphIcons } from './icons/graphIcons';
 
 type LegendProps = { view: View };
@@ -40,51 +40,57 @@ const linkEntries = (view: View): LegendEntry[] =>
               { label: 'Inheritance', icon: 'graph_link_dashed' },
           ];
 
-const legendStyle: CSSProperties = {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    width: 196,
-    padding: '14px 16px',
-    borderTop: 'var(--borderWidth) solid var(--colorBorder)',
-    borderLeft: 'var(--borderWidth) solid var(--colorBorder)',
-    borderTopLeftRadius: 'var(--radiusLarge)',
-    background: 'var(--qv-legend-bg)',
-    color: 'var(--colorText)',
-    cursor: 'default',
-};
+const legendStyle = css`
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 196px;
+    padding: 14px 16px;
+    border-top: var(--borderWidth) solid var(--colorBorder);
+    border-left: var(--borderWidth) solid var(--colorBorder);
+    border-top-left-radius: var(--radiusLarge);
+    background: var(--qv-legend-bg);
+    color: var(--colorText);
+    cursor: default;
+`;
 
-const entriesStyle: CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6,
-    margin: 0,
-    padding: 0,
-    listStyle: 'none',
-};
+const entriesStyle = css`
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+`;
 
-const entryStyle: CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 8,
-    fontSize: 12,
-    fontWeight: 300,
-};
+const headingStyle = css`
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 400;
+`;
+
+const entryStyle = css`
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 300;
+`;
 
 export const Legend = ({ view }: LegendProps) => {
     return (
-        <div style={legendStyle}>
-            <h3 style={{ margin: '0 0 8px', fontSize: 16, fontWeight: 400 }}>Legend</h3>
-            <IconProvider icons={graphIcons}>
-                <ul style={entriesStyle}>
+        <div className={legendStyle}>
+            <h3 className={headingStyle}>Legend</h3>
+            <QualiIconProvider icons={graphIcons}>
+                <ul className={entriesStyle}>
                     {[...nodeEntries, ...linkEntries(view)].map(({ label, icon, appIcon }) => (
-                        <li key={label} style={entryStyle}>
-                            <Icon name={view === 'app' ? (appIcon ?? icon) : icon} size={26} />
+                        <li key={label} className={entryStyle}>
+                            <QualiIcon name={view === 'app' ? (appIcon ?? icon) : icon} size={26} />
                             {label}
                         </li>
                     ))}
                 </ul>
-            </IconProvider>
+            </QualiIconProvider>
         </div>
     );
 };
