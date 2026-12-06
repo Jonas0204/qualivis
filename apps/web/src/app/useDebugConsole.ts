@@ -1,10 +1,9 @@
 import type { AnalysisResult } from '@qualivis/core';
-import { useStore } from 'jotai';
+import { type Store, useStore } from 'jotai';
 import { useEffect } from 'react';
 import { type PerfSnapshot, perfSnapshot, resetPerfStats } from '../lib/perfStats';
 import { round } from '../lib/round';
 import { analysisAtom, analysisStatus } from '../state/analysisAtoms';
-import type { StateStore } from '../state/stateStore';
 import { viewGraphAtom } from '../state/viewAtoms';
 
 /** Long tasks or long animation frames the browser reported. */
@@ -144,7 +143,7 @@ const saveAsFile = (info: DebugInfo) => {
 };
 
 /** Builds the console helper for `store`; `dispose` stops watching long work. */
-const createDebugConsole = (store: StateStore): DebugConsole & { dispose: () => void } => {
+const createDebugConsole = (store: Store): DebugConsole & { dispose: () => void } => {
     const longTasks = watchLongWork('longtask');
     const longFrames = watchLongWork('long-animation-frame');
     const heap = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;

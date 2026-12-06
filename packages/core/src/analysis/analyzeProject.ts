@@ -3,7 +3,6 @@ import { buildResult } from './buildResult';
 import { analyzeModules } from './escomplex';
 import type { EscomplexReport } from './escomplexReport';
 import { generateAppGraph } from './generateAppGraph';
-import { hasSingleComponent } from './hasSingleComponent';
 import { isComponentFile } from './isComponentFile';
 import { parse } from './parser';
 import { sortFiles } from './sortFiles';
@@ -22,6 +21,15 @@ export type AnalyzeAsyncOptions = {
     onProgress?: (percent: number) => void;
     /** An AbortSignal: once aborted, the analysis stops at the next file and rejects. */
     signal?: { readonly aborted: boolean };
+};
+
+/**
+ * True if the project has exactly one file with exactly one component; the app graph is then
+ * skipped.
+ */
+const hasSingleComponent = (fileMap: FileMap): boolean => {
+    const [file, ...others] = Object.values(fileMap);
+    return others.length === 0 && Object.keys(file?.components ?? {}).length === 1;
 };
 
 /**
@@ -75,9 +83,9 @@ const pipeline = function* (files: readonly SourceFile[]): Generator<number, Wit
 
     const report = analyzeModules(asts);
 
-    for (const file of componentFiles) {
-        const { components, defaultExport } = traverse(asts, file.path);
-        fileMap[file.path] = {
+    for (const file of asts) {
+        const { components, defaultExport } = traverse(asts, file);
+        fileMap[file.srcPath] = {
             components,
             defaultExport: defaultExport as string, // null if there is none
         };

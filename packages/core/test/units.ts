@@ -1,5 +1,6 @@
-// Units for the tests of the rules.
-import type { ComponentUnit, FunctionUnit, Metrics } from '../src/model/analysis';
+// Units and view nodes for the tests of the core and the web app.
+import type { ComponentUnit, FunctionUnit, Metrics, Unit } from '../src/model/analysis';
+import type { VisualNode } from '../src/rules/viewModel';
 
 /** Metrics far below every threshold; `logicalLoc` is not 0. */
 export const metrics = (values: Partial<Metrics> = {}): Metrics => ({
@@ -34,5 +35,19 @@ export const component = (id: string, extra: Partial<ComponentUnit> = {}): Compo
     metrics: metrics(),
     extends: false,
     functions: [],
+    ...extra,
+});
+
+/** A node of a view for a unit (a component by default), 20 × 20 without icons. */
+export const visualNode = (
+    id: string,
+    extra: Partial<VisualNode> = {},
+    unit: Unit = component(id)
+): VisualNode => ({
+    id,
+    unit,
+    width: 20,
+    height: 20,
+    icons: [],
     ...extra,
 });

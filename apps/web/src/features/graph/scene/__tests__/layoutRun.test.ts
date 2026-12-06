@@ -1,7 +1,7 @@
+import { visualNode } from '@qualivis/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewGraph } from '../../../../state/selectViewGraph';
 import { fakeLayout } from '../../../../test/fakeLayout';
-import { visualNode } from '../../../../test/units';
 import type { Shown } from '../../model/graphModel';
 import { LayoutRun } from '../layoutRun';
 import { LinkWriter } from '../linkWriter';

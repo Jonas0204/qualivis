@@ -16,6 +16,7 @@ const graph = (overrides: Partial<ForceLayoutOptions> = {}): ForceLayoutOptions 
         ],
         width: 800,
         height: 600,
+        constraints: [],
         ...overrides,
     };
 };
@@ -74,7 +75,7 @@ describe('createWorkerLayout', () => {
     });
 
     it('starts the worker with the nodes and the links by index', () => {
-        const options = graph({ flow: { constraints: [] } });
+        const options = graph({ constraints: [{ left: 1, right: 2 }] });
         const { engine, requests } = startLayout(options);
 
         engine.start();
@@ -95,7 +96,7 @@ describe('createWorkerLayout', () => {
                 ],
                 width: 800,
                 height: 600,
-                flow: { constraints: [] },
+                constraints: [{ left: 1, right: 2 }],
                 atRest: false,
             },
         ]);
@@ -168,7 +169,7 @@ describe('createWorkerLayout', () => {
         expect(requests[0]).toMatchObject({ atRest: false, nodes: [{ x: 40, y: 50 }, {}, {}] });
     });
 
-    it('pins the dragged node to the pointer and releases it unless pinned', () => {
+    it('pins the dragged node to the pointer and releases it after dragging', () => {
         const options = graph();
         const [, second] = options.nodes as [LayoutNode, LayoutNode];
         const { engine, requests, reply } = startLayout(options);
@@ -182,26 +183,9 @@ describe('createWorkerLayout', () => {
         engine.halt();
         expect(requests.at(-1)).toEqual({ type: 'halt' });
 
-        engine.dragEnd(second, { pin: true });
-        expect(second).toMatchObject({ fx: 30, fy: 40 });
-        expect(requests.at(-1)).toEqual({ type: 'dragEnd', node: 1, release: false });
-
-        engine.dragEnd(second, { pin: false });
+        engine.dragEnd(second);
         expect(second).toMatchObject({ fx: null, fy: null });
-        expect(requests.at(-1)).toEqual({ type: 'dragEnd', node: 1, release: true });
-    });
-
-    it('releases a dragged node even with Shift in the flow layout', () => {
-        const options = graph({ flow: { constraints: [] } });
-        const [first] = options.nodes as [LayoutNode];
-        const { engine, requests } = startLayout(options);
-        engine.start();
-
-        engine.drag(first, { x: 1, y: 2 });
-        engine.dragEnd(first, { pin: true });
-
-        expect(first).toMatchObject({ fx: null, fy: null });
-        expect(requests.at(-1)).toEqual({ type: 'dragEnd', node: 0, release: true });
+        expect(requests.at(-1)).toEqual({ type: 'dragEnd', node: 1 });
     });
 
     it('stops for good: ends the worker and takes nothing from it any more', () => {

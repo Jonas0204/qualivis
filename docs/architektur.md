@@ -12,6 +12,7 @@ apps/web (@qualivis/web)   React 19, Vite 8, Jotai 3
   `dom`, und pnpm legt nur deklarierte Pakete an: Verstöße sind Typ- bzw. Auflösungsfehler.
 - `apps/web` importiert nur die Paket-Einstiege (`@qualivis/core`, `@qualivis/qualicomps`).
   `exports` der Pakete gibt nichts anderes frei; knip meldet ungenutzte Exporte des Kerns.
+  Ausnahme: `@qualivis/core/testing` (Fixtures, Test-Units) nur für die Tests der App.
 - In `apps/web` dürfen Features einander nutzen, aber ohne Zyklen. Was mehrere Features ohne
   fachliche Zuordnung brauchen, liegt in `lib/`.
 

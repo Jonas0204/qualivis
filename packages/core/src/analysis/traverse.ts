@@ -17,14 +17,12 @@ import {
 
 const babelTraverse = cjsDefault(_babelTraverse);
 
-export function traverse(asts: AstWithPath[], fileName: string): { components: ComponentMap; defaultExport: string | null } {
-  const ast: t.File = asts.find(theAst => theAst.srcPath === fileName)!.ast;
+export function traverse(
+  asts: AstWithPath[],
+  { ast, srcPath: fileName }: AstWithPath
+): { components: ComponentMap; defaultExport: string | null } {
   const components: ComponentMap = {};
   let defaultExport: string | null = null;
-
-  if (!ast) {
-    console.error('AST not found:', fileName);
-  }
 
   babelTraverse(ast, {
     ClassDeclaration: path => {

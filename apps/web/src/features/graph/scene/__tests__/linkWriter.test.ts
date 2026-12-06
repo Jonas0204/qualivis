@@ -1,6 +1,6 @@
 import type { VisualLink, VisualNode } from '@qualivis/core';
+import { visualNode } from '@qualivis/core/testing';
 import { describe, expect, it } from 'vitest';
-import { visualNode } from '../../../../test/units';
 import { LinkWriter } from '../linkWriter';
 
 const node = (id: string, x: number, y: number): VisualNode =>

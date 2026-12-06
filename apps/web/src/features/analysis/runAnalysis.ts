@@ -1,10 +1,10 @@
 import { analyzeProjectAsync, analyzeWorkspaceAsync, type ProjectFiles } from '@qualivis/core';
+import type { Store } from 'jotai';
 import { errorText } from '../../lib/errorText';
 import { recordDuration } from '../../lib/perfStats';
 import { analysisAtom } from '../../state/analysisAtoms';
 import { componentIdAtom } from '../../state/componentIdAtom';
 import { resetSelectionAtom } from '../../state/selectionAtoms';
-import type { StateStore } from '../../state/stateStore';
 import { viewModeAtom } from '../../state/viewAtoms';
 
 export type Analyzers = {
@@ -20,7 +20,7 @@ const defaultAnalyzers: Analyzers = {
 };
 
 /** The running analysis of each store; a new one aborts it. */
-const running = new WeakMap<StateStore, AbortController>();
+const running = new WeakMap<Store, AbortController>();
 
 /**
  * Analyses the upload and keeps the store up to date: progress while running, then the result or
@@ -32,7 +32,7 @@ const running = new WeakMap<StateStore, AbortController>();
 export const runAnalysis = async (
     project: ProjectFiles,
     appDir: string | undefined,
-    store: StateStore,
+    store: Store,
     analyzers: Partial<Analyzers> = {}
 ): Promise<void> => {
     const { analyzeProject, analyzeWorkspace } = { ...defaultAnalyzers, ...analyzers };

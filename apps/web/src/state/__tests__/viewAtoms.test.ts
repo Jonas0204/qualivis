@@ -1,8 +1,8 @@
 import { analyzeProject } from '@qualivis/core';
+import { loadFixture } from '@qualivis/core/testing';
 import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
 import { doneAnalysis } from '../../test/doneAnalysis';
-import { loadFixture } from '../../test/fixtures';
 import { analysisAtom } from '../analysisAtoms';
 import { componentIdAtom } from '../componentIdAtom';
 import { selectedUnitsAtom, selectUnitAtom } from '../selectionAtoms';

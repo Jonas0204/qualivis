@@ -1,7 +1,7 @@
 import { analyzeProject, graphSettings } from '@qualivis/core';
+import { loadFixture } from '@qualivis/core/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { selectViewGraph, type ViewGraph } from '../../../../state/selectViewGraph';
-import { loadFixture } from '../../../../test/fixtures';
 import type { SavedViews } from '../../savedViews';
 import { type GraphModelState, graphModel, initialGraphModel } from '../graphModel';
 

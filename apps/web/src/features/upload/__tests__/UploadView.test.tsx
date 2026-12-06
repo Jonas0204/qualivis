@@ -1,8 +1,8 @@
+import { loadFixture } from '@qualivis/core/testing';
 import { fireEvent, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { analysisAtom, initialAnalysisState } from '../../../state/analysisAtoms';
 import { fileWithRelativePath, unreadableFile } from '../../../test/fakeFiles';
-import { loadFixture } from '../../../test/fixtures';
 import { renderWithState } from '../../../test/renderWithState';
 import { initial } from '../../../test/TestProvider';
 import { runAnalysis } from '../../analysis/runAnalysis';

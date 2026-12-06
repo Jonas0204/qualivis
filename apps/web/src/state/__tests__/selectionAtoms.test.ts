@@ -1,9 +1,8 @@
 import { type AnalysisResult, analyzeProject } from '@qualivis/core';
+import { fn, loadFixture, metrics } from '@qualivis/core/testing';
 import { createStore } from 'jotai';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { doneAnalysis } from '../../test/doneAnalysis';
-import { loadFixture } from '../../test/fixtures';
-import { fn, metrics } from '../../test/units';
 import { analysisAtom } from '../analysisAtoms';
 import { componentIdAtom } from '../componentIdAtom';
 import {

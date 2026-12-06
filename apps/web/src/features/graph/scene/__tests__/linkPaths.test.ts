@@ -1,7 +1,7 @@
 import type { View, VisualLink, VisualNode } from '@qualivis/core';
+import { visualNode } from '@qualivis/core/testing';
 import { describe, expect, it } from 'vitest';
-import type { Rect } from '../../../../lib/isColliding';
-import { visualNode } from '../../../../test/units';
+import type { Rect } from '../../../../lib/geometry';
 import { bundleLinks, bundlePaths, linkSegments } from '../linkPaths';
 
 const node = (id: string, x: number, y: number): VisualNode =>

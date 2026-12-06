@@ -17,7 +17,6 @@ const options: LayoutOptions = {
     height: 600,
     constraints: [{ left: 0, right: 1 }],
 };
-const { constraints, ...forceOptions } = options;
 
 const manyNodes = (count: number): LayoutNode[] =>
     Array.from({ length: count }, (_, index) => ({ id: `n${index}`, width: 20 }));
@@ -28,24 +27,17 @@ describe('createLayout', () => {
         vi.clearAllMocks();
     });
 
-    it('adds the flow rules with the constraints', () => {
-        createLayout(options);
-        expect(createForceLayout).toHaveBeenLastCalledWith({
-            ...forceOptions,
-            flow: { constraints },
-        });
+    it('lays out a small graph on the main thread, with the options', () => {
+        expect(createLayout(options)).toEqual({ name: 'force' });
+        expect(createForceLayout).toHaveBeenLastCalledWith(options);
     });
 
     it('lays out a large graph in a web worker, with the same options', () => {
         vi.stubGlobal('Worker', class {});
         const large = { ...options, nodes: manyNodes(workerNodes) };
-        const { constraints: _, ...largeOptions } = large;
 
         expect(createLayout(large)).toEqual({ name: 'worker' });
-        expect(createWorkerLayout).toHaveBeenLastCalledWith({
-            ...largeOptions,
-            flow: { constraints },
-        });
+        expect(createWorkerLayout).toHaveBeenLastCalledWith(large);
 
         createLayout({ ...options, nodes: manyNodes(workerNodes - 1) });
         expect(createWorkerLayout).toHaveBeenCalledTimes(1);

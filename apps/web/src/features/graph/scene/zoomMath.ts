@@ -1,10 +1,9 @@
 // Zoom and pan as in d3-zoom 1.x: graph point · k + (x, y) =
 // screen point.
 import { graphSettings } from '@qualivis/core';
-import type { Rect } from '../../../lib/isColliding';
+import { lerp, type Point, type Rect } from '../../../lib/geometry';
 
 export type ZoomTransform = { k: number; x: number; y: number };
-export type Point = { x: number; y: number };
 export type Viewport = { width: number; height: number };
 
 export const identityTransform: ZoomTransform = { k: 1, x: 0, y: 0 };
@@ -148,9 +147,9 @@ export const interpolateTransform = (
     to: ZoomTransform,
     t: number
 ): ZoomTransform => ({
-    k: from.k + (to.k - from.k) * t,
-    x: from.x + (to.x - from.x) * t,
-    y: from.y + (to.y - from.y) * t,
+    k: lerp(from.k, to.k, t),
+    x: lerp(from.x, to.x, t),
+    y: lerp(from.y, to.y, t),
 });
 
 /** Duration of the wheel transition ("0.1s ease-out"). */

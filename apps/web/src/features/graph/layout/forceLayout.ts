@@ -1,5 +1,6 @@
+import { createFrameTask } from '../../../lib/frameTask';
 import { recordDuration } from '../../../lib/perfStats';
-import { createForceSolver, type ForceSolverOptions, freedAfterDrag } from './forceSolver';
+import { createForceSolver, type ForceSolverOptions } from './forceSolver';
 import { createLayoutListeners } from './layoutListeners';
 import { createTickClock } from './tickClock';
 import type { LayoutEngine, LayoutRestore } from './types';
@@ -25,12 +26,10 @@ export const createForceLayout = (options: ForceLayoutOptions): LayoutEngine => 
     const solver = createForceSolver(options);
     const clock = createTickClock();
     const { notify, ...listeners } = createLayoutListeners();
-    let frame: number | undefined;
     let nextFrameAt = 0;
     let stopped = false;
 
     const step = (now: number) => {
-        frame = undefined;
         if (clock.running() && now < nextFrameAt - frameToleranceMs) {
             scheduleStep();
             return;
@@ -56,16 +55,14 @@ export const createForceLayout = (options: ForceLayoutOptions): LayoutEngine => 
             scheduleStep();
         }
     };
+    const frame = createFrameTask(step);
     const scheduleStep = () => {
         if (!stopped) {
-            frame ??= requestAnimationFrame(step);
+            frame.request();
         }
     };
     const cancelStep = () => {
-        if (frame !== undefined) {
-            cancelAnimationFrame(frame);
-            frame = undefined;
-        }
+        frame.cancel();
         clock.reset();
     };
 
@@ -101,8 +98,8 @@ export const createForceLayout = (options: ForceLayoutOptions): LayoutEngine => 
             solver.hold(node, x, y);
             scheduleStep();
         },
-        dragEnd: (node, { pin }) => {
-            solver.release(node, freedAfterDrag(pin, options.flow));
+        dragEnd: node => {
+            solver.release(node);
         },
     };
 };

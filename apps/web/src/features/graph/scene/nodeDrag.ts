@@ -17,7 +17,7 @@ export type NodeDragContext = {
  */
 export class NodeDrag {
     private readonly context: NodeDragContext;
-    /** Stops following the pointer and ends the running drag without pinning its node. */
+    /** Stops following the pointer and ends the running drag. */
     private cancelRunning: (() => void) | undefined;
 
     constructor(context: NodeDragContext) {
@@ -46,12 +46,12 @@ export class NodeDrag {
         let engine: LayoutEngine | undefined;
 
         /** Ends the drag; false if it never started, so the pointer down stays a click. */
-        const finish = (pin: boolean): boolean => {
+        const finish = (): boolean => {
             this.cancelRunning = undefined;
             if (!engine) {
                 return false;
             }
-            engine.dragEnd(node, { pin });
+            engine.dragEnd(node);
             context.dragging(false);
             return true;
         };
@@ -71,22 +71,21 @@ export class NodeDrag {
                 const pointer = invert(context.transform(), svgPoint(svg, move));
                 engine.drag(node, { x: pointer.x + offset.x, y: pointer.y + offset.y });
             },
-            end: up => {
-                // Shift on release pins the node in the force layout.
-                if (finish(up.type === 'pointerup' && up.shiftKey)) {
+            end: () => {
+                if (finish()) {
                     suppressNextClick(view);
                 }
             },
         });
         this.cancelRunning = () => {
             stop();
-            finish(false);
+            finish();
         };
     }
 
     /**
-     * Ends a running drag without pinning its node, e.g. when the layout run ends: otherwise the
-     * held node would keep its fixed position in the next run and in the saved view.
+     * Ends a running drag, e.g. when the layout run ends: otherwise the held node would keep its
+     * fixed position in the next run and in the saved view.
      */
     cancel(): void {
         this.cancelRunning?.();

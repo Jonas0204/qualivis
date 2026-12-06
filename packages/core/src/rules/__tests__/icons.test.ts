@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { component as componentUnit, fn as functionUnit, metrics } from '../../../test/units';
 import type { FunctionUnit, Metrics, Unit } from '../../model/analysis';
-import { describeIconText, getNodeIcons } from '../icons';
+import { getNodeIcons } from '../icons';
 
 const fn = (extra: Partial<FunctionUnit> = {}, values: Partial<Metrics> = {}) =>
     functionUnit('handleClick', { metrics: metrics(values), ...extra });
@@ -160,26 +160,5 @@ describe('getNodeIcons', () => {
 
     it('gives no icons without metrics', () => {
         expect(getNodeIcons(component({ extends: true, metrics: undefined }))).toEqual([]);
-    });
-});
-
-describe('describeIconText', () => {
-    it('appends the link to the text', () => {
-        const [inheritance] = getNodeIcons(component({ extends: true }));
-        const [deprecated] = getNodeIcons(
-            fn({ id: 'componentWillMount', kind: 'ClassComponent', isUsingThis: true })
-        );
-        expect(inheritance && describeIconText(inheritance.description)).toBe(
-            'Component composition is recommended over inheritance. (see https://reactjs.org/docs/composition-vs-inheritance.html)'
-        );
-        expect(deprecated && describeIconText(deprecated.description)).toBe(
-            'Deprecated React lifecycle method (see https://reactjs.org/docs/react-component.html#legacy-lifecycle-methods)'
-        );
-    });
-
-    it('returns texts without a link unchanged', () => {
-        expect(describeIconText({ text: 'Empty functions should be removed' })).toBe(
-            'Empty functions should be removed'
-        );
     });
 });

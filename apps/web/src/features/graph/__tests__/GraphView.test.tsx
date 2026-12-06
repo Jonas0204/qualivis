@@ -1,4 +1,5 @@
 import { analyzeProject, type VisualNode } from '@qualivis/core';
+import { loadFixture } from '@qualivis/core/testing';
 import { act, fireEvent } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +10,6 @@ import { selectedUnitsAtom, selectUnitAtom } from '../../../state/selectionAtoms
 import { fullScreenAtom } from '../../../state/viewAtoms';
 import { doneAnalysis } from '../../../test/doneAnalysis';
 import { fakeLayout } from '../../../test/fakeLayout';
-import { loadFixture } from '../../../test/fixtures';
 import { chooseOption } from '../../../test/nativeSelect';
 import { renderWithState } from '../../../test/renderWithState';
 import { svgMarkup } from '../../../test/svgSnapshot';
@@ -354,7 +354,7 @@ describe('GraphView', () => {
 
         // A restart while the node is held must not leave it pinned.
         chooseOption(getByRole('combobox', { description: 'Node size metric' }), 'Halstead Bugs');
-        expect(engine.drags.at(-1)).toBe(`dragEnd ${first?.id} false`);
+        expect(engine.drags.at(-1)).toBe(`dragEnd ${first?.id}`);
     });
 
     it('draws the arrow heads for the link width the zoom sets', () => {

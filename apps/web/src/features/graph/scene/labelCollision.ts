@@ -1,4 +1,4 @@
-import { isColliding, type Rect } from '../../../lib/isColliding';
+import { isColliding, type Rect } from '../../../lib/geometry';
 
 /** Where the label of a node is drawn. */
 export type LabelRect = { id: string; rect: Rect };

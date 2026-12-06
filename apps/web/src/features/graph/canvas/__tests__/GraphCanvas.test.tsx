@@ -1,11 +1,11 @@
 import type { Unit, VisualNode } from '@qualivis/core';
+import { component, fn, visualNode } from '@qualivis/core/testing';
 import { act } from '@testing-library/react';
 import { createStore as createStateStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
 import { selectUnitAtom } from '../../../../state/selectionAtoms';
 import { renderWithState } from '../../../../test/renderWithState';
 import { svgMarkup } from '../../../../test/svgSnapshot';
-import { component, fn, visualNode } from '../../../../test/units';
 import { createStore } from '../../scene/store';
 import { GraphCanvas } from '../GraphCanvas';
 

@@ -79,7 +79,7 @@ gezielt durchsuchen oder als Diff ansehen.
 | `apps/web/` | React-App |
 | `docs/` | `architektur.md`, `ideen.md` |
 | `testdata/` | Testprojekte und ihre Snapshots |
-| `tools/` | Node-Versionsprüfung, Generator der Testprojekte `large` und `medium` |
+| `tools/` | Generator der Testprojekte `large` und `medium` |
 | `patches/` | pnpm-Patches für zwei alte escomplex-Pakete |
 
 Subagenten dürfen lesen (Suche, Recherche, Review), aber nichts ändern, installieren oder

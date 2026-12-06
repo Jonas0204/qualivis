@@ -1,10 +1,10 @@
+import { fn, metrics } from '@qualivis/core/testing';
 import { act } from '@testing-library/react';
 import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
 import { selectUnitAtom } from '../../../state/selectionAtoms';
 import { fullScreenAtom } from '../../../state/viewAtoms';
 import { renderWithState } from '../../../test/renderWithState';
-import { fn, metrics } from '../../../test/units';
 import { GraphPage } from '../GraphPage';
 
 const selected = fn('render', {

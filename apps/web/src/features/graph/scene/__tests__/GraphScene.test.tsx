@@ -1,10 +1,10 @@
 import type { VisualLink, VisualNode } from '@qualivis/core';
+import { visualNode } from '@qualivis/core/testing';
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewGraph } from '../../../../state/selectViewGraph';
 import { fakeLayout } from '../../../../test/fakeLayout';
 import { renderWithState } from '../../../../test/renderWithState';
-import { visualNode } from '../../../../test/units';
 import { GraphCanvas } from '../../canvas/GraphCanvas';
 import { workerNodes } from '../../layout/largeGraph';
 import { GraphScene } from '../GraphScene';
