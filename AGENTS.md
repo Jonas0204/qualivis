@@ -1,115 +1,86 @@
-# AGENTS.md – Einstieg für KI-Agenten
+# AGENTS.md
 
-Diese Datei ist der **einzige Pflicht-Einstieg** für Agenten (Claude Code, GitHub Copilot, Codex
-u. a.). Sie sagt, was du lesen musst und was nicht. Alles Weitere erreichst du über Verweise.
-
-## Projekt in drei Sätzen
+Einstieg für KI-Agenten (Claude Code, Copilot, Codex). Mehr ist vorab nicht zu lesen.
 
 Qualivis zeigt Struktur und Code-Qualität von React-Anwendungen als Graph, ganz im Browser:
-Analyse-Kern `@qualivis/core`, Oberfläche in React 19. Die Aufgaben nennt der Nutzer direkt;
-mögliche weitere Funktionen stehen kurz in `docs/ideen.md`. Snapshots der Testprojekte zeigen jede
-Änderung am Ergebnis.
+Analyse-Kern `@qualivis/core`, Oberfläche `apps/web` (React 19), UI-Bausteine
+`@qualivis/qualicomps`. Mögliche weitere Funktionen: `docs/ideen.md`.
 
-## Leseweg pro Aufgabe (sonst nichts)
+**Zusätzlich lesen**, wenn die Aufgabe die Graph-Ansicht, den Zustand (Jotai) oder Paketgrenzen
+anfasst: `docs/architektur.md`. Für UI-Bausteine: `packages/qualicomps/README.md`. Für
+Testprojekte: `testdata/README.md`. Nicht lesen: `pnpm-lock.yaml`; `testdata/snapshots/**` nur
+gezielt durchsuchen oder als Diff ansehen.
 
-1. Diese Datei.
-2. `docs/README.md`, nur Abschnitt „Regeln für die Umsetzung“ (R1–R8).
-3. Der Code, den die Aufgabe betrifft.
-4. Zusätzlich nur, wenn die Aufgabe es braucht (Abkürzungen: Tabelle unten). Große Dateien nicht
-   ganz lesen: Überschriften suchen (`grep -n '^#' <datei>`), dann nur den Abschnitt lesen.
+## Regeln
 
-| Wenn die Aufgabe … | dann lesen |
-|---|---|
-| Code in `packages/` oder `apps/` schreibt | `docs/grundlagen/05-konventionen.md` §1–§7 |
-| Tests schreibt oder Snapshots ändert | `docs/grundlagen/06-teststrategie.md` §1–§3 |
-| Ordner, Pakete oder Importe zwischen Paketen anlegt | `docs/grundlagen/03-architektur.md` §2 |
-| die Graph-Ansicht anfasst | `03-architektur.md` §3 |
-| Zustand (Jotai) anfasst | `03-architektur.md` §4, `06-teststrategie.md` §2 |
-| UI-Bausteine (Button, Feld, Auswahl, Dialog, Tooltip …) braucht oder baut | `common-components/README.md` |
-
-Mehr zu lesen kostet Kontext und Genauigkeit.
-
-**Nicht lesen:** `pnpm-lock.yaml`. `testdata/snapshots/**` sind große JSON-Dateien: nie ganz lesen,
-gezielt suchen oder den Diff ansehen.
-
-## Harte Regeln (Kurzfassung; maßgeblich sind README R1–R8)
-
-- Änderungen direkt im Arbeitsverzeichnis machen und **uncommittet** lassen. Am Ende melden:
-  Ergebnis, Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag.
-- **Kein** Commit, Push oder Pull Request ohne Anweisung bzw. Nachfrage beim Nutzer. Nie mergen,
-  nie Force-Push, keine History-Umschreibung, keine Änderung an Git-Config oder Remotes.
-- **Keine** Installation (`pnpm install`/`pnpm add`) ohne Nachfrage: Befehl, Pakete mit Version
-  und Zweck nennen, Zustimmung abwarten.
-- Tests nie abschwächen, um grün zu werden (R6). Ändert sich ein Snapshot, die Änderung erklären
-  und erst nach Prüfung mit `pnpm test:update` übernehmen.
-- Nur die Aufgabe, nichts auf Vorrat (R1). Bei Widerspruch, Unklarheit oder
-  unerklärlichem Fehler: stoppen, Befund melden, fragen (R7).
+- Nur die Aufgabe, nichts auf Vorrat. Bei Widerspruch, Unklarheit oder unerklärlichem Fehler:
+  stoppen, Befund melden, fragen.
+- Änderungen bleiben **uncommittet**, bis der Nutzer sie geprüft hat. Am Ende melden: Ergebnis,
+  Prüfausgabe, `git status` in Kurzform, Commit-Vorschlag. Ehrlich berichten, auch was fehlschlug.
+- Commit, Push, Pull Request nur nach Nachfrage. Nie mergen, kein Force-Push, keine
+  History-Umschreibung, keine Änderung an Git-Config oder Remotes. Gemergt wird vom Nutzer.
+- `pnpm install`/`pnpm add` nur nach Nachfrage: Befehl, Pakete mit Version und Zweck nennen.
+  Versionen nur über den Catalog in `pnpm-workspace.yaml`, fest gepinnt. Neue Versionen müssen
+  3 Tage alt sein; keine `minimumReleaseAgeExclude`-Einträge. Bricht `strictDepBuilds` wegen eines
+  Install-Skripts ab: stoppen und fragen.
+- Tests nie abschwächen oder löschen, um grün zu werden. Ändert sich ein Snapshot: die Änderung
+  erklären, erst nach Prüfung übernehmen.
 - **Das Repository ist öffentlich.** Keine personenbezogenen Daten (Klarnamen, private
-  E-Mail-Adressen, lokale Pfade mit Benutzernamen), keine Secrets, keine Hinweise auf KI, keine
-  Session-Links in Dateien, Commits oder PRs.
-- Commit-Identität, Push- und PR-Regeln: lokale `CLAUDE.md` im Repo-Root (nicht versioniert).
-  Fehlt sie: vor jedem Commit fragen.
-- Das Repo beschreibt nur, was für alle gilt. Rechner- oder sitzungsspezifisches (lokale Pfade,
-  installierte Versionen, Abweichungen auf einem Rechner, Arbeit per Fernzugriff) gehört in die
-  lokale `CLAUDE.md`.
-- Workflow-Dateien (`.github/workflows/`) nur ändern, wenn die Aufgabe es verlangt, und erst nach
-  Nachfrage.
+  E-Mail-Adressen, lokale Pfade mit Benutzernamen), keine Secrets, keine KI-Hinweise oder
+  Session-Links in Dateien, Commits und PRs.
+- Commit-Identität und Push-Regeln: lokale `CLAUDE.md` im Repo-Root (nicht versioniert); fehlt sie,
+  vor jedem Commit fragen. Rechner- oder sitzungsspezifisches gehört dorthin, nicht ins Repo.
+- `.github/workflows/` nur ändern, wenn die Aufgabe es verlangt, und nach Nachfrage.
 - Fertig ist eine Aufgabe, wenn sie erledigt und `pnpm check` grün ist.
 
-## Abkürzungen in der Doku → Datei
+## Konventionen
 
-Alle Doku-Dateien liegen unter `docs/`.
-
-| Abkürzung | Datei |
-|---|---|
-| Architektur §n, Konventionen §n, Teststrategie §n | `grundlagen/03-architektur.md`, `05-konventionen.md`, `06-teststrategie.md` |
-| O2, O14, O16–O18 (Entscheidungen und offene Fragen des Nutzers), RI1–RI17 (Risiken) | `grundlagen/07-risiken-und-offene-punkte.md` |
-| R1–R8 (Regeln) | `README.md`, Abschnitt „Regeln für die Umsetzung“ |
+- Code, Kommentare, Commits und Testnamen auf Englisch; Doku Deutsch.
+- `type` statt `interface`, Arrow-Funktionen statt `function`, keine Enums (String-Unions), kein
+  `any`, keine Default-Exports (außer in Konfigurationsdateien). Biome erzwingt das.
+- Einfach bleiben: keine Parser oder Laufzeitprüfungen für Daten mit fester, bekannter Struktur,
+  keine Abstraktion für einen einzigen Fall. Was sich entfernen lässt, wird entfernt.
+- Kommentare erklären **warum** und den heutigen Stand, keine Geschichte. Kein auskommentierter
+  Code. Doku ebenso: Überholtes wird gestrichen.
+- React: nur Funktionskomponenten und Hooks. Geteilter Zustand in Jotai-Atomen (`state/`),
+  abgeleitete Werte als abgeleitete Atome. Atome auf Modulebene. `useEffect` nur zur
+  Synchronisation mit Externem. Fachwerte rechnet `@qualivis/core`, nicht die Komponente.
+- CSS mit `import { css, cx } from '@emotion/css'` und `className={css`…`}`. Feste Styles als
+  Konstanten auf Modulebene (bei großen Komponenten in `X.styles.ts` daneben), zustandsabhängige
+  Teile über Props/State oder Data-Attribute (`&[data-highlighted]`). Werte, die sich pro Element
+  und Frame ändern (Graph-Knoten), bleiben Inline-Styles. Farben nur über Tokens
+  (`theme.css` der qualicomps, `apps/web/src/styles/tokens.css`).
+- UI-Bausteine kommen aus `@qualivis/qualicomps` und heißen `QualiButton`, `QualiAccordion` usw.
+  Fehlt einer: dort ergänzen und im Showcase zeigen, nicht in `apps/web` bauen.
+- Tests prüfen Verhalten (was Nutzer oder Aufrufer sehen), nicht Aufrufe. Komponententests mit
+  `renderWithState` (eigener Jotai-Store); Atom-Logik mit `createStore()`. Tests liegen in
+  `__tests__/` neben dem Code.
+- Commits: `<type>(<scope>): <summary>`, type ∈ feat, fix, refactor, test, docs, chore, build;
+  scope ∈ core, web, qualicomps, tools, repo, docs. Reine Doku-Commits mit `[skip ci]`. Keine
+  `Co-Authored-By`-Zeilen. Review-Korrekturen als neue Commits.
 
 ## Befehle
 
 | Befehl | Zweck |
 |---|---|
-| `pnpm check` | Lint (Biome), Typprüfung, ungenutzter Code (knip), alle Tests; vor jeder Übergabe grün |
-| `pnpm format` | formatieren und automatisch behebbare Lint-Fehler beheben |
-| `pnpm test:snapshots` | nur die Snapshot-Tests der Testprojekte |
-| `pnpm test:update` | Snapshot-Dateien der Testprojekte nach einer gewollten Änderung neu schreiben, danach den Diff prüfen |
-| `pnpm dev`, `pnpm build` | App starten bzw. bauen |
-| `pnpm start` | App bauen und den fertigen Build lokal starten (schneller als `pnpm dev`, z. B. für Vorführungen) |
-| `pnpm showcase` | Showcase der Basis-UI-Komponenten starten (http://127.0.0.1:5174), mit Umschalter für Hell- und Dunkelmodus |
+| `pnpm check` | Lint (Biome), Typprüfung, ungenutzter Code (knip), alle Tests |
+| `pnpm format` | formatieren, automatisch behebbare Lint-Fehler beheben |
+| `pnpm test:snapshots` / `pnpm test:update` | Snapshot-Tests der Testprojekte / nach gewollter Änderung neu schreiben |
+| `pnpm exec vitest run -u <datei>` | andere Datei- und Inline-Snapshots einer Testdatei neu schreiben |
+| `pnpm dev`, `pnpm build`, `pnpm start` | App starten, bauen, Build lokal starten |
+| `pnpm showcase` | Showcase der qualicomps (http://127.0.0.1:5174) |
 
 ## Wo liegt was
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/` | Grundlagen, Ideen |
-| `packages/core/` | Analyse-Kern `@qualivis/core` |
+| `packages/core/` | Analyse-Kern: kein DOM, kein React, läuft in Node und Browser |
+| `packages/qualicomps/` | UI-Bausteine mit Hell-/Dunkelmodus und Showcase |
 | `apps/web/` | React-App |
-| `common-components/` | Basis-UI-Komponenten mit Hell-/Dunkelmodus und Showcase (kein Paket, siehe unten) |
-| `tools/` | Hilfsprogramme mit Tests: Node-Versionsprüfung, Generator für die Testprojekte `large` und `medium` |
-| `testdata/fixtures/`, `testdata/snapshots/` | Testprojekte und ihre Snapshots |
+| `docs/` | `architektur.md`, `ideen.md` |
+| `testdata/` | Testprojekte und ihre Snapshots |
+| `tools/` | Node-Versionsprüfung, Generator der Testprojekte `large` und `medium` |
+| `patches/` | pnpm-Patches für zwei alte escomplex-Pakete |
 
-## Basis-UI-Komponenten
-
-- Buttons, Felder, Auswahl, Schalter, Dialoge, Menüs, Tooltips und ähnliche Bausteine kommen aus
-  `common-components/` (Import über `common-components/index.ts`, Tokens in `theme.css`). Kein
-  Baustein wird in `apps/web` neu gebaut oder kopiert.
-- Der Ordner ist bewusst **kein** Workspace-Paket und hat keine eigenen Abhängigkeiten: nur React,
-  natives HTML (`<dialog>`, Popover-API, `<select>`, `<details>`) und reines CSS. Keine
-  UI-Bibliothek, kein Tailwind, kein Radix.
-- Er enthält **nicht** jeden Baustein, den es in Bibliotheken wie shadcn/ui gibt. Fehlt einer: dort
-  ergänzen (gleiche Bauart, siehe `common-components/README.md`) und im Showcase zeigen.
-
-## Subagenten
-
-Gilt für Werkzeuge, die Subagenten starten können (z. B. Claude Code). Subagenten dürfen nach
-Sinnhaftigkeit verwendet werden, etwa für breite Suchen, Recherche oder ein unabhängiges Review.
-Sie sollen nur lesen (nichts ändern, löschen, installieren, committen oder pushen); ihre Ergebnisse
-sind Hinweise und werden vor der Weitergabe selbst geprüft.
-
-## Pflege der Doku
-
-- Regeln ändern: README R1–R8 und die Kurzfassung oben gemeinsam anpassen.
-- Neue Kurzverweise nur, wenn sie in der Abkürzungstabelle stehen.
-- Die Doku beschreibt den heutigen Stand, keine Geschichte: Überholtes wird gestrichen statt als
-  „entfallen“ markiert. IDs werden nicht neu vergeben.
+Subagenten dürfen lesen (Suche, Recherche, Review), aber nichts ändern, installieren oder
+committen; ihre Ergebnisse werden vor der Weitergabe geprüft.
